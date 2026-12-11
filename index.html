@@ -29,14 +29,14 @@
         }
 
         body, html {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            font-family: 'CustomArial', Arial, sans-serif;
-            background: #111;
-            touch-action: none;
-            overscroll-behavior: none;
-        }
+ 	   width: 100%;
+  	  height: 100%;
+  	  overflow: hidden;
+  	  font-family: 'CustomArial', Arial, sans-serif;
+  	  background: #f3f3f5;
+  	  touch-action: none;
+  	  overscroll-behavior: none;
+	}
 
         #map {
             width: 100%;
@@ -759,44 +759,75 @@
             border: 1px solid rgba(0, 0, 0, 0.85);
             border-radius: 3px;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-            padding: 9px 12px;
+            padding: 8px 10px;
             font-family: Roboto, "Segoe UI", Arial, sans-serif;
             color: #222;
             transition: opacity 0.2s ease;
             pointer-events: auto;
             transform-origin: bottom left;
+            overflow: hidden;
         }
 
         .disclaimer-text {
-            font-size: 14px;
-            font-weight: 500;
-            line-height: 1.4;
-            margin-bottom: 4px;
-            color: #222;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 1px;
+    color: #222;
+    position: relative;
+    z-index: 2;
+}
+
+               .disclaimer-units {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 6px; /* Уменьшили отступы между строками и элементами */
+    align-items: center;
+    margin-top: 0; /* Убрали верхний отступ */
+}
+
+         .disclaimer-unit-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+    font-size: 14px;
+    color: #222;
+    font-weight: 500;
+    line-height: 1;
+}
+        .disclaimer-unit-item > span {
+            position: relative;
+            z-index: 2;
         }
 
-        .disclaimer-units {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2px 14px;
-            align-items: center;
-        }
-
-        .disclaimer-unit-item {
+        .disclaimer-icon-wrap {
+            position: relative;
             display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-            font-size: 14px;
-            color: #222;
-            font-weight: 700;
+            flex-shrink: 0;
         }
 
-        .disclaimer-unit-item img {
+                .disclaimer-icon-wrap img {
+            position: relative;
+            z-index: 1;
             width: auto;
             height: auto;
             object-fit: contain;
             flex-shrink: 0;
+            display: block;
+            margin: -4px 0;
+}
+
+        .disclaimer-radius {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: rgba(155, 81, 255, 0.18);
+            border: 1px solid rgba(155, 81, 255, 0.55);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .disclaimer-empty {
@@ -810,15 +841,15 @@
             top: 14px;
             left: 14px;
             z-index: 880;
-            background: #f4f4f4;
-            border: 1.5px solid #333;
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid rgba(0, 0, 0, 0.85);
+            border-radius: 3px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
             padding: 5px 12px;
             font-family: "Segoe UI", Roboto, Arial, sans-serif;
             font-size: 15px;
             font-weight: 600;
-            color: #111;
+            color: #222;
             pointer-events: none;
             user-select: none;
             display: none;
@@ -855,6 +886,43 @@
             background: none;
             cursor: pointer;
         }
+        .occ-block {
+            padding: 8px 0 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .occ-block:first-of-type { border-top: none; padding-top: 0; }
+        .occ-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .occ-head .occ-name { flex: 1; }
+        .occ-head input[type="color"] {
+            width: 38px;
+            height: 24px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: none;
+            cursor: pointer;
+        }
+        .occ-reset {
+            font: inherit;
+            font-size: 11px;
+            font-weight: 400;
+            color: inherit;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            padding: 3px 8px;
+            cursor: pointer;
+            opacity: 0.85;
+        }
+        .occ-reset:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+        .occ-block .control-row { margin-bottom: 0; }
         .icon-colors-list {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1262,6 +1330,8 @@
         .textarea-custom:focus {
             border-color: rgba(96, 165, 250, 0.8);
         }
+		
+	
 
         @media (max-width: 768px) {
             .top-right-controls {
@@ -1316,15 +1386,17 @@
                 left: 10px;
                 bottom: 10px;
                 width: 260px;
-                padding: 10px 12px;
+                padding: 8px 10px;
             }
             .disclaimer-text {
                 font-size: 12px;
                 margin-bottom: 6px;
-                padding-bottom: 6px;
+                padding-bottom: 0;
             }
             .disclaimer-unit-item {
                 font-size: 11px;
+                font-weight: 500;
+                gap: 3px;
             }
             .snip-hud {
                 top: 10px;
@@ -1604,6 +1676,45 @@
         </div>
 
         <div class="settings-section">
+            <div class="section-label">Загрози</div>
+
+            <label class="toggle-row">
+                <span>Показывать точки</span>
+                <input type="checkbox" id="ctrlZagroziShow" checked hidden>
+                <span class="switch"></span>
+            </label>
+
+            <label class="toggle-row">
+                <span>Названия точек</span>
+                <input type="checkbox" id="ctrlZagroziLabels" checked hidden>
+                <span class="switch"></span>
+            </label>
+
+            <div class="control-row" style="margin-top: 8px;">
+                <div class="control-header">
+                    <span>Размер иконок</span>
+                    <span class="control-val" id="valZagroziSize">26 px</span>
+                </div>
+                <input type="range" id="ctrlZagroziSize" min="14" max="48" step="2" value="26">
+            </div>
+
+            <div class="icon-colors-list" id="zagroziColorsList" style="margin-top: 8px;"></div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-label">Оккупация (DeepState)</div>
+
+            <label class="toggle-row">
+                <span>Показывать зоны оккупации</span>
+                <input type="checkbox" id="ctrlOccupationShow" checked hidden>
+                <span class="switch"></span>
+            </label>
+
+            <div id="occupationList" style="margin-top: 8px;"></div>
+            <div class="control-header" style="opacity:.6;font-size:11px;">По умолчанию цвет и прозрачность берутся из данных DeepState. Кнопка «Из парсинга» возвращает исходные значения блока.</div>
+        </div>
+
+        <div class="settings-section">
             <div class="section-label">Дисклеймер</div>
             <div class="control-row">
                 <div class="control-header">
@@ -1645,22 +1756,30 @@
         trackColor: '#8c86e8',
         trackWidth: 6,
         trackOpacity: 85,
-        unitColors: {}
+        unitColors: {},
+        zagroziShow: true,
+        zagroziLabels: true,
+        zagroziSize: 26,
+        zagroziColors: {},
+        showOccupation: true,
+        occupation: {}
     };
 
     function loadSettings() {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {} };
+            if (!raw) return { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {}, zagroziColors: {}, occupation: {} };
             const parsed = JSON.parse(raw);
             return {
                 ...DEFAULT_SETTINGS,
                 ...parsed,
                 customUnitScales: parsed.customUnitScales || {},
-                unitColors: parsed.unitColors || {}
+                unitColors: parsed.unitColors || {},
+                zagroziColors: parsed.zagroziColors || {},
+                occupation: parsed.occupation || {}
             };
         } catch (e) {
-            return { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {} };
+            return { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {}, zagroziColors: {}, occupation: {} };
         }
     }
 
@@ -1680,9 +1799,11 @@
         return appSettings.unitSize;
     }
 
-    function getDisclaimerIconSize(file) {
-        const base = getEffectiveUnitSize(file);
-        return Math.max(12, Math.min(34, Math.round(base * (20 / 34))));
+        function getDisclaimerIconSize(file) {
+         const base = getEffectiveUnitSize(file);
+   	 const dScale = (appSettings.disclaimerScale || 100) / 100;
+      	 const raw = Math.max(10, Math.min(28, Math.round(base * (16 / 34))));
+   	 return Math.max(8, Math.round(raw * dScale));
     }
 
     const UNIT_CATALOG = [
@@ -1698,6 +1819,9 @@
         { file: 'розвіддрон.png', label: 'Розвід.' },
         { file: 'реактивний.png', label: 'Реакт.' },
         { file: 'banderola.png', label: 'Бандероль' },
+        { file: 'mesh.png', label: 'Керований' },
+        { file: 'tu22.png', label: 'Ту-22' },
+        { file: 'швидкісна.png', label: 'Швидкісна' },
         { file: 'avia.png', label: 'Су-34', subVariants: [
             { file: 'avia2.png', label: 'Т/А' },
             { file: 'avia3.png', label: 'Су-57' }
@@ -1715,6 +1839,24 @@
         }
     });
 
+    const SCOUT_RADIUS_KM = 5;
+    const SCOUT_FILL_COLOR = '#9b51ff';
+    const SCOUT_FILL_OPACITY = 0.12;
+    const SCOUT_LINE_OPACITY = 0.55;
+    const SCOUT_LABELS = ['ZALA', 'Орлан', 'Скам', 'Розвід.', 'Керований'];
+    const SCOUT_FILES = new Set(UNIT_CATALOG.filter(i => SCOUT_LABELS.includes(i.label)).map(i => i.file));
+    function isScoutFile(file) { return SCOUT_FILES.has(file); }
+
+    function scoutRadiusMapPx(lat) {
+        const mpp = 78271.516964 * Math.cos(lat * Math.PI / 180) / Math.pow(2, map.getZoom());
+        return (SCOUT_RADIUS_KM * 1000) / mpp;
+    }
+
+    function scoutRadiusDisclaimerPx(file, lat) {
+        const ratio = getDisclaimerIconSize(file) / getEffectiveUnitSize(file);
+        return scoutRadiusMapPx(lat) * ratio;
+    }
+
     const BASEMAPS = {
         osm:       { label: 'OpenStreetMap',      maxZoom: 19, url: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png` },
         gsat:      { label: 'Google Спутник',     maxZoom: 19, url: (z, x, y) => `https://mt1.google.com/vt/lyrs=s&x=${x}&y=${y}&z=${z}` },
@@ -1727,7 +1869,6 @@
     };
     function getBasemap() { return BASEMAPS[appSettings.outsideBasemap] || BASEMAPS.osm; }
 
-    // ----- перекраска иконок (сохраняет тени/светлые блики, а не плоская заливка) -----
     const iconSrcCache = new Map();
     const iconSrcPending = new Set();
 
@@ -1789,7 +1930,7 @@
             if (d[i + 3] === 0) continue;
             const [ph, ps, pl] = rgbToHsl(d[i], d[i + 1], d[i + 2]);
             if (ps < 0.12) {
-                // нейтральные пиксели (белая обводка/чёрные детали) оставляем, но слегка тонируем тёмные
+
                 continue;
             }
             const nh = ((ph + dH) % 1 + 1) % 1;
@@ -1827,6 +1968,170 @@
             if (im.getAttribute('src') !== s) im.src = s;
         });
         if (typeof updateDisclaimerUnits === 'function') updateDisclaimerUnits();
+        if (typeof refreshZagroziIcons === 'function') refreshZagroziIcons();
+    }
+
+    const ZAGROZI_TYPES = [
+        { type: 'drn',       file: 'drn.png',       label: 'Дронпорт' },
+        { type: 'aero',      file: 'aero.png',      label: 'Аэродром' },
+        { type: 'ballistic', file: 'ballistic.png', label: 'Баллистика' }
+    ];
+    const ZAGROZI_ICON_BY_TYPE = Object.fromEntries(ZAGROZI_TYPES.map(t => [t.type, t.file]));
+
+    let zagroziPoints = [];
+    let zagroziMarkers = [];
+    const zagroziSrcCache = new Map();
+    const zagroziSrcPending = new Set();
+
+    function getZagroziIconSrc(file) {
+        const orig = `./zagrozi/${file}`;
+        const hex = appSettings.zagroziColors && appSettings.zagroziColors[file];
+        if (!hex) return orig;
+        const key = file + '|' + hex;
+        if (zagroziSrcCache.has(key)) return zagroziSrcCache.get(key);
+        if (!zagroziSrcPending.has(key)) {
+            zagroziSrcPending.add(key);
+            const im = new Image();
+            im.onload = () => {
+                try { zagroziSrcCache.set(key, recolorImageToDataURL(im, hex)); }
+                catch (e) { zagroziSrcCache.set(key, orig); }
+                zagroziSrcPending.delete(key);
+                refreshZagroziIcons();
+            };
+            im.onerror = () => zagroziSrcPending.delete(key);
+            im.src = orig;
+        }
+        return orig;
+    }
+
+    function refreshZagroziIcons() {
+        document.querySelectorAll('img[data-zagrozi-file]').forEach(im => {
+            const s = getZagroziIconSrc(im.dataset.zagroziFile);
+            if (im.getAttribute('src') !== s) im.src = s;
+        });
+    }
+
+    function applyZagroziVisibility() {
+    const showAll = !!appSettings.zagroziShow;
+    const showLabels = !!appSettings.zagroziLabels;
+    const size = Math.max(10, appSettings.zagroziSize || 26);
+    zagroziMarkers.forEach(m => {
+        m.element.classList.toggle('marker-hidden', !showAll);
+        if (m.labelEl) m.labelEl.style.display = showLabels ? '' : 'none';
+        m.imgEl.style.width = size + 'px';
+        m.imgEl.style.height = 'auto';
+        if (m.labelEl) {
+            const halfH = (m.imgEl.offsetHeight || size) / 2;
+            m.labelEl.style.top = (halfH + 3) + 'px';
+        }
+    });
+}
+
+    function createZagroziMarkers(points) {
+        zagroziMarkers.forEach(m => m.marker.remove());
+        zagroziMarkers = [];
+
+        points.forEach(p => {
+            if (!p || !Array.isArray(p.coords) || p.coords.length !== 2) return;
+            const file = ZAGROZI_ICON_BY_TYPE[p.type];
+            if (!file) return;
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'marker-center zagrozi-marker';
+
+            const img = document.createElement('img');
+            img.dataset.zagroziFile = file;
+            img.src = getZagroziIconSrc(file);
+            img.style.position = 'absolute';
+            img.style.left = '0';
+            img.style.top = '0';
+            img.style.transform = 'translate(-50%, -50%)';
+            img.style.pointerEvents = 'none';
+            img.style.userSelect = 'none';
+            img.style.filter = 'drop-shadow(0 1px 2px rgba(255,255,255,0.35))';
+            const size = Math.max(10, appSettings.zagroziSize || 26);
+            img.style.width = size + 'px';
+            img.style.height = size + 'px';
+
+            const label = document.createElement('span');
+            label.className = 'map-label style-selo zagrozi-label';
+            label.textContent = p.name || '';
+            label.setAttribute('data-shadow', p.name || '');
+            label.style.left = '0';
+            label.style.top = (size / 2 + 3) + 'px';
+            label.style.transform = 'translateX(-50%)';
+            label.style.position = 'absolute';
+
+            wrapper.appendChild(img);
+            wrapper.appendChild(label);
+
+            const lngLat = { lng: p.coords[0], lat: p.coords[1] };
+            const marker = new maplibregl.Marker({ element: wrapper, anchor: 'top-left' })
+                .setLngLat(lngLat)
+                .addTo(map);
+
+            zagroziMarkers.push({ marker, element: wrapper, imgEl: img, labelEl: label, point: p });
+        });
+
+        applyZagroziVisibility();
+    }
+
+    function loadZagroziPoints() {
+        fetch('./zagrozi/points.json')
+            .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+            .then(data => {
+                zagroziPoints = Array.isArray(data.points) ? data.points : [];
+                createZagroziMarkers(zagroziPoints);
+                renderZagroziColorRows();
+            })
+            .catch(e => { console.warn('zagrozi: не удалось загрузить points.json', e); });
+    }
+
+    function renderZagroziColorRows() {
+        const list = document.getElementById('zagroziColorsList');
+        if (!list) return;
+        list.innerHTML = '';
+        ZAGROZI_TYPES.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'icon-color-row';
+
+            const im = document.createElement('img');
+            im.src = getZagroziIconSrc(item.file);
+            im.dataset.zagroziFile = item.file;
+
+            const name = document.createElement('span');
+            name.className = 'ic-name';
+            name.textContent = item.label;
+
+            const inp = document.createElement('input');
+            inp.type = 'color';
+            inp.value = appSettings.zagroziColors[item.file] || '#1a1a1a';
+
+            let timer = null;
+            inp.addEventListener('input', () => {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    appSettings.zagroziColors[item.file] = inp.value;
+                    saveSettings(appSettings);
+                    refreshZagroziIcons();
+                }, 120);
+            });
+
+            const rst = document.createElement('button');
+            rst.className = 'ic-reset';
+            rst.type = 'button';
+            rst.title = 'Вернуть оригинальный цвет';
+            rst.textContent = '↺';
+            rst.addEventListener('click', () => {
+                delete appSettings.zagroziColors[item.file];
+                saveSettings(appSettings);
+                refreshZagroziIcons();
+                inp.value = '#1a1a1a';
+            });
+
+            row.append(im, name, inp, rst);
+            list.appendChild(row);
+        });
     }
 
     const CUSTOM_LABELS_MAX_ZOOM = 12;
@@ -1835,7 +2140,7 @@
     const UNITS_KEY = 'karta_np_units_v1';
     const SAVED_VIEW = (() => { try { return JSON.parse(localStorage.getItem(VIEW_KEY)); } catch (e) { return null; } })();
 
-    const map = new maplibregl.Map({
+        const map = new maplibregl.Map({
         container: 'map',
         style: 'https://api.maptiler.com/maps/01a15d84-49c8-768b-8c27-37c84b553d7e/style.json?key=NxVg5ozWhACUzHBh2DZr',
         center: (SAVED_VIEW && SAVED_VIEW.center) || [33.56587, 51.87999],
@@ -1847,7 +2152,8 @@
         pitchWithRotate: false,
         touchPitch: false,
         maxPitch: 0,
-        touchZoomRotate: true
+        touchZoomRotate: true,
+        pixelRatio: window.devicePixelRatio * 2 // Увеличивает плотность пикселей для 4K
     });
 
     map.touchZoomRotate.disableRotation();
@@ -1900,7 +2206,7 @@
                 const bbox = getGeomBBox(feature.geometry);
                 const cx = (bbox[0] + bbox[2]) * 0.5;
                 const cy = (bbox[1] + bbox[3]) * 0.5;
-                
+
                 let bestDistSq = Infinity;
                 let closestZoom = 0;
 
@@ -2163,12 +2469,12 @@
                     void main() {
                         vec2 uv = (v_merc - u_tile_min) / u_tile_size;
                         if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) discard;
-                        
+
                         vec4 color = texture2D(u_tile, uv);
                         float gray = dot(color.rgb, vec3(0.299, 0.587, 0.114));
                         vec3 satColor = mix(vec3(gray), color.rgb, u_saturation);
                         vec3 finalColor = mix(vec3(u_min_tone), vec3(u_max_tone), satColor);
-                        
+
                         gl_FragColor = vec4(finalColor, 1.0);
                     }
                 `;
@@ -2512,8 +2818,42 @@
         };
     }
 
+    function buildScoutRadiusGeoJSON() {
+        const features = [];
+        for (let i = 0; i < spawnedUnits.length; i++) {
+            const u = spawnedUnits[i];
+            if (!isScoutFile(u.file)) continue;
+            const c = u.marker.getLngLat();
+            const ring = [];
+            const N = 96;
+            for (let k = 0; k <= N; k++) {
+                const pt = computeDestinationLngLat(c, SCOUT_RADIUS_KM, (k / N) * 360);
+                ring.push([pt.lng, pt.lat]);
+            }
+            features.push({
+                type: 'Feature',
+                properties: {},
+                geometry: { type: 'Polygon', coordinates: [ring] }
+            });
+        }
+        return { type: 'FeatureCollection', features };
+    }
+
+    let scoutRadiusSig = '';
+    function updateScoutRadiusLayer(force) {
+        if (!map || !map.getSource('scout-radius')) return;
+        const sig = spawnedUnits
+            .filter(u => isScoutFile(u.file))
+            .map(u => { const c = u.marker.getLngLat(); return c.lng.toFixed(6) + ',' + c.lat.toFixed(6); })
+            .join('|');
+        if (!force && sig === scoutRadiusSig) return;
+        scoutRadiusSig = sig;
+        map.getSource('scout-radius').setData(buildScoutRadiusGeoJSON());
+    }
+
     function updateUnitVectorsLayer() {
         updateTracksLayer();
+        updateScoutRadiusLayer();
         if (!map || !map.getSource('unit-vectors')) return;
         map.getSource('unit-vectors').setData(buildUnitVectorsGeoJSON());
     }
@@ -2522,6 +2862,23 @@
         if (!map) return;
         ensureTrackLayers();
         if (map.getSource('unit-vectors')) return;
+        if (!map.getSource('scout-radius')) {
+            const beforeId = map.getLayer('unit-tracks-sel') ? 'unit-tracks-sel' : undefined;
+            map.addSource('scout-radius', { type: 'geojson', data: buildScoutRadiusGeoJSON() });
+            map.addLayer({
+                id: 'scout-radius-fill',
+                type: 'fill',
+                source: 'scout-radius',
+                paint: { 'fill-color': SCOUT_FILL_COLOR, 'fill-opacity': SCOUT_FILL_OPACITY }
+            }, beforeId);
+            map.addLayer({
+                id: 'scout-radius-line',
+                type: 'line',
+                source: 'scout-radius',
+                paint: { 'line-color': SCOUT_FILL_COLOR, 'line-width': 1, 'line-opacity': SCOUT_LINE_OPACITY }
+            }, beforeId);
+            scoutRadiusSig = '';
+        }
         map.addSource('unit-vectors', {
             type: 'geojson',
             data: buildUnitVectorsGeoJSON()
@@ -2543,8 +2900,267 @@
         });
     }
 
+    const OCC_API_URL = 'https://deepstatemap.live/api/history/last';
+    const OCC_PROXY_PREFIX = 'https://corsproxy.io/?';
+    const OCC_DEFAULT_OPACITY = 0.301960784313725;
+
+    const OCC_DRAW_ORDER = ['unknown', 'occupied', 'crimea', 'ordlo'];
+
+    const OCC_UI_ORDER = ['occupied', 'unknown', 'crimea', 'ordlo'];
+
+    const OCC_CATEGORIES = {
+        unknown: {
+            label: 'Серая зона',
+            color: '#bcaaa4',
+            match: (props) => {
+                const name = (props.name || '').toLowerCase();
+                const fill = (props.fill || '').toLowerCase();
+                const hash = String(props.styleHash || '').toLowerCase();
+                return (
+                    name.includes('geojson.status.unknown') ||
+                    name.includes('unknown status') ||
+                    name.includes('статус невідомий') ||
+                    fill === '#bcaaa4' ||
+                    hash === '-14fcf160'
+                );
+            }
+        },
+        occupied: {
+            label: 'Оккупация',
+            color: '#a52714',
+            match: (props) => {
+                const name = (props.name || '').toLowerCase();
+                const fill = (props.fill || '').toLowerCase();
+                const hash = String(props.styleHash || '').toLowerCase();
+                return (
+                    name.includes('geojson.status.occupied') ||
+                    (name.includes('occupied') && !name.includes('crimea')) ||
+                    name.includes('окуповано') ||
+                    fill === '#a52714' ||
+                    hash === '5f0393c8'
+                );
+            }
+        },
+        crimea: {
+            label: 'Крым',
+            color: '#880e4f',
+            match: (props) => {
+                const name = (props.name || '').toLowerCase();
+                const hash = String(props.styleHash || '').toLowerCase();
+                return (
+                    name.includes('geojson.territories.crimea') ||
+                    name.includes('occupied crimea') ||
+                    name.includes('окупований крим') ||
+                    (hash === '-610e8f59' && name.includes('crimea'))
+                );
+            }
+        },
+        ordlo: {
+            label: 'ОРДЛО',
+            color: '#880e4f',
+            match: (props) => {
+                const name = (props.name || '').toLowerCase();
+                const hash = String(props.styleHash || '').toLowerCase();
+                return (
+                    name.includes('geojson.territories.ordlo') ||
+                    name.includes('cadr and calr') ||
+                    name.includes('ордло') ||
+                    (hash === '-610e8f59' && name.includes('ordlo'))
+                );
+            }
+        }
+    };
+
+    let occGrouped = { unknown: [], occupied: [], crimea: [], ordlo: [] };
+
+    let occParsedStyle = {};
+    let occDataPromise = null;
+
+    function occCollectFeatures(node, out = []) {
+        if (!node || typeof node !== 'object') return out;
+        if (Array.isArray(node)) {
+            for (const item of node) occCollectFeatures(item, out);
+            return out;
+        }
+        if (node.type === 'Feature' && node.geometry) out.push(node);
+        for (const value of Object.values(node)) occCollectFeatures(value, out);
+        return out;
+    }
+
+    function occClassifyFeature(feature) {
+        const props = feature.properties || {};
+        for (const key of ['crimea', 'ordlo', 'unknown', 'occupied']) {
+            if (OCC_CATEGORIES[key].match(props)) return key;
+        }
+        return null;
+    }
+
+    async function occFetchJson(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+    }
+
+    function loadOccupationData() {
+        if (occDataPromise) return occDataPromise;
+        occDataPromise = (async () => {
+            let data;
+            try {
+                data = await occFetchJson(OCC_API_URL);
+            } catch (e) {
+                data = await occFetchJson(`${OCC_PROXY_PREFIX}${encodeURIComponent(OCC_API_URL)}`);
+            }
+            const grouped = { unknown: [], occupied: [], crimea: [], ordlo: [] };
+            for (const f of occCollectFeatures(data)) {
+                const cat = occClassifyFeature(f);
+                if (cat) grouped[cat].push(f);
+            }
+            occGrouped = grouped;
+
+            occParsedStyle = {};
+            for (const key of Object.keys(OCC_CATEGORIES)) {
+                const first = grouped[key].find(f => f.properties && (f.properties.fill || f.properties['fill-opacity'] !== undefined)) || grouped[key][0];
+                const p = (first && first.properties) || {};
+                const fill = typeof p.fill === 'string' && /^#[0-9a-f]{6}$/i.test(p.fill) ? p.fill.toLowerCase() : OCC_CATEGORIES[key].color;
+                const op = typeof p['fill-opacity'] === 'number' ? p['fill-opacity'] : OCC_DEFAULT_OPACITY;
+                occParsedStyle[key] = { color: fill, opacity: op };
+            }
+            return grouped;
+        })().catch(err => {
+            occDataPromise = null;
+            throw err;
+        });
+        return occDataPromise;
+    }
+
+    function occUserStyle(key) {
+        return (appSettings.occupation && appSettings.occupation[key]) || {};
+    }
+
+    function occColorExpr(key) {
+        const u = occUserStyle(key);
+        if (u.color) return u.color;
+        return ['coalesce', ['get', 'fill'], OCC_CATEGORIES[key].color];
+    }
+
+    function occOpacityExpr(key) {
+        const u = occUserStyle(key);
+        if (typeof u.opacity === 'number') return u.opacity / 100;
+        return ['coalesce', ['get', 'fill-opacity'], OCC_DEFAULT_OPACITY];
+    }
+
+    function ensureOccupationLayers(beforeId) {
+        for (const key of OCC_DRAW_ORDER) {
+            const sourceId = `occ-src-${key}`;
+            const layerId = `occ-fill-${key}`;
+            const fc = { type: 'FeatureCollection', features: occGrouped[key] || [] };
+            if (map.getSource(sourceId)) {
+                map.getSource(sourceId).setData(fc);
+            } else {
+                map.addSource(sourceId, { type: 'geojson', data: fc });
+            }
+            if (!map.getLayer(layerId)) {
+                map.addLayer({
+                    id: layerId,
+                    type: 'fill',
+                    source: sourceId,
+                    layout: { visibility: appSettings.showOccupation ? 'visible' : 'none' },
+                    paint: {
+                        'fill-color': occColorExpr(key),
+                        'fill-opacity': occOpacityExpr(key)
+                    }
+                }, beforeId);
+            }
+        }
+        applyOccupationSettings();
+        renderOccupationControls();
+    }
+
+    function applyOccupationSettings() {
+        if (!map) return;
+        for (const key of OCC_DRAW_ORDER) {
+            const layerId = `occ-fill-${key}`;
+            if (!map.getLayer(layerId)) continue;
+            map.setLayoutProperty(layerId, 'visibility', appSettings.showOccupation ? 'visible' : 'none');
+            map.setPaintProperty(layerId, 'fill-color', occColorExpr(key));
+            map.setPaintProperty(layerId, 'fill-opacity', occOpacityExpr(key));
+        }
+    }
+
+    function renderOccupationControls() {
+        const list = document.getElementById('occupationList');
+        if (!list) return;
+        list.innerHTML = '';
+        if (!appSettings.occupation) appSettings.occupation = {};
+
+        OCC_UI_ORDER.forEach(key => {
+            const cat = OCC_CATEGORIES[key];
+            const parsed = occParsedStyle[key] || { color: cat.color, opacity: OCC_DEFAULT_OPACITY };
+            const u = occUserStyle(key);
+            const curColor = u.color || parsed.color;
+            const curOpacity = typeof u.opacity === 'number' ? u.opacity : Math.round(parsed.opacity * 100);
+
+            const block = document.createElement('div');
+            block.className = 'occ-block';
+
+            const head = document.createElement('div');
+            head.className = 'occ-head';
+            const name = document.createElement('span');
+            name.className = 'occ-name';
+            name.textContent = cat.label;
+            const colorInp = document.createElement('input');
+            colorInp.type = 'color';
+            colorInp.value = curColor;
+            const resetB = document.createElement('button');
+            resetB.type = 'button';
+            resetB.className = 'occ-reset';
+            resetB.textContent = 'Из парсинга';
+            head.append(name, colorInp, resetB);
+
+            const row = document.createElement('div');
+            row.className = 'control-row';
+            const header = document.createElement('div');
+            header.className = 'control-header';
+            const lbl = document.createElement('span');
+            lbl.textContent = 'Прозрачность (непрозрачность заливки)';
+            const val = document.createElement('span');
+            val.className = 'control-val';
+            val.textContent = `${curOpacity}%`;
+            header.append(lbl, val);
+            const slider = document.createElement('input');
+            slider.type = 'range';
+            slider.min = '0';
+            slider.max = '100';
+            slider.step = '1';
+            slider.value = String(curOpacity);
+            row.append(header, slider);
+
+            block.append(head, row);
+            list.appendChild(block);
+
+            colorInp.addEventListener('input', () => {
+                appSettings.occupation[key] = { ...occUserStyle(key), color: colorInp.value };
+                saveSettings(appSettings);
+                applyOccupationSettings();
+            });
+            slider.addEventListener('input', () => {
+                val.textContent = `${slider.value}%`;
+                appSettings.occupation[key] = { ...occUserStyle(key), opacity: Number(slider.value) };
+                saveSettings(appSettings);
+                applyOccupationSettings();
+            });
+            resetB.addEventListener('click', () => {
+                delete appSettings.occupation[key];
+                saveSettings(appSettings);
+                applyOccupationSettings();
+                renderOccupationControls();
+            });
+        });
+    }
+
     map.on('style.load', () => {
         const layers = map.getStyle().layers;
+        loadOccupationData().catch(err => console.error('Ошибка загрузки оккупации:', err));
 
         for (const layer of layers) {
             if (layer.type === 'symbol') {
@@ -2595,11 +3211,14 @@
                 return villagesData;
             });
 
-        addGeoJsonLayer(map, 'forest', './forest.geojson', '#cae1c4', firstSymbolId, false)
+        addGeoJsonLayer(map, 'forest', './forest.geojson', '#cbdfc4', firstSymbolId, false)
             .then(() => townsPromise)
-            .then(boundTowns => addGeoJsonLayer(map, 'towns', boundTowns, '#ede0d0', firstSymbolId, true))
+            .then(boundTowns => addGeoJsonLayer(map, 'towns', boundTowns, '#f6e0d2', firstSymbolId, true))
             .then(() => villagesPromise)
-            .then(boundVillages => addGeoJsonLayer(map, 'villages', boundVillages, '#ede0d0', firstSymbolId, true, 10.0))
+            .then(boundVillages => addGeoJsonLayer(map, 'villages', boundVillages, '#f6e0d2', firstSymbolId, true, 10.0))
+            .then(() => loadOccupationData()
+                .then(() => ensureOccupationLayers(firstSymbolId))
+                .catch(err => console.error('Ошибка слоя оккупации:', err)))
             .then(() => fetch('./ukraine.geojson').then(r => {
                 if (!r.ok) throw new Error(`HTTP ${r.status} при загрузке ./ukraine.geojson`);
                 return r.json();
@@ -2608,12 +3227,12 @@
                 const outsideOsmLayer = createOutsideOsmLayer(ukraineData);
                 map.addLayer(outsideOsmLayer, firstSymbolId);
             })
-            .then(() => addLineLayer(map, 'doroga', './doroga.geojson', '#CED0CF', 1.4, 1, firstSymbolId, 10.0))
-            .then(() => addLineLayer(map, 'traca', './traca.geojson', '#CED0CF', 1.4, 1, firstSymbolId))
-            .then(() => addLineLayer(map, 'gromady', './gromady.geojson', '#e01b1b', 0.3, 0.2, firstSymbolId))
-            .then(() => addLineLayer(map, 'rayony_ukrainy', './rayony_ukrainy.geojson', '#e01b1b', 0.9, 0.2, firstSymbolId))
-            .then(() => addLineLayer(map, 'regions', './regions.geojson', '#e01b1b', 1.4, 0.9, firstSymbolId))
-            .then(() => addLineLayer(map, 'ukraine', './ukraine.geojson', '#e01b1b', 1.6, 1, firstSymbolId))
+            .then(() => addLineLayer(map, 'doroga', './doroga.geojson', '#cccdcf', 1.4, 1, firstSymbolId, 10.0))
+            .then(() => addLineLayer(map, 'traca', './traca.geojson', '#cccdcf', 1.4, 1, firstSymbolId))
+            .then(() => addLineLayer(map, 'gromady', './gromady.geojson', '#c9241e', 0.3, 0.2, firstSymbolId))
+            .then(() => addLineLayer(map, 'rayony_ukrainy', './rayony_ukrainy.geojson', '#c9241e', 0.9, 0.2, firstSymbolId))
+            .then(() => addLineLayer(map, 'regions', './regions.geojson', '#c9241e', 1.4, 0.9, firstSymbolId))
+            .then(() => addLineLayer(map, 'ukraine', './ukraine.geojson', '#c9241e', 2.0, 1, firstSymbolId))
             .then(() => { ensureUnitVectorsLayer(); bringTrackLayersToTop(); })
             .catch(err => console.error('Ошибка загрузки слоев:', err));
     });
@@ -2759,10 +3378,12 @@
             if (bounds.contains(lngLat)) {
                 const key = `${unit.file}::${unit.label}`;
                 if (!uniqueUnits.has(key)) {
-                    uniqueUnits.set(key, { file: unit.file, label: unit.label });
+                    uniqueUnits.set(key, { file: unit.file, label: unit.label, lat: lngLat.lat });
                 }
             }
         });
+
+        updateScoutRadiusLayer();
 
         if (uniqueUnits.size === 0) {
             disclaimerUnits.innerHTML = '<span class="disclaimer-empty">Нет объектов в кадре</span>';
@@ -2782,10 +3403,15 @@
             img.style.width = `${iconPx}px`;
             img.style.height = 'auto';
 
+            const wrap = document.createElement('span');
+            wrap.className = 'disclaimer-icon-wrap';
+
+            wrap.appendChild(img);
+
             const text = document.createElement('span');
             text.textContent = data.label;
 
-            item.appendChild(img);
+            item.appendChild(wrap);
             item.appendChild(text);
             disclaimerUnits.appendChild(item);
         });
@@ -3569,7 +4195,7 @@
         const cssHeight = mapCanvas.clientHeight;
 
         const maxSide = Math.max(rect.w, rect.h);
-        const target4kScale = Math.max(2, Math.min(4, 3840 / maxSide));
+	const target4kScale = Math.max(3, Math.min(4, 3840 / Math.max(1, maxSide)));
 
         const outCanvas = document.createElement('canvas');
         outCanvas.width = Math.round(rect.w * target4kScale);
@@ -3727,7 +4353,7 @@
             if (bounds.contains(lngLat)) {
                 const key = `${unit.file}::${unit.label}`;
                 if (!uniqueUnits.has(key)) {
-                    uniqueUnits.set(key, { file: unit.file, label: unit.label });
+                    uniqueUnits.set(key, { file: unit.file, label: unit.label, lat: lngLat.lat });
                 }
             }
         });
@@ -3768,14 +4394,14 @@
             } else {
                 let rowItems = [];
                 let rowW = 0;
-                const gap = 14;
+                const gap = 2;
                 ctxToMeasure.font = '700 14px Roboto, "Segoe UI", Arial, sans-serif';
 
                 uniqueUnits.forEach(data => {
                     const iconSize = getDisclaimerIconSize(data.file);
-                    const im = loadedIcons.get(data.file);
-                    const aspect = (im && im.naturalWidth > 0) ? (im.naturalHeight / im.naturalWidth) : 1;
-                    const drawH = iconSize * Math.min(1.2, Math.max(0.6, aspect));
+		    const im = loadedIcons.get(data.file);
+		    const aspect = (im && im.naturalWidth > 0) ? (im.naturalHeight / im.naturalWidth) : 1;
+                    const drawH = iconSize * aspect;
                     const textW = ctxToMeasure.measureText(data.label).width;
                     const itemW = iconSize + 6 + textW;
                     const rowH = Math.max(18, drawH);
@@ -3826,6 +4452,9 @@
         dCtx.quadraticCurveTo(x0, y0, x0 + r, y0);
         dCtx.closePath();
         dCtx.fill();
+
+        dCtx.lineWidth = 1;
+        dCtx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
         dCtx.stroke();
 
         dCtx.fillStyle = '#222';
@@ -3855,7 +4484,7 @@
             dCtx.fillStyle = '#9ca3af';
             dCtx.fillText('Нет объектов в кадре', pad, layout.rows[0].y);
         } else {
-            const gap = 14;
+            const gap = 6;
             layout.rows.forEach(row => {
                 let itemX = pad;
                 const centerY = row.y + row.h / 2;
@@ -3865,9 +4494,9 @@
                         dCtx.drawImage(im, itemX, centerY - it.drawH / 2, it.iconSize, it.drawH);
                     }
                     dCtx.fillStyle = '#222';
-                    dCtx.font = '700 14px Roboto, "Segoe UI", Arial, sans-serif';
+                    dCtx.font = '500 14px Roboto, "Segoe UI", Arial, sans-serif';
                     dCtx.textBaseline = 'middle';
-                    dCtx.fillText(it.data.label, itemX + it.iconSize + 6, centerY);
+                    dCtx.fillText(it.data.label, itemX + it.iconSize + 2, centerY);
                     itemX += it.itemW + gap;
                 });
             });
@@ -3875,8 +4504,9 @@
 
         dCtx.restore();
 
-        const destX = 16;
-        const destY = outCanvas.height - dCanvas.height - 16;
+        const marginPx = Math.round(16 * target4kScale);
+        const destX = marginPx;
+        const destY = outCanvas.height - dCanvas.height - marginPx;
         ctx.drawImage(dCanvas, destX, destY);
 
         if (appSettings.showTime) {
@@ -3886,7 +4516,7 @@
             const tText = getTimeString();
             const tW = ctx.measureText(tText).width + 24 * dScale;
             const tH = 30 * dScale;
-            const tx = 14, ty = 14, tr = 6 * dScale;
+            const tx = 14, ty = 14, tr = 3;
             ctx.beginPath();
             ctx.moveTo(tx + tr, ty);
             ctx.arcTo(tx + tW, ty, tx + tW, ty + tH, tr);
@@ -3894,15 +4524,16 @@
             ctx.arcTo(tx, ty + tH, tx, ty, tr);
             ctx.arcTo(tx, ty, tx + tW, ty, tr);
             ctx.closePath();
-            ctx.shadowColor = 'rgba(0,0,0,0.2)';
-            ctx.shadowBlur = 6;
-            ctx.fillStyle = '#f4f4f4';
+            ctx.shadowColor = 'rgba(0,0,0,0.12)';
+            ctx.shadowBlur = 4;
+            ctx.shadowOffsetY = 1;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.93)';
             ctx.fill();
             ctx.shadowColor = 'transparent';
-            ctx.lineWidth = 1.5;
-            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
             ctx.stroke();
-            ctx.fillStyle = '#111';
+            ctx.fillStyle = '#222';
             ctx.textBaseline = 'middle';
             ctx.fillText(tText, tx + 12 * dScale, ty + tH / 2 + 0.5);
             ctx.restore();
@@ -3981,23 +4612,27 @@
         }
 
         disclaimerText.textContent = appSettings.disclaimerText;
-        
+
         const dScale = appSettings.disclaimerScale / 100;
         if (window.innerWidth > 768) {
-            disclaimerBlock.style.width = `${320 * dScale}px`;
-            disclaimerBlock.style.padding = `${9 * dScale}px ${12 * dScale}px`;
-            disclaimerText.style.fontSize = `${14 * dScale}px`;
-            disclaimerUnits.style.gap = `${2 * dScale}px ${14 * dScale}px`;
-        } else {
-            disclaimerBlock.style.width = `${260 * dScale}px`;
-            disclaimerBlock.style.padding = `${8 * dScale}px ${10 * dScale}px`;
-            disclaimerText.style.fontSize = `${13 * dScale}px`;
-            disclaimerUnits.style.gap = `${2 * dScale}px ${10 * dScale}px`;
-        }
+    disclaimerBlock.style.width = `${320 * dScale}px`;
+    disclaimerBlock.style.padding = `${6 * dScale}px ${8 * dScale}px`;
+    disclaimerText.style.fontSize = `${14 * dScale}px`;
+    disclaimerText.style.marginBottom = `${2 * dScale}px`;
+    disclaimerUnits.style.gap = `${1 * dScale}px ${8 * dScale}px`;
+} else {
+    disclaimerBlock.style.width = `${260 * dScale}px`;
+    disclaimerBlock.style.padding = `${5 * dScale}px ${7 * dScale}px`;
+    disclaimerText.style.fontSize = `${13 * dScale}px`;
+    disclaimerText.style.marginBottom = `${2 * dScale}px`;
+    disclaimerUnits.style.gap = `${1 * dScale}px ${6 * dScale}px`;
+}
 
         applyTrackAndTimeSettings();
         refreshAllIcons();
         updateMarkersVisibility();
+        applyZagroziVisibility();
+        applyOccupationSettings();
     }
 
     const openBtn = document.getElementById('openSettingsBtn');
@@ -4017,6 +4652,10 @@
     const ctrlTownsBorderWidth = document.getElementById('ctrlTownsBorderWidth');
     const ctrlDisclaimerText = document.getElementById('ctrlDisclaimerText');
     const ctrlDisclaimerScale = document.getElementById('ctrlDisclaimerScale');
+    const ctrlZagroziShow = document.getElementById('ctrlZagroziShow');
+    const ctrlZagroziLabels = document.getElementById('ctrlZagroziLabels');
+    const ctrlZagroziSize = document.getElementById('ctrlZagroziSize');
+    const valZagroziSize = document.getElementById('valZagroziSize');
 
     const valSaturation = document.getElementById('valSaturation');
     const valDarkness = document.getElementById('valDarkness');
@@ -4061,6 +4700,14 @@
         ctrlDisclaimerText.value = appSettings.disclaimerText;
         ctrlDisclaimerScale.value = appSettings.disclaimerScale;
         valDisclaimerScale.textContent = `${appSettings.disclaimerScale}%`;
+
+        ctrlZagroziShow.checked = appSettings.zagroziShow;
+        ctrlZagroziLabels.checked = appSettings.zagroziLabels;
+        ctrlZagroziSize.value = appSettings.zagroziSize;
+        valZagroziSize.textContent = `${appSettings.zagroziSize} px`;
+        renderZagroziColorRows();
+        document.getElementById('ctrlOccupationShow').checked = !!appSettings.showOccupation;
+        renderOccupationControls();
     }
 
     function openModal() {
@@ -4150,6 +4797,25 @@
         applyAllSettingsToMap();
     });
 
+    ctrlZagroziShow.addEventListener('change', (e) => {
+        appSettings.zagroziShow = e.target.checked;
+        saveSettings(appSettings);
+        applyZagroziVisibility();
+    });
+
+    ctrlZagroziLabels.addEventListener('change', (e) => {
+        appSettings.zagroziLabels = e.target.checked;
+        saveSettings(appSettings);
+        applyZagroziVisibility();
+    });
+
+    ctrlZagroziSize.addEventListener('input', (e) => {
+        appSettings.zagroziSize = Number(e.target.value);
+        valZagroziSize.textContent = `${appSettings.zagroziSize} px`;
+        saveSettings(appSettings);
+        applyZagroziVisibility();
+    });
+
     ctrlTownsBorderWidth.addEventListener('input', (e) => {
         appSettings.townsBorderWidth = Number(e.target.value);
         valTownsBorderWidth.textContent = `${appSettings.townsBorderWidth} px`;
@@ -4170,8 +4836,14 @@
         applyAllSettingsToMap();
     });
 
+    document.getElementById('ctrlOccupationShow').addEventListener('change', (e) => {
+        appSettings.showOccupation = e.target.checked;
+        saveSettings(appSettings);
+        applyOccupationSettings();
+    });
+
     resetBtn.addEventListener('click', () => {
-        appSettings = { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {} };
+        appSettings = { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {}, zagroziColors: {}, occupation: {} };
         saveSettings(appSettings);
         syncUiWithSettings();
         applyAllSettingsToMap();
@@ -4199,8 +4871,6 @@
         }
     });
 
-
-    // ================== Трэклайны ==================
     let pendingTrack = [];
     let trackEditing = false;
     let extending = null;
@@ -4305,7 +4975,7 @@
     }
 
     function bringTrackLayersToTop() {
-        ['unit-tracks-sel', 'unit-tracks-line', 'pending-track-line', 'unit-tracks-pts', 'pending-track-pts', 'unit-vectors-line'].forEach(id => {
+        ['scout-radius-fill', 'scout-radius-line', 'unit-tracks-sel', 'unit-tracks-line', 'pending-track-line', 'unit-tracks-pts', 'pending-track-pts', 'unit-vectors-line'].forEach(id => {
             if (map.getLayer(id)) map.moveLayer(id);
         });
     }
@@ -4324,7 +4994,10 @@
         });
         if (map.getLayer('unit-tracks-sel')) map.setPaintProperty('unit-tracks-sel', 'line-width', appSettings.trackWidth + 5);
         timeBadge.style.transformOrigin = 'top left';
-        timeBadge.style.transform = `scale(${appSettings.disclaimerScale / 100})`;
+        const tbScale = appSettings.disclaimerScale / 100;
+        timeBadge.style.transform = `scale(${tbScale})`;
+        timeBadge.style.borderWidth = `${1 / tbScale}px`;
+        timeBadge.style.borderRadius = `${3 / tbScale}px`;
         updateTimeBadge();
     }
 
@@ -4454,7 +5127,6 @@
         }
     });
 
-    // перетаскивание / удаление вершин в редакторе
     let vDrag = null;
     function findTrackPts(owner) {
         if (owner.charAt(0) === 's') {
@@ -4578,7 +5250,6 @@
         }
     });
 
-    // ================== Реальное время ==================
     const timeBadge = document.getElementById('timeBadge');
     function pad2(n) { return String(n).padStart(2, '0'); }
     function getTimeString() {
@@ -4591,7 +5262,6 @@
     }
     setInterval(updateTimeBadge, 1000);
 
-    // ================== UI: время / трэк / подложка / цвета ==================
     const ctrlShowTime = document.getElementById('ctrlShowTime');
     const ctrlTrackColor = document.getElementById('ctrlTrackColor');
     const ctrlTrackWidth = document.getElementById('ctrlTrackWidth');
@@ -4681,7 +5351,6 @@
         });
     }
 
-    // ================== Автосохранение объектов и камеры ==================
     function saveUnitsState() {
         try {
             const c = map.getCenter();
@@ -4711,6 +5380,7 @@
 
     syncUiWithSettings();
     applyAllSettingsToMap();
+    loadZagroziPoints();
     try { localStorage.removeItem(UNITS_KEY); localStorage.removeItem(TRACKS_KEY); } catch (e) {}
     setInterval(saveUnitsState, 1000);
     window.addEventListener('beforeunload', saveUnitsState);
