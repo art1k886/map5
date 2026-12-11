@@ -781,9 +781,9 @@
                .disclaimer-units {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 6px; /* Уменьшили отступы между строками и элементами */
+    gap: 2px 6px;
     align-items: center;
-    margin-top: 0; /* Убрали верхний отступ */
+    margin-top: 0;
 }
 
          .disclaimer-unit-item {
@@ -2153,7 +2153,7 @@
         touchPitch: false,
         maxPitch: 0,
         touchZoomRotate: true,
-        pixelRatio: window.devicePixelRatio * 2 // Увеличивает плотность пикселей для 4K
+        pixelRatio: window.devicePixelRatio * 2
     });
 
     map.touchZoomRotate.disableRotation();
@@ -4333,7 +4333,11 @@
 
         const dScale = appSettings.disclaimerScale / 100;
         const dWidth = 320 * dScale;
-        const dPad = 16;
+        const dPad = 4;
+        const isDesk = window.innerWidth > 768;
+        const padX = (isDesk ? 8 : 7) * dScale;
+        const padTop = (isDesk ? 6 : 5) * dScale;
+        const padBottom = 4 * dScale;
 
         const dCanvas = document.createElement('canvas');
         dCanvas.width = Math.ceil((dWidth + dPad * 2) * target4kScale);
@@ -4342,8 +4346,8 @@
         dCtx.scale(target4kScale, target4kScale);
         dCtx.translate(dPad, dPad);
 
-        const pad = 11;
-        const maxWidth = dWidth - pad * 2;
+        const pad = padX;
+        const maxWidth = dWidth - padX * 2;
         const lineHeight = 14 * 1.4;
 
         const bounds = map.getBounds();
@@ -4372,7 +4376,7 @@
             ctxToMeasure.font = '500 14px Roboto, "Segoe UI", Arial, sans-serif';
             const words = appSettings.disclaimerText.split(' ');
             let line = '';
-            let y = pad;
+            let y = padTop;
             for (let i = 0; i < words.length; i++) {
                 const testLine = line + words[i] + ' ';
                 if (ctxToMeasure.measureText(testLine).width > maxWidth && line !== '') {
@@ -4384,7 +4388,7 @@
             }
             if (line.trim()) y += lineHeight;
 
-            y += 4;
+            y -= 2 * dScale;
             const dividerY = y;
 
             const rows = [];
@@ -4404,7 +4408,7 @@
                     const drawH = iconSize * aspect;
                     const textW = ctxToMeasure.measureText(data.label).width;
                     const itemW = iconSize + 6 + textW;
-                    const rowH = Math.max(18, drawH);
+                    const rowH = Math.max(14, drawH - 8);
 
                     if (rowItems.length > 0 && rowW + gap + itemW > maxWidth) {
                         const maxRowH = Math.max(...rowItems.map(it => it.rowH));
@@ -4423,7 +4427,7 @@
                 }
             }
 
-            return { totalH: y + pad, dividerY, rows };
+            return { totalH: y + padBottom, dividerY, rows };
         }
 
         const layout = computeDisclaimerLayout(dCtx);
@@ -4462,7 +4466,7 @@
         dCtx.textAlign = 'left';
         dCtx.font = '500 14px Roboto, "Segoe UI", Arial, sans-serif';
 
-        let recY = pad;
+        let recY = padTop;
         const recWords = appSettings.disclaimerText.split(' ');
         let recLine = '';
         for (let i = 0; i < recWords.length; i++) {
@@ -4504,7 +4508,7 @@
 
         dCtx.restore();
 
-        const marginPx = Math.round(16 * target4kScale);
+        const marginPx = Math.round((16 - dPad) * target4kScale);
         const destX = marginPx;
         const destY = outCanvas.height - dCanvas.height - marginPx;
         ctx.drawImage(dCanvas, destX, destY);
