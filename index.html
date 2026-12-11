@@ -63,15 +63,14 @@
             white-space: nowrap;
             line-height: 1;
             pointer-events: none;
+            text-shadow:
+                0 0 3px rgba(255, 255, 255, 0.9),
+                0 0 6px rgba(255, 255, 255, 0.65),
+                0 1px 2px rgba(255, 255, 255, 0.85);
         }
 
         .map-label::after {
-            content: attr(data-shadow);
-            position: absolute;
-            left: 1.5px;
-            top: 1.5px;
-            color: rgba(255, 255, 255, 0.75);
-            z-index: -1;
+            content: none;
         }
 
         .style-obl {
@@ -95,17 +94,29 @@
         }
 
         .custom-dot {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 4px;
-            background-color: #333333;
-            border: 1px solid #ffffff;
-            border-radius: 50%;
-            box-shadow: 0 0 0 0.6px rgba(0, 0, 0, 0.25);
-            transform: translate(-50%, -50%);
-        }
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5.5px;
+    height: 5.5px;
+    border-radius: 50%;
+    background-color: transparent;
+    border: 1px solid #444444;
+    box-shadow: 0 0 0 0.8px rgba(255, 255, 255, 0.8);
+    transform: translate(-50%, -50%);
+}
+
+.custom-dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.8px;
+    height: 1.8px;
+    border-radius: 50%;
+    background-color: #333333;
+    transform: translate(-50%, -50%);
+}
 
         .marker-with-dot .map-label {
             left: 6px;
@@ -744,31 +755,30 @@
             bottom: 16px;
             z-index: 880;
             width: 320px;
-            background: #ffffff;
-            border: 0.75px solid rgba(0, 0, 0, 0.65);
-            border-radius: 2.5px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-            padding: 14px;
-            font-family: Arial, sans-serif;
-            color: #1f2937;
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid rgba(0, 0, 0, 0.85);
+            border-radius: 3px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+            padding: 9px 12px;
+            font-family: Roboto, "Segoe UI", Arial, sans-serif;
+            color: #222;
             transition: opacity 0.2s ease;
             pointer-events: auto;
             transform-origin: bottom left;
         }
 
         .disclaimer-text {
-            font-size: 13px;
+            font-size: 14px;
+            font-weight: 500;
             line-height: 1.4;
-            margin-bottom: 8px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #e5e7eb;
-            color: #1f2937;
+            margin-bottom: 4px;
+            color: #222;
         }
 
         .disclaimer-units {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px 10px;
+            gap: 2px 14px;
             align-items: center;
         }
 
@@ -777,9 +787,9 @@
             align-items: center;
             gap: 6px;
             white-space: nowrap;
-            font-size: 13px;
-            color: #374151;
-            font-weight: 600;
+            font-size: 14px;
+            color: #222;
+            font-weight: 700;
         }
 
         .disclaimer-unit-item img {
@@ -787,6 +797,80 @@
             height: auto;
             object-fit: contain;
             flex-shrink: 0;
+        }
+
+        .disclaimer-empty {
+            font-size: 12px;
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        .time-badge {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            z-index: 880;
+            background: #f4f4f4;
+            border: 1.5px solid #333;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            padding: 5px 12px;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #111;
+            pointer-events: none;
+            user-select: none;
+            display: none;
+        }
+
+        .select-custom {
+            width: 100%;
+            margin-top: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            border-radius: 8px;
+            padding: 7px 8px;
+            font-size: 12.5px;
+            outline: none;
+        }
+        .select-custom option { color: #111; }
+
+        .color-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12.5px;
+            margin-bottom: 10px;
+        }
+        .color-line input[type="color"],
+        .icon-color-row input[type="color"] {
+            width: 38px;
+            height: 24px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: none;
+            cursor: pointer;
+        }
+        .icon-colors-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 10px;
+        }
+        .icon-color-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+        }
+        .icon-color-row img { width: 22px; height: auto; flex-shrink: 0; }
+        .icon-color-row .ic-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .icon-color-row .ic-reset {
+            background: none; border: none; color: rgba(255,255,255,0.6);
+            cursor: pointer; font-size: 14px; padding: 0 2px;
         }
 
         .disclaimer-empty {
@@ -1294,6 +1378,8 @@
 
 <div id="map"></div>
 
+<div class="time-badge" id="timeBadge"></div>
+
 <div class="top-right-controls">
     <button class="glass-icon-btn" id="copyApiKeyBtn" title="Скопировать API-ключ и код для другого сайта" aria-label="API ключ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1421,6 +1507,48 @@
                 </div>
                 <input type="range" id="ctrlShadowFloor" min="0" max="60" step="1" value="22">
             </div>
+
+            <div class="control-row">
+                <div class="control-header"><span>Подложка (вместо OSM)</span></div>
+                <select id="ctrlBasemap" class="select-custom"></select>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-label">Время и трэклайн</div>
+
+            <label class="toggle-row">
+                <span>Показывать реальное время (сверху слева)</span>
+                <input type="checkbox" id="ctrlShowTime" hidden>
+                <span class="switch"></span>
+            </label>
+
+            <div class="color-line" style="margin-top: 8px;">
+                <span>Цвет трэклайна</span>
+                <input type="color" id="ctrlTrackColor" value="#8c86e8">
+            </div>
+
+            <div class="control-row">
+                <div class="control-header">
+                    <span>Толщина трэклайна</span>
+                    <span class="control-val" id="valTrackWidth">6 px</span>
+                </div>
+                <input type="range" id="ctrlTrackWidth" min="1" max="16" step="0.5" value="6">
+            </div>
+
+            <div class="control-row">
+                <div class="control-header">
+                    <span>Прозрачность трэклайна (непрозрачность)</span>
+                    <span class="control-val" id="valTrackOpacity">85%</span>
+                </div>
+                <input type="range" id="ctrlTrackOpacity" min="10" max="100" step="5" value="85">
+            </div>
+            <div class="control-header" style="opacity:.6;font-size:11px;">Ctrl + клик по карте — точки трэка (открывается редактор). Затем выберите БПЛА внизу или нажмите Enter, чтобы сохранить трэк без БПЛА. Enter также закрывает редактор (точки скрываются), ПКМ по карте — открывает снова. В редакторе точки можно таскать, Shift+клик по точке — удалить. Клик по крайней точке линии (или по БПЛА с трэком в режиме редактора) — продлить: кликайте по карте, Enter/Esc — закончить. Esc — отмена, Ctrl+Z — убрать точку. Ctrl + перетаскивание БПЛА двигает его вместе с трэком.</div>
+        </div>
+
+        <div class="settings-section">
+            <div class="section-label">Цвета иконок</div>
+            <div class="icon-colors-list" id="iconColorsList"></div>
         </div>
 
         <div class="settings-section">
@@ -1511,21 +1639,28 @@
         showTownsBorders: true,
         townsBorderWidth: 0.5,
         disclaimerText: DEFAULT_DISCLAIMER_TEXT,
-        disclaimerScale: 100
+        disclaimerScale: 100,
+        showTime: true,
+        outsideBasemap: 'osm',
+        trackColor: '#8c86e8',
+        trackWidth: 6,
+        trackOpacity: 85,
+        unitColors: {}
     };
 
     function loadSettings() {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return { ...DEFAULT_SETTINGS, customUnitScales: {} };
+            if (!raw) return { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {} };
             const parsed = JSON.parse(raw);
             return {
                 ...DEFAULT_SETTINGS,
                 ...parsed,
-                customUnitScales: parsed.customUnitScales || {}
+                customUnitScales: parsed.customUnitScales || {},
+                unitColors: parsed.unitColors || {}
             };
         } catch (e) {
-            return { ...DEFAULT_SETTINGS, customUnitScales: {} };
+            return { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {} };
         }
     }
 
@@ -1580,17 +1715,143 @@
         }
     });
 
+    const BASEMAPS = {
+        osm:       { label: 'OpenStreetMap',      maxZoom: 19, url: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png` },
+        gsat:      { label: 'Google Спутник',     maxZoom: 19, url: (z, x, y) => `https://mt1.google.com/vt/lyrs=s&x=${x}&y=${y}&z=${z}` },
+        ghyb:      { label: 'Google Гибрид',      maxZoom: 19, url: (z, x, y) => `https://mt1.google.com/vt/lyrs=y&x=${x}&y=${y}&z=${z}` },
+        gmap:      { label: 'Google Карта',       maxZoom: 19, url: (z, x, y) => `https://mt1.google.com/vt/lyrs=m&x=${x}&y=${y}&z=${z}` },
+        esri:      { label: 'Esri Спутник',       maxZoom: 19, url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}` },
+        topo:      { label: 'OpenTopoMap',        maxZoom: 17, url: (z, x, y) => `https://tile.opentopomap.org/${z}/${x}/${y}.png` },
+        cartoLight:{ label: 'Carto Светлая',      maxZoom: 19, url: (z, x, y) => `https://a.basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png` },
+        cartoDark: { label: 'Carto Тёмная',       maxZoom: 19, url: (z, x, y) => `https://a.basemaps.cartocdn.com/dark_all/${z}/${x}/${y}.png` }
+    };
+    function getBasemap() { return BASEMAPS[appSettings.outsideBasemap] || BASEMAPS.osm; }
+
+    // ----- перекраска иконок (сохраняет тени/светлые блики, а не плоская заливка) -----
+    const iconSrcCache = new Map();
+    const iconSrcPending = new Set();
+
+    function rgbToHsl(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        let h = 0, s = 0; const l = (mx + mn) / 2;
+        if (mx !== mn) {
+            const d = mx - mn;
+            s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+            if (mx === r) h = (g - b) / d + (g < b ? 6 : 0);
+            else if (mx === g) h = (b - r) / d + 2;
+            else h = (r - g) / d + 4;
+            h /= 6;
+        }
+        return [h, s, l];
+    }
+    function hslToRgb(h, s, l) {
+        if (s === 0) { const v = Math.round(l * 255); return [v, v, v]; }
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+        const f = (t) => {
+            if (t < 0) t += 1; if (t > 1) t -= 1;
+            if (t < 1 / 6) return p + (q - p) * 6 * t;
+            if (t < 1 / 2) return q;
+            if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+            return p;
+        };
+        return [Math.round(f(h + 1 / 3) * 255), Math.round(f(h) * 255), Math.round(f(h - 1 / 3) * 255)];
+    }
+    function recolorImageToDataURL(img, targetHex) {
+        const w = img.naturalWidth, h = img.naturalHeight;
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0);
+        const id = cx.getImageData(0, 0, w, h);
+        const d = id.data;
+
+        let sx = 0, sy = 0, sS = 0, sL = 0, wt = 0;
+        for (let i = 0; i < d.length; i += 4) {
+            if (d[i + 3] < 140) continue;
+            const [ph, ps, pl] = rgbToHsl(d[i], d[i + 1], d[i + 2]);
+            if (ps < 0.25 || pl < 0.08 || pl > 0.95) continue;
+            sx += Math.cos(ph * 2 * Math.PI) * ps; sy += Math.sin(ph * 2 * Math.PI) * ps;
+            sS += ps * ps; sL += pl * ps; wt += ps;
+        }
+        let bH = 0, bS = 0.8, bL = 0.5;
+        if (wt > 0) {
+            bH = (Math.atan2(sy, sx) / (2 * Math.PI) + 1) % 1;
+            bS = Math.max(0.2, sS / wt);
+            bL = Math.min(0.9, Math.max(0.1, sL / wt));
+        }
+        const t = targetHex.replace('#', '');
+        const [tH, tS, tL] = rgbToHsl(parseInt(t.substr(0, 2), 16), parseInt(t.substr(2, 2), 16), parseInt(t.substr(4, 2), 16));
+        const dH = tH - bH;
+        const sRatio = Math.min(2.2, tS / bS);
+
+        for (let i = 0; i < d.length; i += 4) {
+            if (d[i + 3] === 0) continue;
+            const [ph, ps, pl] = rgbToHsl(d[i], d[i + 1], d[i + 2]);
+            if (ps < 0.12) {
+                // нейтральные пиксели (белая обводка/чёрные детали) оставляем, но слегка тонируем тёмные
+                continue;
+            }
+            const nh = ((ph + dH) % 1 + 1) % 1;
+            const ns = Math.max(0, Math.min(1, ps * sRatio));
+            const nl = tL <= bL ? pl * (tL / bL) : pl + (1 - pl) * ((tL - bL) / (1 - bL));
+            const [r, g, b] = hslToRgb(nh, ns, Math.max(0, Math.min(1, nl)));
+            d[i] = r; d[i + 1] = g; d[i + 2] = b;
+        }
+        cx.putImageData(id, 0, 0);
+        return c.toDataURL('image/png');
+    }
+    function getIconSrc(file) {
+        const orig = `./icons/${file}`;
+        const hex = appSettings.unitColors && appSettings.unitColors[file];
+        if (!hex) return orig;
+        const key = file + '|' + hex;
+        if (iconSrcCache.has(key)) return iconSrcCache.get(key);
+        if (!iconSrcPending.has(key)) {
+            iconSrcPending.add(key);
+            const im = new Image();
+            im.onload = () => {
+                try { iconSrcCache.set(key, recolorImageToDataURL(im, hex)); }
+                catch (e) { iconSrcCache.set(key, orig); }
+                iconSrcPending.delete(key);
+                refreshAllIcons();
+            };
+            im.onerror = () => iconSrcPending.delete(key);
+            im.src = orig;
+        }
+        return orig;
+    }
+    function refreshAllIcons() {
+        document.querySelectorAll('img[data-icon-file]').forEach(im => {
+            const s = getIconSrc(im.dataset.iconFile);
+            if (im.getAttribute('src') !== s) im.src = s;
+        });
+        if (typeof updateDisclaimerUnits === 'function') updateDisclaimerUnits();
+    }
+
     const CUSTOM_LABELS_MAX_ZOOM = 12;
+
+    const VIEW_KEY = 'karta_np_view_v1';
+    const UNITS_KEY = 'karta_np_units_v1';
+    const SAVED_VIEW = (() => { try { return JSON.parse(localStorage.getItem(VIEW_KEY)); } catch (e) { return null; } })();
 
     const map = new maplibregl.Map({
         container: 'map',
         style: 'https://api.maptiler.com/maps/01a15d84-49c8-768b-8c27-37c84b553d7e/style.json?key=NxVg5ozWhACUzHBh2DZr',
-        center: [33.56587, 51.87999],
-        zoom: 8.3,
+        center: (SAVED_VIEW && SAVED_VIEW.center) || [33.56587, 51.87999],
+        zoom: (SAVED_VIEW && typeof SAVED_VIEW.zoom === 'number') ? SAVED_VIEW.zoom : 8.3,
+        bearing: 0,
+        pitch: 0,
         preserveDrawingBuffer: true,
-        dragRotate: true,
+        dragRotate: false,
+        pitchWithRotate: false,
+        touchPitch: false,
+        maxPitch: 0,
         touchZoomRotate: true
     });
+
+    map.touchZoomRotate.disableRotation();
+    map.keyboard.disableRotation();
 
     function darkenHex(hex, percent) {
         const h = hex.replace('#', '');
@@ -1832,7 +2093,7 @@
         const maxCache = 200;
 
         function getTileTexture(gl, mapInstance, z, x, y) {
-            const key = `${z}/${x}/${y}`;
+            const key = `${appSettings.outsideBasemap}/${z}/${x}/${y}`;
             if (tileCache.has(key)) {
                 const entry = tileCache.get(key);
                 tileCache.delete(key);
@@ -1867,7 +2128,7 @@
             img.onerror = () => {
                 entry.loading = false;
             };
-            img.src = `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+            img.src = getBasemap().url(z, x, y);
             return null;
         }
 
@@ -1932,7 +2193,7 @@
             render(gl, matrix) {
                 if (!program || !vertexBuffer || !mapRef) return;
 
-                const z = Math.max(0, Math.min(19, Math.round(mapRef.getZoom() + 1)));
+                const z = Math.max(0, Math.min(getBasemap().maxZoom, Math.round(mapRef.getZoom() + 1)));
                 const numTiles = Math.pow(2, z);
                 const tileSize = 1.0 / numTiles;
 
@@ -2234,7 +2495,7 @@
             features.push({
                 type: 'Feature',
                 properties: {
-                    color: u.color || '#e01b1b'
+                    color: (appSettings.unitColors && appSettings.unitColors[u.file]) || u.color || '#e01b1b'
                 },
                 geometry: {
                     type: 'LineString',
@@ -2252,12 +2513,15 @@
     }
 
     function updateUnitVectorsLayer() {
+        updateTracksLayer();
         if (!map || !map.getSource('unit-vectors')) return;
         map.getSource('unit-vectors').setData(buildUnitVectorsGeoJSON());
     }
 
     function ensureUnitVectorsLayer() {
-        if (!map || map.getSource('unit-vectors')) return;
+        if (!map) return;
+        ensureTrackLayers();
+        if (map.getSource('unit-vectors')) return;
         map.addSource('unit-vectors', {
             type: 'geojson',
             data: buildUnitVectorsGeoJSON()
@@ -2350,7 +2614,7 @@
             .then(() => addLineLayer(map, 'rayony_ukrainy', './rayony_ukrainy.geojson', '#e01b1b', 0.9, 0.2, firstSymbolId))
             .then(() => addLineLayer(map, 'regions', './regions.geojson', '#e01b1b', 1.4, 0.9, firstSymbolId))
             .then(() => addLineLayer(map, 'ukraine', './ukraine.geojson', '#e01b1b', 1.6, 1, firstSymbolId))
-            .then(() => ensureUnitVectorsLayer())
+            .then(() => { ensureUnitVectorsLayer(); bringTrackLayersToTop(); })
             .catch(err => console.error('Ошибка загрузки слоев:', err));
     });
 
@@ -2512,7 +2776,8 @@
 
             const iconPx = getDisclaimerIconSize(data.file);
             const img = document.createElement('img');
-            img.src = `./icons/${data.file}`;
+            img.src = getIconSrc(data.file);
+            img.dataset.iconFile = data.file;
             img.alt = data.label;
             img.style.width = `${iconPx}px`;
             img.style.height = 'auto';
@@ -2566,28 +2831,48 @@
 
     document.addEventListener('keydown', (e) => {
         if (document.activeElement === speedInput || document.activeElement === labelInput) return;
-        if ((e.key === 'Delete' || e.key === 'Backspace') && hoveredUnit) {
-            removeSpawnedUnit(hoveredUnit);
+        if (e.key === 'Delete' || e.key === 'Backspace') {
+            if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) return;
+            if (typeof selectedTrack !== 'undefined' && selectedTrack) { deleteSelectedTrack(); return; }
+            if (hoveredUnit) removeSpawnedUnit(hoveredUnit);
         }
     });
 
-    function spawnUnitOnMap(item) {
+    function spawnUnitOnMap(item, opts) {
         const center = map.getCenter();
         const angleStep = (spawnCountOffset * 45) * (Math.PI / 180);
         const radiusPx = (spawnCountOffset % 6) * 14;
         spawnCountOffset++;
 
         const centerPx = map.project(center);
-        const targetLngLat = map.unproject([
+        let targetLngLat = map.unproject([
             centerPx.x + Math.cos(angleStep) * radiusPx,
             centerPx.y + Math.sin(angleStep) * radiusPx
         ]);
+        let initTrack = [];
+        let initAngle = 0;
+        if (opts && opts.restore) {
+            targetLngLat = { lng: opts.restore.lng, lat: opts.restore.lat };
+            initTrack = opts.restore.track || [];
+            initAngle = opts.restore.angle || 0;
+        } else if (pendingTrack.length > 0) {
+            const pts = pendingTrack.slice();
+            const last = pts[pts.length - 1];
+            targetLngLat = { lng: last[0], lat: last[1] };
+            initTrack = pts.slice(0, -1);
+            if (pts.length >= 2) {
+                initAngle = (bearingDeg(pts[pts.length - 2], last) - 270 + 360) % 360;
+            }
+            pendingTrack = [];
+            updatePendingTrack();
+        }
 
         const wrapper = document.createElement('div');
         wrapper.className = 'spawned-unit';
 
         const img = document.createElement('img');
-        img.src = `./icons/${item.file}`;
+        img.src = getIconSrc(item.file);
+        img.dataset.iconFile = item.file;
         img.alt = item.label;
         img.draggable = false;
         img.style.width = `${getEffectiveUnitSize(item.file)}px`;
@@ -2618,7 +2903,8 @@
             marker: marker,
             angle: 0,
             speed: 0,
-            color: '#e01b1b'
+            color: '#e01b1b',
+            track: initTrack
         };
 
         if (img.complete && img.naturalWidth > 0) {
@@ -2646,6 +2932,15 @@
             if (unitObj.speed > 0) updateUnitVectorsLayer();
         }
 
+        function moveTrackWith(newLngLat) {
+            if (dragWholeTrack && mouseStartLngLat) {
+                const dLng = newLngLat.lng - mouseStartLngLat.lng;
+                const dLat = newLngLat.lat - mouseStartLngLat.lat;
+                unitObj.track = dragWholeTrack.map(p => [p[0] + dLng, p[1] + dLat]);
+            }
+            updateTracksLayer();
+        }
+
         wrapper.addEventListener('wheel', (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -2660,6 +2955,8 @@
             removeSpawnedUnit(unitObj);
         });
 
+        let dragWholeTrack = null;
+        let mouseMoved = false;
         let isMouseDragging = false;
         let mouseStart = null;
         let mouseStartLngLat = null;
@@ -2677,6 +2974,8 @@
             isMouseDragging = true;
             mouseStart = { x: e.clientX, y: e.clientY };
             mouseStartLngLat = marker.getLngLat();
+            dragWholeTrack = (e.ctrlKey && unitObj.track && unitObj.track.length) ? unitObj.track.map(p => [p[0], p[1]]) : null;
+            mouseMoved = false;
             map.dragPan.disable();
         }
 
@@ -2692,8 +2991,10 @@
             const startPx = map.project(mouseStartLngLat);
             const dx = e.clientX - mouseStart.x;
             const dy = e.clientY - mouseStart.y;
+            if (Math.abs(dx) > 3 || Math.abs(dy) > 3) mouseMoved = true;
             const newLngLat = map.unproject([startPx.x + dx, startPx.y + dy]);
             marker.setLngLat(newLngLat);
+            moveTrackWith(newLngLat);
             updateDisclaimerUnits();
             if (unitObj.speed > 0) updateUnitVectorsLayer();
         }
@@ -2701,7 +3002,9 @@
         function onWindowMouseUp() {
             if (!isMouseDragging) return;
             isMouseDragging = false;
+            dragWholeTrack = null;
             map.dragPan.enable();
+            if (!mouseMoved && trackEditing && unitObj.track && unitObj.track.length) startExtend(String(unitObj.id), 'end');
         }
 
         img.addEventListener('mousedown', onImgMouseDown);
@@ -2835,6 +3138,9 @@
             map.touchZoomRotate.enable();
         };
 
+        unitObj.setAngle = applyRotation;
+        applyRotation(initAngle);
+        wrapper.classList.remove('rotating');
         spawnedUnits.push(unitObj);
         updateUnitsCounter();
     }
@@ -2872,7 +3178,8 @@
         btn.title = `Добавить: ${item.label}`;
 
         const img = document.createElement('img');
-        img.src = `./icons/${item.file}`;
+        img.src = getIconSrc(item.file);
+        img.dataset.iconFile = item.file;
         img.alt = item.label;
 
         const span = document.createElement('span');
@@ -2891,7 +3198,8 @@
                 subBtn.title = `Добавить: ${sub.label}`;
 
                 const subImg = document.createElement('img');
-                subImg.src = `./icons/${sub.file}`;
+                subImg.src = getIconSrc(sub.file);
+                subImg.dataset.iconFile = sub.file;
                 subImg.alt = sub.label;
 
                 const subSpan = document.createElement('span');
@@ -2932,7 +3240,8 @@
             info.className = 'unit-size-info';
 
             const img = document.createElement('img');
-            img.src = `./icons/${item.file}`;
+            img.src = getIconSrc(item.file);
+            img.dataset.iconFile = item.file;
             img.alt = item.label;
 
             const name = document.createElement('span');
@@ -3303,14 +3612,17 @@
                 const computed = window.getComputedStyle(item.labelEl);
 
                 if (p.dot) {
-                    ctx.beginPath();
-                    ctx.arc(pos.x, pos.y, 1.5, 0, Math.PI * 2);
-                    ctx.fillStyle = '#333333';
-                    ctx.fill();
-                    ctx.lineWidth = 1;
-                    ctx.strokeStyle = '#ffffff';
-                    ctx.stroke();
-                }
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, 2.5, 0, Math.PI * 2);
+    ctx.lineWidth = 0.9;
+    ctx.strokeStyle = '#444444';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, 0.85, 0, Math.PI * 2);
+    ctx.fillStyle = '#333333';
+    ctx.fill();
+}
 
                 const fontWeight = computed.fontWeight || '400';
                 const fontSize = computed.fontSize || '10px';
@@ -3319,18 +3631,22 @@
                 const letterSpacing = parseFloat(computed.letterSpacing) || 0;
                 const text = p.type === 'obl' ? p.name.toUpperCase() : p.name;
 
+                const textX = p.dot ? pos.x + 6 : pos.x;
+                const textY = p.dot ? pos.y + 4 : pos.y;
+
+                ctx.save();
                 ctx.font = `${fontWeight} ${fontSize} ${fontFamily}`;
                 ctx.textBaseline = p.dot ? 'top' : 'middle';
                 ctx.textAlign = p.dot ? 'left' : 'center';
 
-                const textX = p.dot ? pos.x + 6 : pos.x;
-                const textY = p.dot ? pos.y + 4 : pos.y;
-
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-                drawTrackedText(ctx, text, textX + 1.5, textY + 1.5, letterSpacing);
+                ctx.shadowColor = 'rgba(255, 255, 255, 1.9)';
+                ctx.shadowBlur = 10;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
 
                 ctx.fillStyle = color;
                 drawTrackedText(ctx, text, textX, textY, letterSpacing);
+                ctx.restore();
             });
         }
 
@@ -3400,9 +3716,9 @@
         dCtx.scale(target4kScale, target4kScale);
         dCtx.translate(dPad, dPad);
 
-        const pad = 14;
+        const pad = 11;
         const maxWidth = dWidth - pad * 2;
-        const lineHeight = 13 * 1.4;
+        const lineHeight = 14 * 1.4;
 
         const bounds = map.getBounds();
         const uniqueUnits = new Map();
@@ -3422,12 +3738,12 @@
                 const im = new Image();
                 im.onload = () => { loadedIcons.set(data.file, im); resolve(); };
                 im.onerror = () => resolve();
-                im.src = `./icons/${data.file}`;
+                im.src = getIconSrc(data.file);
             }))
         );
 
         function computeDisclaimerLayout(ctxToMeasure) {
-            ctxToMeasure.font = '13px Arial, sans-serif';
+            ctxToMeasure.font = '500 14px Roboto, "Segoe UI", Arial, sans-serif';
             const words = appSettings.disclaimerText.split(' ');
             let line = '';
             let y = pad;
@@ -3442,9 +3758,8 @@
             }
             if (line.trim()) y += lineHeight;
 
-            y += 8;
+            y += 4;
             const dividerY = y;
-            y += 8;
 
             const rows = [];
             if (uniqueUnits.size === 0) {
@@ -3453,8 +3768,8 @@
             } else {
                 let rowItems = [];
                 let rowW = 0;
-                const gap = 10;
-                ctxToMeasure.font = '600 13px Arial, sans-serif';
+                const gap = 14;
+                ctxToMeasure.font = '700 14px Roboto, "Segoe UI", Arial, sans-serif';
 
                 uniqueUnits.forEach(data => {
                     const iconSize = getDisclaimerIconSize(data.file);
@@ -3463,12 +3778,12 @@
                     const drawH = iconSize * Math.min(1.2, Math.max(0.6, aspect));
                     const textW = ctxToMeasure.measureText(data.label).width;
                     const itemW = iconSize + 6 + textW;
-                    const rowH = Math.max(20, drawH);
+                    const rowH = Math.max(18, drawH);
 
                     if (rowItems.length > 0 && rowW + gap + itemW > maxWidth) {
                         const maxRowH = Math.max(...rowItems.map(it => it.rowH));
                         rows.push({ items: rowItems, y, h: maxRowH });
-                        y += maxRowH + 6;
+                        y += maxRowH + 2;
                         rowItems = [];
                         rowW = 0;
                     }
@@ -3494,11 +3809,11 @@
         dCtx.scale(target4kScale, target4kScale);
         dCtx.translate(dPad, dPad);
 
-        dCtx.fillStyle = '#ffffff';
-        dCtx.strokeStyle = 'rgba(0, 0, 0, 0.65)';
-        dCtx.lineWidth = 0.75;
+        dCtx.fillStyle = 'rgba(255, 255, 255, 0.93)';
+        dCtx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
+        dCtx.lineWidth = 1;
         dCtx.beginPath();
-        const r = 2.5;
+        const r = 3;
         const x0 = 0, y0 = 0, w0 = dWidth, h0 = totalH;
         dCtx.moveTo(x0 + r, y0);
         dCtx.lineTo(x0 + w0 - r, y0);
@@ -3513,10 +3828,10 @@
         dCtx.fill();
         dCtx.stroke();
 
-        dCtx.fillStyle = '#1f2937';
+        dCtx.fillStyle = '#222';
         dCtx.textBaseline = 'top';
         dCtx.textAlign = 'left';
-        dCtx.font = '13px Arial, sans-serif';
+        dCtx.font = '500 14px Roboto, "Segoe UI", Arial, sans-serif';
 
         let recY = pad;
         const recWords = appSettings.disclaimerText.split(' ');
@@ -3535,19 +3850,12 @@
             dCtx.fillText(recLine.trim(), pad, recY);
         }
 
-        dCtx.beginPath();
-        dCtx.strokeStyle = '#e5e7eb';
-        dCtx.lineWidth = 1;
-        dCtx.moveTo(pad, layout.dividerY);
-        dCtx.lineTo(dWidth - pad, layout.dividerY);
-        dCtx.stroke();
-
         if (uniqueUnits.size === 0) {
             dCtx.font = 'italic 12px Arial, sans-serif';
             dCtx.fillStyle = '#9ca3af';
             dCtx.fillText('Нет объектов в кадре', pad, layout.rows[0].y);
         } else {
-            const gap = 10;
+            const gap = 14;
             layout.rows.forEach(row => {
                 let itemX = pad;
                 const centerY = row.y + row.h / 2;
@@ -3556,8 +3864,8 @@
                     if (im && im.naturalWidth > 0) {
                         dCtx.drawImage(im, itemX, centerY - it.drawH / 2, it.iconSize, it.drawH);
                     }
-                    dCtx.fillStyle = '#374151';
-                    dCtx.font = '600 13px Arial, sans-serif';
+                    dCtx.fillStyle = '#222';
+                    dCtx.font = '700 14px Roboto, "Segoe UI", Arial, sans-serif';
                     dCtx.textBaseline = 'middle';
                     dCtx.fillText(it.data.label, itemX + it.iconSize + 6, centerY);
                     itemX += it.itemW + gap;
@@ -3570,6 +3878,35 @@
         const destX = 16;
         const destY = outCanvas.height - dCanvas.height - 16;
         ctx.drawImage(dCanvas, destX, destY);
+
+        if (appSettings.showTime) {
+            ctx.save();
+            ctx.scale(target4kScale, target4kScale);
+            ctx.font = `600 ${15 * dScale}px "Segoe UI", Roboto, Arial, sans-serif`;
+            const tText = getTimeString();
+            const tW = ctx.measureText(tText).width + 24 * dScale;
+            const tH = 30 * dScale;
+            const tx = 14, ty = 14, tr = 6 * dScale;
+            ctx.beginPath();
+            ctx.moveTo(tx + tr, ty);
+            ctx.arcTo(tx + tW, ty, tx + tW, ty + tH, tr);
+            ctx.arcTo(tx + tW, ty + tH, tx, ty + tH, tr);
+            ctx.arcTo(tx, ty + tH, tx, ty, tr);
+            ctx.arcTo(tx, ty, tx + tW, ty, tr);
+            ctx.closePath();
+            ctx.shadowColor = 'rgba(0,0,0,0.2)';
+            ctx.shadowBlur = 6;
+            ctx.fillStyle = '#f4f4f4';
+            ctx.fill();
+            ctx.shadowColor = 'transparent';
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = '#333';
+            ctx.stroke();
+            ctx.fillStyle = '#111';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(tText, tx + 12 * dScale, ty + tH / 2 + 0.5);
+            ctx.restore();
+        }
 
         const blob = await new Promise(resolve => outCanvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('Не удалось сформировать PNG');
@@ -3648,16 +3985,18 @@
         const dScale = appSettings.disclaimerScale / 100;
         if (window.innerWidth > 768) {
             disclaimerBlock.style.width = `${320 * dScale}px`;
-            disclaimerBlock.style.padding = `${14 * dScale}px`;
-            disclaimerText.style.fontSize = `${13 * dScale}px`;
-            disclaimerUnits.style.gap = `${6 * dScale}px ${10 * dScale}px`;
+            disclaimerBlock.style.padding = `${9 * dScale}px ${12 * dScale}px`;
+            disclaimerText.style.fontSize = `${14 * dScale}px`;
+            disclaimerUnits.style.gap = `${2 * dScale}px ${14 * dScale}px`;
         } else {
             disclaimerBlock.style.width = `${260 * dScale}px`;
-            disclaimerBlock.style.padding = `${10 * dScale}px ${12 * dScale}px`;
-            disclaimerText.style.fontSize = `${12 * dScale}px`;
-            disclaimerUnits.style.gap = `${4 * dScale}px ${8 * dScale}px`;
+            disclaimerBlock.style.padding = `${8 * dScale}px ${10 * dScale}px`;
+            disclaimerText.style.fontSize = `${13 * dScale}px`;
+            disclaimerUnits.style.gap = `${2 * dScale}px ${10 * dScale}px`;
         }
 
+        applyTrackAndTimeSettings();
+        refreshAllIcons();
         updateMarkersVisibility();
     }
 
@@ -3688,6 +4027,14 @@
     const valDisclaimerScale = document.getElementById('valDisclaimerScale');
 
     function syncUiWithSettings() {
+        ctrlShowTime.checked = appSettings.showTime;
+        ctrlTrackColor.value = appSettings.trackColor;
+        ctrlTrackWidth.value = appSettings.trackWidth;
+        valTrackWidth.textContent = `${appSettings.trackWidth} px`;
+        ctrlTrackOpacity.value = appSettings.trackOpacity;
+        valTrackOpacity.textContent = `${appSettings.trackOpacity}%`;
+        ctrlBasemap.value = appSettings.outsideBasemap;
+        renderIconColors();
         ctrlSaturation.value = appSettings.saturation;
         valSaturation.textContent = `${appSettings.saturation}%`;
 
@@ -3824,7 +4171,7 @@
     });
 
     resetBtn.addEventListener('click', () => {
-        appSettings = { ...DEFAULT_SETTINGS, customUnitScales: {} };
+        appSettings = { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {} };
         saveSettings(appSettings);
         syncUiWithSettings();
         applyAllSettingsToMap();
@@ -3852,8 +4199,522 @@
         }
     });
 
+
+    // ================== Трэклайны ==================
+    let pendingTrack = [];
+    let trackEditing = false;
+    let extending = null;
+    const undoStack = [];
+    function pushUndo(fn) {
+        undoStack.push(fn);
+        if (undoStack.length > 200) undoStack.shift();
+    }
+    let rubber = null;
+    let standaloneTracks = [];
+    let standaloneSeq = 0;
+    const TRACKS_KEY = 'karta_np_tracks_v1';
+
+    function bearingDeg(a, b) {
+        const p1 = a[1] * Math.PI / 180, p2 = b[1] * Math.PI / 180;
+        const dl = (b[0] - a[0]) * Math.PI / 180;
+        const y = Math.sin(dl) * Math.cos(p2);
+        const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+        return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    }
+
+    function buildTracksGeoJSON() {
+        const features = [];
+        spawnedUnits.forEach(u => {
+            if (!u.track || u.track.length < 1) return;
+            const p = u.marker.getLngLat();
+            features.push({ type: 'Feature', properties: { owner: String(u.id) }, geometry: { type: 'LineString', coordinates: [...u.track, [p.lng, p.lat]] } });
+        });
+        standaloneTracks.forEach(t => {
+            if (t.pts.length >= 2) features.push({ type: 'Feature', properties: { owner: t.id }, geometry: { type: 'LineString', coordinates: t.pts } });
+        });
+        return { type: 'FeatureCollection', features };
+    }
+
+    function buildTrackPointsGeoJSON() {
+        const features = [];
+        if (!trackEditing) return { type: 'FeatureCollection', features };
+        spawnedUnits.forEach(u => (u.track || []).forEach((p, i) => features.push({
+            type: 'Feature', properties: { owner: String(u.id), idx: i }, geometry: { type: 'Point', coordinates: p }
+        })));
+        standaloneTracks.forEach(t => t.pts.forEach((p, i) => features.push({
+            type: 'Feature', properties: { owner: t.id, idx: i }, geometry: { type: 'Point', coordinates: p }
+        })));
+        return { type: 'FeatureCollection', features };
+    }
+
+    function updateTracksLayer() {
+        if (!map) return;
+        const s = map.getSource('unit-tracks');
+        if (s) s.setData(buildTracksGeoJSON());
+        const p = map.getSource('track-points');
+        if (p) p.setData(buildTrackPointsGeoJSON());
+    }
+
+    function buildPendingGeoJSON() {
+        const features = [];
+        if (pendingTrack.length >= 2) {
+            features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: pendingTrack } });
+        }
+        pendingTrack.forEach(p => features.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: p } }));
+        if (rubber) features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: rubber } });
+        return { type: 'FeatureCollection', features };
+    }
+
+    function updatePendingTrack() {
+        if (!map || !map.getSource('pending-track')) return;
+        map.getSource('pending-track').setData(buildPendingGeoJSON());
+    }
+
+    function setTrackEditing(v) {
+        trackEditing = v;
+        updateTracksLayer();
+        updatePendingTrack();
+    }
+
+    function ensureTrackLayers() {
+        if (!map || map.getSource('unit-tracks')) return;
+        const op = appSettings.trackOpacity / 100;
+        const linePaint = (o) => ({
+            'line-color': appSettings.trackColor,
+            'line-width': appSettings.trackWidth,
+            'line-opacity': o
+        });
+        const ptPaint = {
+            'circle-radius': 5,
+            'circle-color': appSettings.trackColor,
+            'circle-stroke-color': '#ffffff',
+            'circle-stroke-width': 1.5
+        };
+        const layout = { 'line-cap': 'round', 'line-join': 'round' };
+        map.addSource('unit-tracks', { type: 'geojson', data: buildTracksGeoJSON() });
+        map.addLayer({ id: 'unit-tracks-line', type: 'line', source: 'unit-tracks', layout, paint: linePaint(op) });
+        map.addLayer({
+            id: 'unit-tracks-sel', type: 'line', source: 'unit-tracks', filter: ['==', ['get', 'owner'], selectedTrack || ''], layout,
+            paint: { 'line-color': '#ffffff', 'line-width': appSettings.trackWidth + 5, 'line-opacity': 0.95 }
+        }, 'unit-tracks-line');
+        map.addSource('track-points', { type: 'geojson', data: buildTrackPointsGeoJSON() });
+        map.addLayer({ id: 'unit-tracks-pts', type: 'circle', source: 'track-points', paint: ptPaint });
+        map.addSource('pending-track', { type: 'geojson', data: buildPendingGeoJSON() });
+        map.addLayer({ id: 'pending-track-line', type: 'line', source: 'pending-track', filter: ['==', '$type', 'LineString'], layout, paint: linePaint(op * 0.7) });
+        map.addLayer({ id: 'pending-track-pts', type: 'circle', source: 'pending-track', filter: ['==', '$type', 'Point'], paint: ptPaint });
+    }
+
+    function bringTrackLayersToTop() {
+        ['unit-tracks-sel', 'unit-tracks-line', 'pending-track-line', 'unit-tracks-pts', 'pending-track-pts', 'unit-vectors-line'].forEach(id => {
+            if (map.getLayer(id)) map.moveLayer(id);
+        });
+    }
+
+    function applyTrackAndTimeSettings() {
+        const op = appSettings.trackOpacity / 100;
+        [['unit-tracks-line', op], ['pending-track-line', op * 0.7]].forEach(([id, o]) => {
+            if (map.getLayer(id)) {
+                map.setPaintProperty(id, 'line-color', appSettings.trackColor);
+                map.setPaintProperty(id, 'line-width', appSettings.trackWidth);
+                map.setPaintProperty(id, 'line-opacity', o);
+            }
+        });
+        ['unit-tracks-pts', 'pending-track-pts'].forEach(id => {
+            if (map.getLayer(id)) map.setPaintProperty(id, 'circle-color', appSettings.trackColor);
+        });
+        if (map.getLayer('unit-tracks-sel')) map.setPaintProperty('unit-tracks-sel', 'line-width', appSettings.trackWidth + 5);
+        timeBadge.style.transformOrigin = 'top left';
+        timeBadge.style.transform = `scale(${appSettings.disclaimerScale / 100})`;
+        updateTimeBadge();
+    }
+
+    let selectedTrack = null;
+    function selectTrack(owner) {
+        selectedTrack = owner;
+        if (map.getLayer('unit-tracks-sel')) map.setFilter('unit-tracks-sel', ['==', ['get', 'owner'], owner || '']);
+    }
+    function getExtendAnchor() {
+        if (!extending) return null;
+        if (extending.owner.charAt(0) === 's') {
+            const t = standaloneTracks.find(t => t.id === extending.owner);
+            if (!t || !t.pts.length) return null;
+            return extending.end === 'start' ? t.pts[0] : t.pts[t.pts.length - 1];
+        }
+        const u = spawnedUnits.find(u => String(u.id) === extending.owner);
+        if (!u) return null;
+        if (extending.end === 'start') return (u.track && u.track[0]) || null;
+        const p = u.marker.getLngLat();
+        return [p.lng, p.lat];
+    }
+    function stopExtend() {
+        extending = null;
+        rubber = null;
+        updatePendingTrack();
+    }
+    function startExtend(owner, end) {
+        if (!trackEditing) setTrackEditing(true);
+        extending = { owner, end };
+        selectTrack(owner);
+        showToast('Продление трэка: кликайте по карте. Enter / Esc — закончить');
+    }
+    function addExtendPoint(lngLat) {
+        if (!extending) return;
+        const pt = [lngLat.lng, lngLat.lat];
+        if (extending.owner.charAt(0) === 's') {
+            const t = standaloneTracks.find(t => t.id === extending.owner);
+            if (!t) return stopExtend();
+            if (extending.end === 'start') {
+                t.pts.unshift(pt);
+                pushUndo(() => { t.pts.shift(); });
+            } else {
+                t.pts.push(pt);
+                pushUndo(() => { t.pts.pop(); });
+            }
+        } else {
+            const u = spawnedUnits.find(u => String(u.id) === extending.owner);
+            if (!u) return stopExtend();
+            if (extending.end === 'start') {
+                u.track.unshift(pt);
+                pushUndo(() => { if (spawnedUnits.includes(u)) u.track.shift(); });
+            } else {
+                const old = u.marker.getLngLat();
+                const prevAngle = u.angle;
+                u.track.push([old.lng, old.lat]);
+                pushUndo(() => {
+                    if (!spawnedUnits.includes(u)) return;
+                    u.track.pop();
+                    u.marker.setLngLat(old);
+                    if (u.setAngle) { u.setAngle(prevAngle); u.wrapper.classList.remove('rotating'); }
+                });
+                u.marker.setLngLat(lngLat);
+                if (u.setAngle) {
+                    u.setAngle((bearingDeg([old.lng, old.lat], pt) - 270 + 360) % 360);
+                    u.wrapper.classList.remove('rotating');
+                }
+                updateDisclaimerUnits();
+            }
+        }
+        rubber = null;
+        updatePendingTrack();
+        updateUnitVectorsLayer();
+        updateTracksLayer();
+    }
+
+    function deleteSelectedTrack() {
+        if (!selectedTrack) return false;
+        stopExtend();
+        if (selectedTrack.charAt(0) === 's') {
+            const before = standaloneTracks.slice();
+            standaloneTracks = standaloneTracks.filter(t => t.id !== selectedTrack);
+            pushUndo(() => { standaloneTracks = before; });
+        } else {
+            const u = spawnedUnits.find(u => String(u.id) === selectedTrack);
+            if (u) {
+                const oldTrack = u.track;
+                u.track = [];
+                pushUndo(() => { if (spawnedUnits.includes(u)) u.track = oldTrack; });
+            }
+        }
+        selectTrack(null);
+        updateTracksLayer();
+        showToast('Трэк удалён');
+        return true;
+    }
+    map.on('click', (e) => {
+        const oe = e.originalEvent;
+        if (!oe || oe.ctrlKey || oe.metaKey) return;
+        if (oe.target && oe.target.closest && oe.target.closest('.spawned-unit')) return;
+        if (hitVertex(e.point)) return;
+        if (extending) { addExtendPoint(e.lngLat); return; }
+        let owner = null;
+        if (map.getLayer('unit-tracks-line')) {
+            const r = 8;
+            const fs = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['unit-tracks-line'] });
+            if (fs.length) owner = String(fs[0].properties.owner);
+        }
+        selectTrack(owner);
+    });
+
+    map.on('click', (e) => {
+        const oe = e.originalEvent;
+        if (!oe || !(oe.ctrlKey || oe.metaKey)) return;
+        if (oe.target && oe.target.closest && oe.target.closest('.spawned-unit')) return;
+        if (extending) { addExtendPoint(e.lngLat); return; }
+        if (!trackEditing) setTrackEditing(true);
+        pendingTrack.push([e.lngLat.lng, e.lngLat.lat]);
+        updatePendingTrack();
+        showToast(`Точек: ${pendingTrack.length}. БПЛА внизу — создать в последней точке, Enter — сохранить трэк`);
+    });
+
+    map.on('contextmenu', (e) => {
+        e.originalEvent.preventDefault();
+        if (!trackEditing) {
+            setTrackEditing(true);
+            showToast('Редактор трэков открыт (Enter — закрыть)');
+        }
+    });
+
+    // перетаскивание / удаление вершин в редакторе
+    let vDrag = null;
+    function findTrackPts(owner) {
+        if (owner.charAt(0) === 's') {
+            const t = standaloneTracks.find(t => t.id === owner);
+            return t ? t.pts : null;
+        }
+        const u = spawnedUnits.find(u => String(u.id) === owner);
+        return u ? u.track : null;
+    }
+    function hitVertex(point) {
+        if (!trackEditing || !map.getLayer('unit-tracks-pts')) return null;
+        const r = 8;
+        const fs = map.queryRenderedFeatures([[point.x - r, point.y - r], [point.x + r, point.y + r]], { layers: ['unit-tracks-pts'] });
+        return fs.length ? fs[0].properties : null;
+    }
+    map.on('mousedown', (e) => {
+        const oe = e.originalEvent;
+        if (oe.button !== 0 || oe.ctrlKey || oe.metaKey) return;
+        const f = hitVertex(e.point);
+        if (!f) return;
+        const owner = String(f.owner);
+        if (oe.shiftKey) {
+            const pts = findTrackPts(owner);
+            if (pts) {
+                const removed = pts[f.idx].slice();
+                const idx = f.idx;
+                const before = standaloneTracks.slice();
+                pts.splice(idx, 1);
+                standaloneTracks = standaloneTracks.filter(t => t.pts.length >= 2);
+                pushUndo(() => {
+                    standaloneTracks = before;
+                    const p = findTrackPts(owner);
+                    if (p) p.splice(idx, 0, removed);
+                });
+                updateTracksLayer();
+            }
+            return;
+        }
+        e.preventDefault();
+        const origPts = findTrackPts(owner);
+        vDrag = { owner, idx: f.idx, sx: e.point.x, sy: e.point.y, moved: false, orig: origPts && origPts[f.idx] ? origPts[f.idx].slice() : null };
+        map.dragPan.disable();
+    });
+    map.on('mousemove', (e) => {
+        if (vDrag) {
+            if (!vDrag.moved) {
+                if (Math.hypot(e.point.x - vDrag.sx, e.point.y - vDrag.sy) < 4) return;
+                vDrag.moved = true;
+            }
+            const pts = findTrackPts(vDrag.owner);
+            if (pts && pts[vDrag.idx]) {
+                pts[vDrag.idx] = [e.lngLat.lng, e.lngLat.lat];
+                updateTracksLayer();
+            }
+            return;
+        }
+        if (extending) {
+            const a = getExtendAnchor();
+            if (a) { rubber = [a, [e.lngLat.lng, e.lngLat.lat]]; updatePendingTrack(); }
+        }
+        if (trackEditing) map.getCanvas().style.cursor = hitVertex(e.point) ? 'pointer' : '';
+    });
+    window.addEventListener('mouseup', () => {
+        if (vDrag) {
+            const d = vDrag;
+            vDrag = null;
+            map.dragPan.enable();
+            if (d.moved && d.orig) {
+                pushUndo(() => {
+                    const p = findTrackPts(d.owner);
+                    if (p && p[d.idx]) p[d.idx] = d.orig;
+                });
+            }
+            if (!d.moved) {
+                const pts = findTrackPts(d.owner);
+                if (pts) {
+                    if (d.idx === 0) startExtend(d.owner, 'start');
+                    else if (d.owner.charAt(0) === 's' && d.idx === pts.length - 1) startExtend(d.owner, 'end');
+                }
+            }
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+        if (backdrop.classList.contains('open')) return;
+        if (extending && (e.key === 'Enter' || e.key === 'Escape')) {
+            e.preventDefault();
+            stopExtend();
+            showToast('Продление закончено');
+            return;
+        }
+        if (e.key === 'Enter' && (trackEditing || pendingTrack.length)) {
+            e.preventDefault();
+            if (pendingTrack.length >= 2) {
+                standaloneTracks.push({ id: 's' + (++standaloneSeq), pts: pendingTrack.slice() });
+            }
+            pendingTrack = [];
+            updatePendingTrack();
+            setTrackEditing(false);
+            showToast('Редактор трэков закрыт (ПКМ по карте — открыть)');
+        } else if (e.key === 'Escape' && pendingTrack.length) {
+            pendingTrack = [];
+            updatePendingTrack();
+            showToast('Трэк отменён');
+        } else if ((e.ctrlKey || e.metaKey) && (e.code === 'KeyZ' || e.key === 'z' || e.key === 'я')) {
+            if (pendingTrack.length) {
+                e.preventDefault();
+                pendingTrack.pop();
+                updatePendingTrack();
+            } else if (undoStack.length) {
+                e.preventDefault();
+                const fn = undoStack.pop();
+                try { fn(); } catch (err) {}
+                rubber = null;
+                updateTracksLayer();
+                updateUnitVectorsLayer();
+                updateDisclaimerUnits();
+                updatePendingTrack();
+            }
+        }
+    });
+
+    // ================== Реальное время ==================
+    const timeBadge = document.getElementById('timeBadge');
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function getTimeString() {
+        const d = new Date();
+        return `Станом на ${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+    function updateTimeBadge() {
+        timeBadge.textContent = getTimeString();
+        timeBadge.style.display = appSettings.showTime ? 'block' : 'none';
+    }
+    setInterval(updateTimeBadge, 1000);
+
+    // ================== UI: время / трэк / подложка / цвета ==================
+    const ctrlShowTime = document.getElementById('ctrlShowTime');
+    const ctrlTrackColor = document.getElementById('ctrlTrackColor');
+    const ctrlTrackWidth = document.getElementById('ctrlTrackWidth');
+    const valTrackWidth = document.getElementById('valTrackWidth');
+    const ctrlTrackOpacity = document.getElementById('ctrlTrackOpacity');
+    const valTrackOpacity = document.getElementById('valTrackOpacity');
+    const ctrlBasemap = document.getElementById('ctrlBasemap');
+    const iconColorsList = document.getElementById('iconColorsList');
+
+    Object.entries(BASEMAPS).forEach(([id, b]) => {
+        const o = document.createElement('option');
+        o.value = id; o.textContent = b.label;
+        ctrlBasemap.appendChild(o);
+    });
+
+    ctrlShowTime.addEventListener('change', (e) => {
+        appSettings.showTime = e.target.checked;
+        saveSettings(appSettings);
+        applyAllSettingsToMap();
+    });
+    ctrlTrackColor.addEventListener('input', (e) => {
+        appSettings.trackColor = e.target.value;
+        saveSettings(appSettings);
+        applyAllSettingsToMap(false);
+    });
+    ctrlTrackWidth.addEventListener('input', (e) => {
+        appSettings.trackWidth = Number(e.target.value);
+        valTrackWidth.textContent = `${appSettings.trackWidth} px`;
+        saveSettings(appSettings);
+        applyAllSettingsToMap(false);
+    });
+    ctrlTrackOpacity.addEventListener('input', (e) => {
+        appSettings.trackOpacity = Number(e.target.value);
+        valTrackOpacity.textContent = `${appSettings.trackOpacity}%`;
+        saveSettings(appSettings);
+        applyAllSettingsToMap(false);
+    });
+    ctrlBasemap.addEventListener('change', (e) => {
+        appSettings.outsideBasemap = e.target.value;
+        saveSettings(appSettings);
+        map.triggerRepaint();
+    });
+
+    let iconColorTimer = null;
+    function renderIconColors() {
+        iconColorsList.innerHTML = '';
+        ALL_SIZE_UNITS.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'icon-color-row';
+
+            const im = document.createElement('img');
+            im.src = getIconSrc(item.file);
+            im.dataset.iconFile = item.file;
+
+            const name = document.createElement('span');
+            name.className = 'ic-name';
+            name.textContent = item.label;
+
+            const inp = document.createElement('input');
+            inp.type = 'color';
+            inp.value = appSettings.unitColors[item.file] || unitColorCache.get(item.file) || '#d62828';
+            inp.addEventListener('input', () => {
+                clearTimeout(iconColorTimer);
+                iconColorTimer = setTimeout(() => {
+                    appSettings.unitColors[item.file] = inp.value;
+                    saveSettings(appSettings);
+                    refreshAllIcons();
+                    updateUnitVectorsLayer();
+                }, 120);
+            });
+
+            const rst = document.createElement('button');
+            rst.className = 'ic-reset';
+            rst.type = 'button';
+            rst.title = 'Вернуть оригинальный цвет';
+            rst.textContent = '↺';
+            rst.addEventListener('click', () => {
+                delete appSettings.unitColors[item.file];
+                saveSettings(appSettings);
+                refreshAllIcons();
+                updateUnitVectorsLayer();
+                inp.value = unitColorCache.get(item.file) || '#d62828';
+            });
+
+            row.append(im, name, inp, rst);
+            iconColorsList.appendChild(row);
+        });
+    }
+
+    // ================== Автосохранение объектов и камеры ==================
+    function saveUnitsState() {
+        try {
+            const c = map.getCenter();
+            localStorage.setItem(VIEW_KEY, JSON.stringify({ center: [c.lng, c.lat], zoom: map.getZoom() }));
+        } catch (e) {}
+    }
+
+    function restoreUnitsState() {
+        try {
+            standaloneTracks = JSON.parse(localStorage.getItem(TRACKS_KEY) || '[]');
+            standaloneSeq = standaloneTracks.length;
+            standaloneTracks.forEach((t, i) => { t.id = 's' + (i + 1); });
+            updateTracksLayer();
+        } catch (e) { standaloneTracks = []; }
+        try {
+            const arr = JSON.parse(localStorage.getItem(UNITS_KEY) || '[]');
+            arr.forEach(s => {
+                const entry = ALL_SIZE_UNITS.find(x => x.file === s.file);
+                if (!entry) return;
+                spawnUnitOnMap({ file: s.file, label: s.defaultLabel || entry.label }, { restore: s });
+                const u = spawnedUnits[spawnedUnits.length - 1];
+                if (u) { u.label = s.label || u.defaultLabel; u.speed = s.speed || 0; }
+            });
+            updateUnitsCounter();
+        } catch (e) {}
+    }
+
     syncUiWithSettings();
     applyAllSettingsToMap();
+    try { localStorage.removeItem(UNITS_KEY); localStorage.removeItem(TRACKS_KEY); } catch (e) {}
+    setInterval(saveUnitsState, 1000);
+    window.addEventListener('beforeunload', saveUnitsState);
+    document.addEventListener('visibilitychange', saveUnitsState);
 </script>
 
 </body>
