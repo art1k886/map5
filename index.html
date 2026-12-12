@@ -186,6 +186,23 @@
                 drop-shadow(0 0 6px rgba(255, 255, 255, 1));
         }
 
+        .unit-altitude {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: none;
+            white-space: nowrap;
+            line-height: 1;
+            font-family: Roboto, "Segoe UI", Arial, sans-serif;
+            font-weight: 700;
+            pointer-events: none;
+            user-select: none;
+            z-index: 3;
+            text-shadow:
+                0 0 3px rgba(255, 255, 255, 0.95),
+                0 0 6px rgba(255, 255, 255, 0.7);
+        }
+
         .spawned-angle-badge {
             position: absolute;
             top: -28px;
@@ -503,6 +520,89 @@
             border-radius: 4px;
         }
 
+
+        #openAreasBtn.has-hidden::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #60a5fa;
+            box-shadow: 0 0 0 2px rgba(16, 18, 22, 0.9);
+        }
+        #openAreasBtn { position: relative; }
+
+        .areas-popover { width: 320px; }
+        .areas-counter {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .areas-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .areas-tab {
+            flex: 1;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9px;
+            padding: 6px 0;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .areas-tab:hover { background: rgba(255, 255, 255, 0.12); }
+        .areas-tab.active {
+            color: #fff;
+            background: rgba(96, 165, 250, 0.28);
+            border-color: rgba(147, 197, 253, 0.6);
+        }
+        .areas-search {
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #fff;
+            border-radius: 8px;
+            padding: 7px 9px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            margin-bottom: 8px;
+        }
+        .areas-search:focus { border-color: rgba(96, 165, 250, 0.8); }
+        .areas-actions {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .areas-actions .popover-reset-all { flex: 1; }
+        .areas-list { gap: 0; min-height: 80px; }
+        .areas-row {
+            gap: 10px;
+            padding: 6px 2px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .areas-row > span:first-child { flex: 1; min-width: 0; }
+        .areas-empty {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.55);
+            padding: 14px 4px;
+            text-align: center;
+        }
+        .areas-hint {
+            margin-top: 8px;
+            font-size: 10.5px;
+            line-height: 1.35;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
         .unit-size-item {
             display: flex;
             flex-direction: column;
@@ -791,7 +891,7 @@
     align-items: center;
     gap: 2px;
     white-space: nowrap;
-    font-size: 14px;
+    font-size: inherit;
     color: #222;
     font-weight: 500;
     line-height: 1;
@@ -1302,6 +1402,7 @@
 
         body.taking-screenshot .top-right-controls,
         body.taking-screenshot .unit-sizes-popover,
+        body.taking-screenshot .areas-popover,
         body.taking-screenshot .speed-popover,
         body.taking-screenshot .spawn-dock-wrapper,
         body.taking-screenshot .spawn-sub-menu,
@@ -1344,6 +1445,7 @@
                 right: 10px;
                 width: 270px;
             }
+            .areas-popover { width: 300px; }
             .glass-icon-btn {
                 width: 38px;
                 height: 38px;
@@ -1394,7 +1496,7 @@
                 padding-bottom: 0;
             }
             .disclaimer-unit-item {
-                font-size: 11px;
+                font-size: inherit;
                 font-weight: 500;
                 gap: 3px;
             }
@@ -1469,6 +1571,14 @@
         </svg>
     </button>
 
+    <button class="glass-icon-btn" id="openAreasBtn" title="Области и районы: какие показывать" aria-label="Области и районы">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+            <line x1="8" y1="2" x2="8" y2="18"></line>
+            <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+    </button>
+
     <button class="glass-icon-btn" id="openSnipBtn" title="Скриншот области в 4K (буфер обмена)" aria-label="Скриншот области">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
@@ -1492,6 +1602,24 @@
     <div class="unit-sizes-list" id="unitSizesList"></div>
 </div>
 
+<div class="unit-sizes-popover areas-popover" id="areasPopover">
+    <div class="popover-header">
+        <span class="popover-title">Области и районы</span>
+        <span class="areas-counter" id="areasCounter"></span>
+    </div>
+    <div class="areas-tabs" id="areasTabs">
+        <button type="button" class="areas-tab active" data-tab="regions">Области</button>
+        <button type="button" class="areas-tab" data-tab="districts">Районы</button>
+    </div>
+    <input type="text" class="areas-search" id="areasSearch" placeholder="Поиск…" autocomplete="off">
+    <div class="areas-actions">
+        <button type="button" class="popover-reset-all" id="areasAllOnBtn">Включить все</button>
+        <button type="button" class="popover-reset-all" id="areasAllOffBtn">Выключить все</button>
+    </div>
+    <div class="unit-sizes-list areas-list" id="areasList"></div>
+    <div class="areas-hint">Выключенные области/районы показываются как территория вне Украины (без слоёв geojson).</div>
+</div>
+
 <div class="speed-popover" id="speedPopover">
     <div class="speed-popover-header">
         <span id="speedPopoverTitle">Параметры объекта</span>
@@ -1513,6 +1641,16 @@
         <button type="button" class="speed-preset-btn" data-speed="800">800</button>
     </div>
     <div class="speed-dist-hint" id="speedDistHint">Дистанция за 1 мин: 0 км</div>
+    <label class="toggle-row">
+        <span>Поле зрения (10 км)</span>
+        <input type="checkbox" id="fovInput" hidden>
+        <span class="switch"></span>
+    </label>
+    <div class="speed-field-label">Высота</div>
+    <div class="speed-input-wrap">
+        <input type="number" id="altInput" min="0" max="30000" step="50" placeholder="не указана">
+        <span class="speed-input-unit">м</span>
+    </div>
     <div class="speed-actions">
         <button type="button" class="speed-btn-apply" id="speedApplyBtn">Применить</button>
         <button type="button" class="speed-btn-clear" id="speedClearBtn">Сброс</button>
@@ -1762,7 +1900,9 @@
         zagroziSize: 26,
         zagroziColors: {},
         showOccupation: true,
-        occupation: {}
+        occupation: {},
+        hiddenRegions: [],
+        hiddenDistricts: []
     };
 
     function loadSettings() {
@@ -1776,7 +1916,9 @@
                 customUnitScales: parsed.customUnitScales || {},
                 unitColors: parsed.unitColors || {},
                 zagroziColors: parsed.zagroziColors || {},
-                occupation: parsed.occupation || {}
+                occupation: parsed.occupation || {},
+                hiddenRegions: Array.isArray(parsed.hiddenRegions) ? parsed.hiddenRegions : [],
+                hiddenDistricts: Array.isArray(parsed.hiddenDistricts) ? parsed.hiddenDistricts : []
             };
         } catch (e) {
             return { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {}, zagroziColors: {}, occupation: {} };
@@ -1975,6 +2117,10 @@
         });
         if (typeof updateDisclaimerUnits === 'function') updateDisclaimerUnits();
         if (typeof refreshZagroziIcons === 'function') refreshZagroziIcons();
+        if (typeof spawnedUnits !== 'undefined' && typeof refreshUnitAltitude === 'function') {
+            spawnedUnits.forEach(refreshUnitAltitude);
+            if (typeof updateUnitVectorsLayer === 'function') updateUnitVectorsLayer();
+        }
     }
 
     const ZAGROZI_TYPES = [
@@ -2357,26 +2503,25 @@
             .catch(err => console.error(`Ошибка линейного слоя ${name}:`, err));
     }
 
-    function createOutsideOsmLayer(ukraineData) {
-        const rings = [];
-        const collect = (geom) => {
-            if (!geom) return;
-            if (geom.type === 'Polygon') {
-                geom.coordinates.forEach(r => rings.push(r));
-            } else if (geom.type === 'MultiPolygon') {
-                geom.coordinates.forEach(poly => poly.forEach(r => rings.push(r)));
-            } else if (geom.type === 'GeometryCollection') {
-                geom.geometries.forEach(collect);
-            }
-        };
-        if (ukraineData.type === 'FeatureCollection') {
-            ukraineData.features.forEach(f => collect(f.geometry));
-        } else if (ukraineData.type === 'Feature') {
-            collect(ukraineData.geometry);
-        } else {
-            collect(ukraineData);
+    function collectPolygonsFromGeometry(geom, out) {
+        if (!geom) return;
+        if (geom.type === 'Polygon') {
+            out.push(geom.coordinates);
+        } else if (geom.type === 'MultiPolygon') {
+            geom.coordinates.forEach(poly => out.push(poly));
+        } else if (geom.type === 'LineString') {
+            const c = geom.coordinates;
+            if (c.length >= 4 && c[0][0] === c[c.length - 1][0] && c[0][1] === c[c.length - 1][1]) out.push([c]);
+        } else if (geom.type === 'MultiLineString') {
+            geom.coordinates.forEach(c => {
+                if (c.length >= 4 && c[0][0] === c[c.length - 1][0] && c[0][1] === c[c.length - 1][1]) out.push([c]);
+            });
+        } else if (geom.type === 'GeometryCollection') {
+            geom.geometries.forEach(g => collectPolygonsFromGeometry(g, out));
         }
+    }
 
+    function triangulateWorldMinusRings(rings) {
         const worldRing = [
             [-180, -85],
             [ 180, -85],
@@ -2409,7 +2554,58 @@
             vertices[i * 2] = flatCoords[idx];
             vertices[i * 2 + 1] = flatCoords[idx + 1];
         }
+        return vertices;
+    }
 
+    function triangulatePolygons(polys) {
+        const chunks = [];
+        let total = 0;
+        for (const poly of polys) {
+            const flat = [];
+            const holes = [];
+            poly.forEach((ring, ri) => {
+                if (!ring || ring.length < 4) return;
+                if (ri > 0) {
+                    if (!flat.length) return;
+                    holes.push(flat.length / 2);
+                }
+                for (const pt of ring) {
+                    const mc = maplibregl.MercatorCoordinate.fromLngLat(pt);
+                    flat.push(mc.x, mc.y);
+                }
+            });
+            if (flat.length < 6) continue;
+            let tris;
+            try { tris = earcut(flat, holes, 2); } catch (e) { continue; }
+            const v = new Float32Array(tris.length * 2);
+            for (let k = 0; k < tris.length; k++) {
+                v[k * 2] = flat[tris[k] * 2];
+                v[k * 2 + 1] = flat[tris[k] * 2 + 1];
+            }
+            chunks.push(v);
+            total += v.length;
+        }
+        const out = new Float32Array(total);
+        let off = 0;
+        for (const c of chunks) { out.set(c, off); off += c.length; }
+        return out;
+    }
+
+    function createOutsideOsmLayer(ukraineData) {
+        const rings = [];
+        const polys = [];
+        if (ukraineData.type === 'FeatureCollection') {
+            ukraineData.features.forEach(f => collectPolygonsFromGeometry(f.geometry, polys));
+        } else if (ukraineData.type === 'Feature') {
+            collectPolygonsFromGeometry(ukraineData.geometry, polys);
+        } else {
+            collectPolygonsFromGeometry(ukraineData, polys);
+        }
+        polys.forEach(poly => poly.forEach(r => rings.push(r)));
+        return createMaskedOsmLayer('osm-outside-masked', triangulateWorldMinusRings(rings));
+    }
+
+    function createMaskedOsmLayer(layerId, vertices) {
         const triCount = vertices.length / 6;
         const triBox = new Float32Array(triCount * 4);
         for (let t = 0; t < triCount; t++) {
@@ -2510,7 +2706,7 @@
         let loc = null;
 
         return {
-            id: 'osm-outside-masked',
+            id: layerId,
             type: 'custom',
             onAdd(mapInstance, gl) {
                 mapRef = mapInstance;
@@ -2569,6 +2765,16 @@
                     minTone: gl.getUniformLocation(program, 'u_min_tone'),
                     maxTone: gl.getUniformLocation(program, 'u_max_tone')
                 };
+            },
+            onRemove(mapInstance, gl) {
+                geomCache.forEach(e => { if (e.buf) gl.deleteBuffer(e.buf); });
+                geomCache.clear();
+                tileCache.forEach(e => { if (e.tex) gl.deleteTexture(e.tex); });
+                tileCache.clear();
+                if (program) gl.deleteProgram(program);
+                program = null;
+                loc = null;
+                mapRef = null;
             },
             render(gl, matrix) {
                 if (!program || !loc || !mapRef) return;
@@ -2649,13 +2855,45 @@
         });
     }
 
+    let hiddenPolysCache = [];
+    let hiddenAreasVersion = 0;
+
+    function pointInRing(x, y, ring) {
+        let inside = false;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+            const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+            if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+        }
+        return inside;
+    }
+
+    function isMarkerInHiddenArea(item) {
+        if (!hiddenPolysCache.length) return false;
+        if (item._hidVer === hiddenAreasVersion) return item._hid;
+        const ll = item.lngLat;
+        const x = Array.isArray(ll) ? ll[0] : (ll.lng !== undefined ? ll.lng : ll.lon);
+        const y = Array.isArray(ll) ? ll[1] : ll.lat;
+        let hid = false;
+        for (const poly of hiddenPolysCache) {
+            if (!poly.length || !pointInRing(x, y, poly[0])) continue;
+            let inHole = false;
+            for (let h = 1; h < poly.length; h++) {
+                if (pointInRing(x, y, poly[h])) { inHole = true; break; }
+            }
+            if (!inHole) { hid = true; break; }
+        }
+        item._hidVer = hiddenAreasVersion;
+        item._hid = hid;
+        return hid;
+    }
+
     function updateMarkersVisibility() {
         const currentZoom = map.getZoom();
         const bounds = map.getBounds();
         const customLabelsAllowed = currentZoom < CUSTOM_LABELS_MAX_ZOOM;
 
         markers.forEach(item => {
-            if (!appSettings.showLabels || !customLabelsAllowed) {
+            if (!appSettings.showLabels || !customLabelsAllowed || isMarkerInHiddenArea(item)) {
                 item.element.style.opacity = '0';
                 item.element.classList.add('marker-hidden');
                 return;
@@ -2680,7 +2918,7 @@
     function forceCustomMarkersVisible() {
         const bounds = map.getBounds();
         markers.forEach(item => {
-            if (!appSettings.showLabels) {
+            if (!appSettings.showLabels || isMarkerInHiddenArea(item)) {
                 item.element.style.opacity = '0';
                 item.element.classList.add('marker-hidden');
                 return;
@@ -2853,6 +3091,55 @@
         };
     }
 
+    function getUnitColor(u) {
+        return (appSettings.unitColors && appSettings.unitColors[u.file]) || u.color || '#e01b1b';
+    }
+
+    function refreshUnitAltitude(u) {
+        if (!u || !u.altEl) return;
+        if (!(u.altitude > 0)) {
+            u.altEl.style.display = 'none';
+            return;
+        }
+        const w = getEffectiveUnitSize(u.file);
+        const aspect = (u.img.naturalWidth > 0) ? (u.img.naturalHeight / u.img.naturalWidth) : 1;
+        const h = w * aspect;
+        const fs = Math.max(10, Math.round(w * 0.36));
+        u.altEl.textContent = `${u.altitude}м.`;
+        u.altEl.style.display = 'block';
+        u.altEl.style.fontSize = `${fs}px`;
+        u.altEl.style.color = getUnitColor(u);
+        u.altEl.style.left = `${w / 2}px`;
+        u.altEl.style.top = `${-h / 2 - fs * 0.6}px`;
+    }
+
+    const FOV_LENGTH_KM = 10;
+    const FOV_HALF_ANGLE_DEG = 30;
+
+    function buildUnitFovGeoJSON() {
+        const features = [];
+        for (let i = 0; i < spawnedUnits.length; i++) {
+            const u = spawnedUnits[i];
+            if (!u.fov) continue;
+            const c = u.marker.getLngLat();
+            const heading = (270 + u.angle) % 360;
+            const ring = [[c.lng, c.lat]];
+            const N = 32;
+            for (let k = 0; k <= N; k++) {
+                const b = heading - FOV_HALF_ANGLE_DEG + (k / N) * FOV_HALF_ANGLE_DEG * 2;
+                const pt = computeDestinationLngLat(c, FOV_LENGTH_KM, b);
+                ring.push([pt.lng, pt.lat]);
+            }
+            ring.push([c.lng, c.lat]);
+            features.push({
+                type: 'Feature',
+                properties: { color: getUnitColor(u) },
+                geometry: { type: 'Polygon', coordinates: [ring] }
+            });
+        }
+        return { type: 'FeatureCollection', features };
+    }
+
     function buildUnitVectorsGeoJSON() {
         const features = [];
         for (let i = 0; i < spawnedUnits.length; i++) {
@@ -2867,7 +3154,7 @@
             features.push({
                 type: 'Feature',
                 properties: {
-                    color: (appSettings.unitColors && appSettings.unitColors[u.file]) || u.color || '#e01b1b'
+                    color: getUnitColor(u)
                 },
                 geometry: {
                     type: 'LineString',
@@ -2920,6 +3207,9 @@
     function updateUnitVectorsLayer() {
         updateTracksLayer();
         updateScoutRadiusLayer();
+        if (map && map.getSource('unit-fov')) {
+            map.getSource('unit-fov').setData(buildUnitFovGeoJSON());
+        }
         if (!map || !map.getSource('unit-vectors')) return;
         map.getSource('unit-vectors').setData(buildUnitVectorsGeoJSON());
     }
@@ -2944,6 +3234,22 @@
                 paint: { 'line-color': SCOUT_FILL_COLOR, 'line-width': 1, 'line-opacity': SCOUT_LINE_OPACITY }
             }, beforeId);
             scoutRadiusSig = '';
+        }
+        if (!map.getSource('unit-fov')) {
+            const fovBeforeId = map.getLayer('unit-tracks-sel') ? 'unit-tracks-sel' : undefined;
+            map.addSource('unit-fov', { type: 'geojson', data: buildUnitFovGeoJSON() });
+            map.addLayer({
+                id: 'unit-fov-fill',
+                type: 'fill',
+                source: 'unit-fov',
+                paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.24 }
+            }, fovBeforeId);
+            map.addLayer({
+                id: 'unit-fov-line',
+                type: 'line',
+                source: 'unit-fov',
+                paint: { 'line-color': ['get', 'color'], 'line-width': 1, 'line-opacity': 0.5 }
+            }, fovBeforeId);
         }
         map.addSource('unit-vectors', {
             type: 'geojson',
@@ -3224,6 +3530,232 @@
         });
     }
 
+    const HIDDEN_AREAS_LAYER_ID = 'osm-hidden-areas';
+    const areasData = { regions: null, districts: null };
+    let areasLoadPromise = null;
+
+    function pickAreaName(props, idx, fallbackPrefix) {
+        props = props || {};
+        const keys = ['name:uk', 'name_uk', 'name', 'NAME', 'Name', 'NAME_1', 'NAME_2', 'shapeName', 'ADM1_UA', 'ADM2_UA',
+                      'ADM1_UK', 'ADM2_UK', 'ADM1_EN', 'ADM2_EN', 'name:ru', 'name_ru', 'name:en', 'name_en', 'admin_name', 'title', 'label'];
+        for (const k of keys) {
+            const v = props[k];
+            if (typeof v === 'string' && v.trim()) return v.trim();
+        }
+        for (const v of Object.values(props)) {
+            if (typeof v === 'string' && v.trim() && !/^#|^https?:/i.test(v) && v.length < 80 && isNaN(Number(v))) return v.trim();
+        }
+        return `${fallbackPrefix} ${idx + 1}`;
+    }
+
+    function buildAreaList(fc, prefix) {
+        const feats = (fc && Array.isArray(fc.features)) ? fc.features : [];
+        const list = feats.map((f, idx) => {
+            const polys = [];
+            collectPolygonsFromGeometry(f.geometry, polys);
+            const name = pickAreaName(f.properties, idx, prefix);
+            return { key: `${idx}|${name}`, name, polys };
+        });
+        return list;
+    }
+
+    function loadAreasData() {
+        if (areasLoadPromise) return areasLoadPromise;
+        const get = (url) => fetch(url).then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status} при загрузке ${url}`);
+            return r.json();
+        });
+        areasLoadPromise = Promise.all([
+            get('./regions.geojson'),
+            get('./rayony_ukrainy.geojson')
+        ]).then(([regs, rays]) => {
+            areasData.regions = buildAreaList(regs, 'Область');
+            areasData.districts = buildAreaList(rays, 'Район');
+            return areasData;
+        }).catch(err => {
+            areasLoadPromise = null;
+            throw err;
+        });
+        return areasLoadPromise;
+    }
+
+    function getHiddenSet(kind) {
+        const arr = kind === 'regions' ? appSettings.hiddenRegions : appSettings.hiddenDistricts;
+        return new Set(Array.isArray(arr) ? arr : []);
+    }
+
+    let hiddenAreasSignature = null;
+
+    function applyHiddenAreas() {
+        if (!map || !map.getStyle || !map.getStyle()) return;
+        const hasData = areasData.regions && areasData.districts;
+        let polys = [];
+        if (hasData) {
+            const hr = getHiddenSet('regions');
+            const hd = getHiddenSet('districts');
+            areasData.regions.forEach(a => { if (hr.has(a.key)) polys.push(...a.polys); });
+            areasData.districts.forEach(a => { if (hd.has(a.key)) polys.push(...a.polys); });
+        }
+
+        const sig = polys.length === 0 ? '' : [...getHiddenSet('regions')].sort().join(';') + '#' + [...getHiddenSet('districts')].sort().join(';');
+        const exists = !!map.getLayer(HIDDEN_AREAS_LAYER_ID);
+        if (sig === hiddenAreasSignature && (exists || polys.length === 0)) return;
+        hiddenPolysCache = polys;
+        hiddenAreasVersion++;
+        updateMarkersVisibility();
+
+        if (exists) map.removeLayer(HIDDEN_AREAS_LAYER_ID);
+        hiddenAreasSignature = sig;
+        if (polys.length === 0) { map.triggerRepaint(); return; }
+
+        let beforeId;
+        if (map.getLayer('ukraine-line')) {
+            beforeId = 'ukraine-line';
+        } else {
+            const sym = map.getStyle().layers.find(l => l.type === 'symbol');
+            beforeId = sym ? sym.id : undefined;
+        }
+        const vertices = triangulatePolygons(polys);
+        if (vertices.length === 0) return;
+        map.addLayer(createMaskedOsmLayer(HIDDEN_AREAS_LAYER_ID, vertices), beforeId);
+        map.triggerRepaint();
+    }
+
+    const openAreasBtn = document.getElementById('openAreasBtn');
+    const areasPopover = document.getElementById('areasPopover');
+    const areasListEl = document.getElementById('areasList');
+    const areasSearch = document.getElementById('areasSearch');
+    const areasCounter = document.getElementById('areasCounter');
+    let areasTab = 'regions';
+
+    function saveHidden(kind, set) {
+        if (kind === 'regions') appSettings.hiddenRegions = [...set];
+        else appSettings.hiddenDistricts = [...set];
+        saveSettings(appSettings);
+    }
+
+    function updateAreasCounter() {
+        if (!areasData.regions) { areasCounter.textContent = ''; return; }
+        const total = areasData.regions.length + areasData.districts.length;
+        const hidden = getHiddenSet('regions').size + getHiddenSet('districts').size;
+        areasCounter.textContent = hidden ? `Выкл: ${hidden} из ${total}` : 'Все включены';
+        openAreasBtn.classList.toggle('has-hidden', hidden > 0);
+    }
+
+    function renderAreasList() {
+        areasListEl.innerHTML = '';
+        if (!areasData.regions) {
+            const m = document.createElement('div');
+            m.className = 'areas-empty';
+            m.textContent = 'Загрузка…';
+            areasListEl.appendChild(m);
+            return;
+        }
+        const list = areasData[areasTab];
+        const hidden = getHiddenSet(areasTab);
+        const q = areasSearch.value.trim().toLowerCase();
+        let shown = 0;
+        list.forEach(a => {
+            if (q && !a.name.toLowerCase().includes(q)) return;
+            shown++;
+            const label = document.createElement('label');
+            label.className = 'toggle-row areas-row';
+            const span = document.createElement('span');
+            span.textContent = a.name;
+            const inp = document.createElement('input');
+            inp.type = 'checkbox';
+            inp.hidden = true;
+            inp.checked = !hidden.has(a.key);
+            const sw = document.createElement('span');
+            sw.className = 'switch';
+            label.append(span, inp, sw);
+            inp.addEventListener('change', () => {
+                const set = getHiddenSet(areasTab);
+                if (inp.checked) set.delete(a.key); else set.add(a.key);
+                saveHidden(areasTab, set);
+                applyHiddenAreas();
+                updateAreasCounter();
+            });
+            areasListEl.appendChild(label);
+        });
+        if (!shown) {
+            const m = document.createElement('div');
+            m.className = 'areas-empty';
+            m.textContent = list.length ? 'Ничего не найдено' : 'Список пуст';
+            areasListEl.appendChild(m);
+        }
+        updateAreasCounter();
+    }
+
+    function setAreasPopoverOpen(open) {
+        areasPopover.classList.toggle('open', open);
+        openAreasBtn.classList.toggle('active', open);
+    }
+
+    function setAllAreas(enabled) {
+        const list = areasData[areasTab];
+        if (!list) return;
+        const q = areasSearch.value.trim().toLowerCase();
+        const set = getHiddenSet(areasTab);
+        list.forEach(a => {
+            if (q && !a.name.toLowerCase().includes(q)) return;
+            if (enabled) set.delete(a.key); else set.add(a.key);
+        });
+        saveHidden(areasTab, set);
+        applyHiddenAreas();
+        renderAreasList();
+    }
+
+    openAreasBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !areasPopover.classList.contains('open');
+        setAreasPopoverOpen(willOpen);
+        if (willOpen) {
+            if (backdrop.classList.contains('open')) closeModal();
+            if (unitSizesPopover.classList.contains('open')) {
+                unitSizesPopover.classList.remove('open');
+                openUnitSizesBtn.classList.remove('active');
+            }
+            renderAreasList();
+            loadAreasData().then(() => { renderAreasList(); applyHiddenAreas(); })
+                .catch(err => {
+                    console.error('Ошибка загрузки областей/районов:', err);
+                    areasListEl.innerHTML = '';
+                    const m = document.createElement('div');
+                    m.className = 'areas-empty';
+                    m.textContent = 'Не удалось загрузить regions.geojson / rayony_ukrainy.geojson';
+                    areasListEl.appendChild(m);
+                });
+        }
+    });
+
+    document.querySelectorAll('#areasTabs .areas-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            areasTab = btn.dataset.tab;
+            document.querySelectorAll('#areasTabs .areas-tab').forEach(b => b.classList.toggle('active', b === btn));
+            renderAreasList();
+        });
+    });
+    areasSearch.addEventListener('input', renderAreasList);
+    document.getElementById('areasAllOnBtn').addEventListener('click', () => setAllAreas(true));
+    document.getElementById('areasAllOffBtn').addEventListener('click', () => setAllAreas(false));
+
+    document.addEventListener('click', (e) => {
+        if (areasPopover.classList.contains('open') &&
+            !areasPopover.contains(e.target) &&
+            !openAreasBtn.contains(e.target)) {
+            setAreasPopoverOpen(false);
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && areasPopover.classList.contains('open')) setAreasPopoverOpen(false);
+    });
+
+    function initHiddenAreas() {
+        if (!appSettings.hiddenRegions.length && !appSettings.hiddenDistricts.length) return Promise.resolve();
+        return loadAreasData().then(() => { applyHiddenAreas(); updateAreasCounter(); }).catch(err => console.error('Ошибка загрузки областей/районов:', err));
+    }
+
     map.on('style.load', () => {
         const layers = map.getStyle().layers;
         loadOccupationData().catch(err => console.error('Ошибка загрузки оккупации:', err));
@@ -3299,6 +3831,7 @@
             .then(() => addLineLayer(map, 'rayony_ukrainy', './rayony_ukrainy.geojson', '#c9241e', 0.9, 0.2, firstSymbolId))
             .then(() => addLineLayer(map, 'regions', './regions.geojson', '#c9241e', 1.4, 0.9, firstSymbolId))
             .then(() => addLineLayer(map, 'ukraine', './ukraine.geojson', '#c9241e', 2.0, 1, firstSymbolId))
+            .then(() => { hiddenAreasSignature = null; return initHiddenAreas(); })
             .then(() => { ensureUnitVectorsLayer(); bringTrackLayersToTop(); })
             .catch(err => console.error('Ошибка загрузки слоев:', err));
     });
@@ -3330,6 +3863,8 @@
     const speedPopoverClose = document.getElementById('speedPopoverClose');
     const labelInput = document.getElementById('labelInput');
     const speedInput = document.getElementById('speedInput');
+    const fovInput = document.getElementById('fovInput');
+    const altInput = document.getElementById('altInput');
     const speedDistHint = document.getElementById('speedDistHint');
     const speedApplyBtn = document.getElementById('speedApplyBtn');
     const speedClearBtn = document.getElementById('speedClearBtn');
@@ -3350,10 +3885,12 @@
         speedPopoverTitle.textContent = `${unitObj.defaultLabel} — параметры`;
         labelInput.value = unitObj.label || '';
         speedInput.value = unitObj.speed > 0 ? String(unitObj.speed) : '';
+        fovInput.checked = !!unitObj.fov;
+        altInput.value = unitObj.altitude > 0 ? String(unitObj.altitude) : '';
         updateSpeedHint();
 
         const popW = 236;
-        const popH = 245;
+        const popH = 345;
         let left = clientX + 12;
         let top = clientY - 20;
         if (left + popW > window.innerWidth - 12) left = clientX - popW - 12;
@@ -3388,6 +3925,16 @@
 
     speedInput.addEventListener('input', updateSpeedHint);
 
+    altInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            speedApplyBtn.click();
+        } else if (e.key === 'Escape') {
+            e.preventDefault();
+            closeSpeedPopover();
+        }
+    });
+
     speedInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -3412,6 +3959,10 @@
         activeSpeedUnit.label = trimmedLabel || activeSpeedUnit.defaultLabel;
         const val = parseFloat(speedInput.value);
         activeSpeedUnit.speed = val > 0 ? val : 0;
+        activeSpeedUnit.fov = fovInput.checked;
+        const altVal = parseFloat(altInput.value);
+        activeSpeedUnit.altitude = altVal > 0 ? Math.round(altVal) : 0;
+        refreshUnitAltitude(activeSpeedUnit);
         updateUnitVectorsLayer();
         updateDisclaimerUnits();
         closeSpeedPopover();
@@ -3421,6 +3972,9 @@
         if (!activeSpeedUnit) return;
         activeSpeedUnit.label = activeSpeedUnit.defaultLabel;
         activeSpeedUnit.speed = 0;
+        activeSpeedUnit.fov = false;
+        activeSpeedUnit.altitude = 0;
+        refreshUnitAltitude(activeSpeedUnit);
         updateUnitVectorsLayer();
         updateDisclaimerUnits();
         closeSpeedPopover();
@@ -3538,7 +4092,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
-        if (document.activeElement === speedInput || document.activeElement === labelInput) return;
+        if (document.activeElement === speedInput || document.activeElement === labelInput || document.activeElement === altInput) return;
         if (e.key === 'Delete' || e.key === 'Backspace') {
             if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) return;
             if (typeof selectedTrack !== 'undefined' && selectedTrack) { deleteSelectedTrack(); return; }
@@ -3590,7 +4144,11 @@
         badge.className = 'spawned-angle-badge';
         badge.textContent = '0°';
 
+        const altEl = document.createElement('div');
+        altEl.className = 'unit-altitude';
+
         wrapper.appendChild(img);
+        wrapper.appendChild(altEl);
         wrapper.appendChild(badge);
 
         const marker = new maplibregl.Marker({
@@ -3611,6 +4169,9 @@
             marker: marker,
             angle: 0,
             speed: 0,
+            fov: false,
+            altitude: 0,
+            altEl: altEl,
             color: '#e01b1b',
             track: initTrack
         };
@@ -3620,7 +4181,8 @@
         } else {
             img.addEventListener('load', () => {
                 unitObj.color = extractIconDominantColor(img, item.file);
-                if (unitObj.speed > 0) updateUnitVectorsLayer();
+                if (unitObj.speed > 0 || unitObj.fov) updateUnitVectorsLayer();
+                refreshUnitAltitude(unitObj);
             });
         }
 
@@ -3637,7 +4199,7 @@
             badgeTimer = setTimeout(() => {
                 wrapper.classList.remove('rotating');
             }, 650);
-            if (unitObj.speed > 0) updateUnitVectorsLayer();
+            if (unitObj.speed > 0 || unitObj.fov) updateUnitVectorsLayer();
         }
 
         function moveTrackWith(newLngLat) {
@@ -3704,7 +4266,7 @@
             marker.setLngLat(newLngLat);
             moveTrackWith(newLngLat);
             updateDisclaimerUnits();
-            if (unitObj.speed > 0) updateUnitVectorsLayer();
+            if (unitObj.speed > 0 || unitObj.fov) updateUnitVectorsLayer();
         }
 
         function onWindowMouseUp() {
@@ -3802,7 +4364,7 @@
                 const newLngLat = map.unproject([startPx.x + dx, startPx.y + dy]);
                 marker.setLngLat(newLngLat);
                 updateDisclaimerUnits();
-                if (unitObj.speed > 0) updateUnitVectorsLayer();
+                if (unitObj.speed > 0 || unitObj.fov) updateUnitVectorsLayer();
             } else if (touchMode === 'rotate' && e.touches.length === 2) {
                 const currentAngle = getTouchAngle(e.touches[0], e.touches[1]);
                 let delta = currentAngle - rotateStartAngle;
@@ -4032,6 +4594,7 @@
         openUnitSizesBtn.classList.toggle('active', isOpen);
         if (isOpen) {
             if (backdrop.classList.contains('open')) closeModal();
+            if (typeof setAreasPopoverOpen === 'function') setAreasPopoverOpen(false);
             renderUnitSizesPopover();
         }
     });
@@ -4084,6 +4647,7 @@
             unitSizesPopover.classList.remove('open');
             openUnitSizesBtn.classList.remove('active');
         }
+        setAreasPopoverOpen(false);
         isSnippingMode = true;
         isSelectingRect = false;
         document.body.classList.add('taking-screenshot');
@@ -4181,12 +4745,81 @@
 
         if (rect.w < 12 || rect.h < 12) return;
 
+        let resolveBlob = null;
+        let rejectBlob = null;
+        const blobPromise = new Promise((res, rej) => { resolveBlob = res; rejectBlob = rej; });
+        blobPromise.catch(() => {});
+
+        let clipWrite = null;
         try {
-            await smartCaptureArea4K(rect);
-        } catch (err) {
-            console.error('Ошибка создания скриншота:', err);
-            showToast('Ошибка копирования');
+            if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
+                clipWrite = navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
+                clipWrite.catch(() => {});
+            }
+        } catch (_) {
+            clipWrite = null;
         }
+
+        try {
+            const res = await smartCaptureArea4K(rect);
+            resolveBlob(res.blob);
+            await deliverScreenshotBlob(res.blob, clipWrite, res.zoom);
+        } catch (err) {
+            rejectBlob(err);
+            console.error('Ошибка создания скриншота:', err);
+            showToast('Ошибка создания скриншота');
+        }
+    }
+
+    const sleepMs = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function deliverScreenshotBlob(blob, clipWrite, zoom) {
+        let copied = false;
+
+        if (clipWrite) {
+            try {
+                await clipWrite;
+                copied = true;
+            } catch (_) {}
+        }
+
+        if (!copied && navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
+            for (let attempt = 0; attempt < 4 && !copied; attempt++) {
+                try {
+                    try { window.focus(); } catch (_) {}
+                    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                    copied = true;
+                } catch (_) {
+                    await sleepMs(200 + attempt * 200);
+                }
+            }
+        }
+
+        const zoomNote = zoom ? `, умный зум ${zoom.toFixed(1)}` : '';
+
+        if (copied) {
+            showToast(`Скопировано в буфер${zoomNote}`);
+            return;
+        }
+
+        const link = document.createElement('a');
+        link.download = `map-${Date.now()}.png`;
+        link.href = URL.createObjectURL(blob);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+        showToast('Не удалось скопировать в буфер, файл сохранён');
+    }
+
+    function waitForMapRender(timeoutMs = 2500) {
+        return new Promise(resolve => {
+            let done = false;
+            const finish = () => { if (done) return; done = true; resolve(); };
+            map.once('render', finish);
+            setTimeout(finish, timeoutMs);
+            map.triggerRepaint();
+        });
     }
 
     snipOverlay.addEventListener('pointerdown', snipPointerDown);
@@ -4245,21 +4878,19 @@
             const centerY = rect.y + rect.h / 2;
             const targetLngLat = map.unproject([centerX, centerY]);
 
-            map.jumpTo({ center: targetLngLat, zoom: targetZoom });
-
-            await new Promise(resolve => map.once('render', resolve));
-            await new Promise(resolve => setTimeout(resolve, SMART_ZOOM_DURATION));
-
-            const result = await captureAreaToClipboard4K(rect);
-
-            map.jumpTo({ center: savedCenter, zoom: savedZoom });
-
-            showToast(`Скопировано (умный зум ${targetZoom.toFixed(1)})`);
-
-            return result;
+            try {
+                map.jumpTo({ center: targetLngLat, zoom: targetZoom });
+                await waitForMapRender();
+                await sleepMs(SMART_ZOOM_DURATION);
+                const blob = await captureAreaToClipboard4K(rect);
+                return { blob, zoom: targetZoom };
+            } finally {
+                map.jumpTo({ center: savedCenter, zoom: savedZoom });
+            }
         }
 
-        return await captureAreaToClipboard4K(rect);
+        const blob = await captureAreaToClipboard4K(rect);
+        return { blob, zoom: null };
     }
 
     async function captureAreaToClipboard4K(rect) {
@@ -4276,13 +4907,27 @@
             }
         });
 
+        try {
+            return await renderAreaToBlob4K(rect);
+        } finally {
+            savedOsmState.forEach(({id, vis}) => {
+                if (map.getLayer(id) && vis) {
+                    try { map.setLayoutProperty(id, 'visibility', vis); } catch(_) {}
+                }
+            });
+            osmLabelsVisible = null;
+            updateOsmLabelsVisibility();
+            updateMarkersVisibility();
+        }
+    }
+
+    async function renderAreaToBlob4K(rect) {
         if (document.fonts && document.fonts.ready) {
             await document.fonts.ready;
         }
         forceCustomMarkersVisible();
 
-        map.triggerRepaint();
-        await new Promise(resolve => map.once('render', resolve));
+        await waitForMapRender();
 
         const mapCanvas = map.getCanvas();
         const cssWidth = mapCanvas.clientWidth;
@@ -4370,6 +5015,48 @@
             });
         }
 
+        if (appSettings.zagroziShow) {
+            const zSize = Math.max(10, appSettings.zagroziSize || 26);
+            zagroziMarkers.forEach(m => {
+                if (m.element.classList.contains('marker-hidden')) return;
+                const img = m.imgEl;
+                if (!img || !img.complete || img.naturalWidth === 0) return;
+
+                const pos = map.project(m.marker.getLngLat());
+                const zw = zSize;
+                const zh = zSize * (img.naturalHeight / img.naturalWidth);
+
+                if (pos.x < rect.x - zw - 160 || pos.x > rect.x + rect.w + zw + 160 ||
+                    pos.y < rect.y - zh - 60 || pos.y > rect.y + rect.h + zh + 60) {
+                    return;
+                }
+
+                ctx.save();
+                ctx.shadowColor = 'rgba(255, 255, 255, 0.35)';
+                ctx.shadowBlur = 2;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 1;
+                ctx.drawImage(img, pos.x - zw / 2, pos.y - zh / 2, zw, zh);
+                ctx.restore();
+
+                const zName = m.point && m.point.name;
+                if (appSettings.zagroziLabels && zName && m.labelEl) {
+                    const cs = window.getComputedStyle(m.labelEl);
+                    ctx.save();
+                    ctx.font = `${cs.fontWeight || '400'} ${cs.fontSize || '10px'} ${cs.fontFamily || 'CustomArial, Arial, sans-serif'}`;
+                    ctx.textBaseline = 'top';
+                    ctx.textAlign = 'center';
+                    ctx.shadowColor = 'rgba(255, 255, 255, 1.9)';
+                    ctx.shadowBlur = 10;
+                    ctx.shadowOffsetX = 0;
+                    ctx.shadowOffsetY = 0;
+                    ctx.fillStyle = cs.color || '#2b2b2b';
+                    drawTrackedText(ctx, zName, pos.x, pos.y + zh / 2 + 3, parseFloat(cs.letterSpacing) || 0);
+                    ctx.restore();
+                }
+            });
+        }
+
         spawnedUnits.forEach(unit => {
             const pos = map.project(unit.marker.getLngLat());
             const img = unit.img;
@@ -4421,191 +5108,144 @@
             }
 
             ctx.restore();
+
+            if (unit.altEl && unit.altitude > 0 && unit.altEl.style.display !== 'none') {
+                const ar = unit.altEl.getBoundingClientRect();
+                const cr = mapCanvas.getBoundingClientRect();
+                const acs = window.getComputedStyle(unit.altEl);
+                ctx.save();
+                ctx.font = `${acs.fontWeight} ${acs.fontSize} ${acs.fontFamily}`;
+                ctx.textBaseline = 'middle';
+                ctx.textAlign = 'left';
+                ctx.shadowColor = 'rgba(255, 255, 255, 0.95)';
+                ctx.shadowBlur = 5;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+                ctx.fillStyle = acs.color;
+                ctx.fillText(unit.altEl.textContent, ar.left - cr.left, (ar.top + ar.bottom) / 2 - cr.top);
+                ctx.restore();
+            }
         });
 
         ctx.restore();
 
         const dScale = appSettings.disclaimerScale / 100;
-        const dWidth = 320 * dScale;
         const dPad = 4;
-        const isDesk = window.innerWidth > 768;
-        const padX = (isDesk ? 8 : 7) * dScale;
-        const padTop = (isDesk ? 6 : 5) * dScale;
-        const padBottom = 4 * dScale;
 
-        const dCanvas = document.createElement('canvas');
-        dCanvas.width = Math.ceil((dWidth + dPad * 2) * target4kScale);
-        dCanvas.height = Math.ceil(500 * target4kScale);
-        const dCtx = dCanvas.getContext('2d');
-        dCtx.scale(target4kScale, target4kScale);
-        dCtx.translate(dPad, dPad);
+        updateDisclaimerUnits();
+        await Promise.all(Array.from(disclaimerUnits.querySelectorAll('img')).map(im => im.complete ? null : new Promise(resolve => {
+            im.addEventListener('load', resolve, { once: true });
+            im.addEventListener('error', resolve, { once: true });
+            setTimeout(resolve, 1500);
+        })));
+        const dBlockRect = disclaimerBlock.getBoundingClientRect();
 
-        const pad = padX;
-        const maxWidth = dWidth - padX * 2;
-        const lineHeight = 14 * 1.4;
+        if (dBlockRect.width > 0 && dBlockRect.height > 0) {
+            const dW = dBlockRect.width;
+            const dH = dBlockRect.height;
 
-        const bounds = map.getBounds();
-        const uniqueUnits = new Map();
-        spawnedUnits.forEach(unit => {
-            const lngLat = unit.marker.getLngLat();
-            if (bounds.contains(lngLat)) {
-                const key = `${unit.file}::${unit.label}`;
-                if (!uniqueUnits.has(key)) {
-                    uniqueUnits.set(key, { file: unit.file, label: unit.label, lat: lngLat.lat });
-                }
-            }
-        });
+            const dCanvas = document.createElement('canvas');
+            dCanvas.width = Math.ceil((dW + dPad * 2) * target4kScale);
+            dCanvas.height = Math.ceil((dH + dPad * 2) * target4kScale);
+            const dCtx = dCanvas.getContext('2d');
+            dCtx.scale(target4kScale, target4kScale);
+            dCtx.translate(dPad, dPad);
 
-        const loadedIcons = new Map();
-        await Promise.all(
-            Array.from(uniqueUnits.values()).map(data => new Promise(resolve => {
-                const im = new Image();
-                im.onload = () => { loadedIcons.set(data.file, im); resolve(); };
-                im.onerror = () => resolve();
-                im.src = getIconSrc(data.file);
-            }))
-        );
+            const blockCs = window.getComputedStyle(disclaimerBlock);
+            const rr = parseFloat(blockCs.borderTopLeftRadius) || 3;
 
-        function computeDisclaimerLayout(ctxToMeasure) {
-            ctxToMeasure.font = '500 14px Roboto, "Segoe UI", Arial, sans-serif';
-            const words = appSettings.disclaimerText.split(' ');
-            let line = '';
-            let y = padTop;
-            for (let i = 0; i < words.length; i++) {
-                const testLine = line + words[i] + ' ';
-                if (ctxToMeasure.measureText(testLine).width > maxWidth && line !== '') {
-                    y += lineHeight;
-                    line = words[i] + ' ';
-                } else {
-                    line = testLine;
-                }
-            }
-            if (line.trim()) y += lineHeight;
+            const roundRectPath = (x, y, w, h, r) => {
+                dCtx.beginPath();
+                dCtx.moveTo(x + r, y);
+                dCtx.lineTo(x + w - r, y);
+                dCtx.quadraticCurveTo(x + w, y, x + w, y + r);
+                dCtx.lineTo(x + w, y + h - r);
+                dCtx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                dCtx.lineTo(x + r, y + h);
+                dCtx.quadraticCurveTo(x, y + h, x, y + h - r);
+                dCtx.lineTo(x, y + r);
+                dCtx.quadraticCurveTo(x, y, x + r, y);
+                dCtx.closePath();
+            };
 
-            y -= 2 * dScale;
-            const dividerY = y;
+            roundRectPath(0, 0, dW, dH, rr);
+            dCtx.fillStyle = 'rgba(255, 255, 255, 0.93)';
+            dCtx.fill();
 
-            const rows = [];
-            if (uniqueUnits.size === 0) {
-                rows.push({ empty: true, y, h: 16 });
-                y += 16;
-            } else {
-                let rowItems = [];
-                let rowW = 0;
-                const gap = 2;
-                ctxToMeasure.font = '700 14px Roboto, "Segoe UI", Arial, sans-serif';
+            dCtx.save();
+            roundRectPath(0, 0, dW, dH, rr);
+            dCtx.clip();
 
-                uniqueUnits.forEach(data => {
-                    const iconSize = getDisclaimerIconSize(data.file);
-		    const im = loadedIcons.get(data.file);
-		    const aspect = (im && im.naturalWidth > 0) ? (im.naturalHeight / im.naturalWidth) : 1;
-                    const drawH = iconSize * aspect;
-                    const textW = ctxToMeasure.measureText(data.label).width;
-                    const itemW = iconSize + 6 + textW;
-                    const rowH = Math.max(14, drawH - 8);
+            const textCs = window.getComputedStyle(disclaimerText);
+            dCtx.font = `${textCs.fontWeight} ${textCs.fontSize} ${textCs.fontFamily}`;
+            dCtx.fillStyle = textCs.color || '#222';
+            dCtx.textBaseline = 'middle';
+            dCtx.textAlign = 'left';
 
-                    if (rowItems.length > 0 && rowW + gap + itemW > maxWidth) {
-                        const maxRowH = Math.max(...rowItems.map(it => it.rowH));
-                        rows.push({ items: rowItems, y, h: maxRowH });
-                        y += maxRowH + 2;
-                        rowItems = [];
-                        rowW = 0;
+            const textNode = disclaimerText.firstChild;
+            if (textNode && textNode.nodeType === 3) {
+                const full = textNode.textContent;
+                const range = document.createRange();
+                const re = /\S+/g;
+                const lines = [];
+                let cur = null;
+                let m;
+                while ((m = re.exec(full)) !== null) {
+                    range.setStart(textNode, m.index);
+                    range.setEnd(textNode, m.index + m[0].length);
+                    const r = range.getBoundingClientRect();
+                    if (!r.width && !r.height) continue;
+                    if (!cur || Math.abs(r.top - cur.top) > r.height * 0.5) {
+                        cur = { start: m.index, end: m.index + m[0].length, top: r.top, bottom: r.bottom, left: r.left };
+                        lines.push(cur);
+                    } else {
+                        cur.end = m.index + m[0].length;
                     }
-                    rowItems.push({ data, iconSize, drawH, textW, itemW, rowH });
-                    rowW += (rowItems.length > 1 ? gap : 0) + itemW;
-                });
-                if (rowItems.length > 0) {
-                    const maxRowH = Math.max(...rowItems.map(it => it.rowH));
-                    rows.push({ items: rowItems, y, h: maxRowH });
-                    y += maxRowH;
                 }
-            }
-
-            return { totalH: y + padBottom, dividerY, rows };
-        }
-
-        const layout = computeDisclaimerLayout(dCtx);
-        const totalH = layout.totalH;
-        dCanvas.height = Math.ceil((totalH + dPad * 2) * target4kScale);
-
-        dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
-        dCtx.save();
-        dCtx.scale(target4kScale, target4kScale);
-        dCtx.translate(dPad, dPad);
-
-        dCtx.fillStyle = 'rgba(255, 255, 255, 0.93)';
-        dCtx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
-        dCtx.lineWidth = 1;
-        dCtx.beginPath();
-        const r = 3;
-        const x0 = 0, y0 = 0, w0 = dWidth, h0 = totalH;
-        dCtx.moveTo(x0 + r, y0);
-        dCtx.lineTo(x0 + w0 - r, y0);
-        dCtx.quadraticCurveTo(x0 + w0, y0, x0 + w0, y0 + r);
-        dCtx.lineTo(x0 + w0, y0 + h0 - r);
-        dCtx.quadraticCurveTo(x0 + w0, y0 + h0, x0 + w0 - r, y0 + h0);
-        dCtx.lineTo(x0 + r, y0 + h0);
-        dCtx.quadraticCurveTo(x0, y0 + h0, x0, y0 + h0 - r);
-        dCtx.lineTo(x0, y0 + r);
-        dCtx.quadraticCurveTo(x0, y0, x0 + r, y0);
-        dCtx.closePath();
-        dCtx.fill();
-
-        dCtx.lineWidth = 1;
-        dCtx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
-        dCtx.stroke();
-
-        dCtx.fillStyle = '#222';
-        dCtx.textBaseline = 'top';
-        dCtx.textAlign = 'left';
-        dCtx.font = '500 14px Roboto, "Segoe UI", Arial, sans-serif';
-
-        let recY = padTop;
-        const recWords = appSettings.disclaimerText.split(' ');
-        let recLine = '';
-        for (let i = 0; i < recWords.length; i++) {
-            const testLine = recLine + recWords[i] + ' ';
-            if (dCtx.measureText(testLine).width > maxWidth && recLine !== '') {
-                dCtx.fillText(recLine.trim(), pad, recY);
-                recLine = recWords[i] + ' ';
-                recY += lineHeight;
-            } else {
-                recLine = testLine;
-            }
-        }
-        if (recLine.trim()) {
-            dCtx.fillText(recLine.trim(), pad, recY);
-        }
-
-        if (uniqueUnits.size === 0) {
-            dCtx.font = 'italic 12px Arial, sans-serif';
-            dCtx.fillStyle = '#9ca3af';
-            dCtx.fillText('Нет объектов в кадре', pad, layout.rows[0].y);
-        } else {
-            const gap = 6;
-            layout.rows.forEach(row => {
-                let itemX = pad;
-                const centerY = row.y + row.h / 2;
-                row.items.forEach(it => {
-                    const im = loadedIcons.get(it.data.file);
-                    if (im && im.naturalWidth > 0) {
-                        dCtx.drawImage(im, itemX, centerY - it.drawH / 2, it.iconSize, it.drawH);
-                    }
-                    dCtx.fillStyle = '#222';
-                    dCtx.font = '500 14px Roboto, "Segoe UI", Arial, sans-serif';
-                    dCtx.textBaseline = 'middle';
-                    dCtx.fillText(it.data.label, itemX + it.iconSize + 2, centerY);
-                    itemX += it.itemW + gap;
+                lines.forEach(l => {
+                    const t = full.slice(l.start, l.end).replace(/\s+/g, ' ');
+                    dCtx.fillText(t, l.left - dBlockRect.left, (l.top + l.bottom) / 2 - dBlockRect.top);
                 });
+            }
+
+            disclaimerUnits.querySelectorAll('.disclaimer-unit-item').forEach(item => {
+                const img = item.querySelector('img');
+                const label = item.lastElementChild;
+                if (img && img.complete && img.naturalWidth > 0) {
+                    const ir = img.getBoundingClientRect();
+                    dCtx.drawImage(img, ir.left - dBlockRect.left, ir.top - dBlockRect.top, ir.width, ir.height);
+                }
+                if (label && label !== img) {
+                    const lr = label.getBoundingClientRect();
+                    const itemCs = window.getComputedStyle(item);
+                    dCtx.font = `${itemCs.fontWeight} ${itemCs.fontSize} ${itemCs.fontFamily}`;
+                    dCtx.fillStyle = itemCs.color || '#222';
+                    dCtx.fillText(label.textContent, lr.left - dBlockRect.left, (lr.top + lr.bottom) / 2 - dBlockRect.top);
+                }
             });
+
+            const emptyEl = disclaimerUnits.querySelector('.disclaimer-empty');
+            if (emptyEl) {
+                const er = emptyEl.getBoundingClientRect();
+                const emptyCs = window.getComputedStyle(emptyEl);
+                dCtx.font = `${emptyCs.fontStyle} ${emptyCs.fontWeight} ${emptyCs.fontSize} ${emptyCs.fontFamily}`;
+                dCtx.fillStyle = emptyCs.color || '#9ca3af';
+                dCtx.fillText(emptyEl.textContent, er.left - dBlockRect.left, (er.top + er.bottom) / 2 - dBlockRect.top);
+            }
+
+            dCtx.restore();
+
+            roundRectPath(0.5, 0.5, dW - 1, dH - 1, rr);
+            dCtx.lineWidth = 1;
+            dCtx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
+            dCtx.stroke();
+
+            const dMargin = Math.max(8, dBlockRect.left);
+            const marginPx = Math.round((dMargin - dPad) * target4kScale);
+            const destX = marginPx;
+            const destY = outCanvas.height - dCanvas.height - marginPx;
+            ctx.drawImage(dCanvas, destX, destY);
         }
-
-        dCtx.restore();
-
-        const marginPx = Math.round((16 - dPad) * target4kScale);
-        const destX = marginPx;
-        const destY = outCanvas.height - dCanvas.height - marginPx;
-        ctx.drawImage(dCanvas, destX, destY);
 
         if (appSettings.showTime) {
             ctx.save();
@@ -4640,28 +5280,6 @@
         const blob = await new Promise(resolve => outCanvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('Не удалось сформировать PNG');
 
-        try {
-            await navigator.clipboard.write([
-                new ClipboardItem({ 'image/png': blob })
-            ]);
-            showToast(`Скопировано в буфер (${outCanvas.width}×${outCanvas.height})`);
-        } catch (err) {
-            const link = document.createElement('a');
-            link.download = `map-${Date.now()}.png`;
-            link.href = URL.createObjectURL(blob);
-            link.click();
-            showToast(`Сохранено (${outCanvas.width}×${outCanvas.height})`);
-        }
-
-        savedOsmState.forEach(({id, vis}) => {
-            if (map.getLayer(id) && vis) {
-                try { map.setLayoutProperty(id, 'visibility', vis); } catch(_) {}
-            }
-        });
-        osmLabelsVisible = null;
-        updateOsmLabelsVisibility();
-        updateMarkersVisibility();
-
         return blob;
     }
 
@@ -4672,6 +5290,7 @@
 
         spawnedUnits.forEach(u => {
             u.img.style.width = `${getEffectiveUnitSize(u.file)}px`;
+            refreshUnitAltitude(u);
         });
 
         updateDisclaimerUnits();
@@ -4716,12 +5335,14 @@
     disclaimerBlock.style.width = `${320 * dScale}px`;
     disclaimerBlock.style.padding = `${6 * dScale}px ${8 * dScale}px`;
     disclaimerText.style.fontSize = `${14 * dScale}px`;
+    disclaimerUnits.style.fontSize = `${14 * dScale}px`;
     disclaimerText.style.marginBottom = `${2 * dScale}px`;
     disclaimerUnits.style.gap = `${1 * dScale}px ${8 * dScale}px`;
 } else {
     disclaimerBlock.style.width = `${260 * dScale}px`;
     disclaimerBlock.style.padding = `${5 * dScale}px ${7 * dScale}px`;
     disclaimerText.style.fontSize = `${13 * dScale}px`;
+    disclaimerUnits.style.fontSize = `${13 * dScale}px`;
     disclaimerText.style.marginBottom = `${2 * dScale}px`;
     disclaimerUnits.style.gap = `${1 * dScale}px ${6 * dScale}px`;
 }
@@ -4814,6 +5435,7 @@
             unitSizesPopover.classList.remove('open');
             openUnitSizesBtn.classList.remove('active');
         }
+        if (typeof setAreasPopoverOpen === 'function') setAreasPopoverOpen(false);
         backdrop.classList.add('open');
         openBtn.classList.add('active');
     }
@@ -4941,10 +5563,11 @@
     });
 
     resetBtn.addEventListener('click', () => {
-        appSettings = { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {}, zagroziColors: {}, occupation: {} };
+        appSettings = { ...DEFAULT_SETTINGS, customUnitScales: {}, unitColors: {}, zagroziColors: {}, occupation: {}, hiddenRegions: [], hiddenDistricts: [] };
         saveSettings(appSettings);
         syncUiWithSettings();
         applyAllSettingsToMap();
+        applyHiddenAreas();
     });
 
     document.getElementById('copyApiKeyBtn').addEventListener('click', async () => {
