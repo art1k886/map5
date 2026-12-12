@@ -1807,24 +1807,30 @@
     }
 
     const UNIT_CATALOG = [
-        { file: 'шахед.png', label: 'Шахед' },
-        { file: 'gerbera.png', label: 'Гербера' },
-        { file: 'італмас.png', label: 'Італмас' },
-        { file: 'молнія.png', label: 'Молнія' },
-        { file: 'ланцет.png', label: 'Ланцет' },
-        { file: 'зала.png', label: 'ZALA' },
-        { file: 'orlan.png', label: 'Орлан' },
-        { file: 'скам.png', label: 'Скам' },
+        { file: 'шахед.png', label: 'Шахед', subVariants: [
+            { file: 'італмас.png', label: 'Італмас' },
+            { file: 'ланцет.png', label: 'Ланцет' },
+            { file: 'mesh.png', label: 'Керований' },
+            { file: 'gerbera.png', label: 'Гербера' },
+            { file: 'реактивний.png', label: 'Реакт.' },
+            { file: 'молнія.png', label: 'Молнія' }
+        ] },
+        { file: 'розвіддрон.png', label: 'Розвід.', subVariants: [
+            { file: 'зала.png', label: 'ZALA' },
+            { file: 'orlan.png', label: 'Орлан' },
+            { file: 'скам.png', label: 'Скам' }
+        ] },
         { file: 'фпв.png', label: 'FPV' },
-        { file: 'розвіддрон.png', label: 'Розвід.' },
-        { file: 'реактивний.png', label: 'Реакт.' },
-        { file: 'banderola.png', label: 'Бандероль' },
-        { file: 'mesh.png', label: 'Керований' },
-        { file: 'tu22.png', label: 'Ту-22' },
-        { file: 'швидкісна.png', label: 'Швидкісна' },
+        { file: 'banderola.png', label: 'Бандероль', subVariants: [
+            { file: 'kh22.png', label: 'Х-22' },
+            { file: 'x101.png', label: 'Х-101' },
+            { file: 'швидкісна.png', label: 'Швидкісна' }
+        ] },
         { file: 'avia.png', label: 'Су-34', subVariants: [
             { file: 'avia2.png', label: 'Т/А' },
-            { file: 'avia3.png', label: 'Су-57' }
+            { file: 'avia3.png', label: 'Су-57' },
+            { file: 'tu22.png', label: 'Ту-22' },
+            { file: 'mi28.png', label: 'Мі-28' }
         ] },
         { file: 'kab.png', label: 'КАБ' },
         { file: 'bp.png', label: 'БПЛА' },
@@ -1844,7 +1850,7 @@
     const SCOUT_FILL_OPACITY = 0.12;
     const SCOUT_LINE_OPACITY = 0.55;
     const SCOUT_LABELS = ['ZALA', 'Орлан', 'Скам', 'Розвід.', 'Керований'];
-    const SCOUT_FILES = new Set(UNIT_CATALOG.filter(i => SCOUT_LABELS.includes(i.label)).map(i => i.file));
+    const SCOUT_FILES = new Set(ALL_SIZE_UNITS.filter(i => SCOUT_LABELS.includes(i.label)).map(i => i.file));
     function isScoutFile(file) { return SCOUT_FILES.has(file); }
 
     function scoutRadiusMapPx(lat) {
@@ -2229,18 +2235,31 @@
         return townsData;
     }
 
-    function addGeoJsonLayer(map, name, dataOrUrl, color, beforeId, useZoomFilter, layerMinZoom) {
-        const dataPromise = typeof dataOrUrl === 'string'
-            ? fetch(dataOrUrl).then(r => {
-                if (!r.ok) throw new Error(`HTTP ${r.status} при загрузке ${dataOrUrl}`);
-                return r.json();
-            })
-            : Promise.resolve(dataOrUrl);
+    const GEO_SOURCE_OPTS = {
+        forest:         { tolerance: 1.5, buffer: 32 },
+        towns:          { tolerance: 0.8, buffer: 32 },
+        villages:       { tolerance: 0.8, buffer: 32 },
+        doroga:         { tolerance: 1.0, buffer: 16 },
+        traca:          { tolerance: 1.0, buffer: 16 },
+        gromady:        { tolerance: 0.8, buffer: 16 },
+        rayony_ukrainy: { tolerance: 0.8, buffer: 16 },
+        regions:        { tolerance: 0.6, buffer: 16 },
+        ukraine:        { tolerance: 0.5, buffer: 16 }
+    };
 
-        return dataPromise
+    function geoSourceSpec(name, data) {
+        const o = GEO_SOURCE_OPTS[name] || {};
+        const spec = { type: 'geojson', data: typeof data === 'string' ? new URL(data, location.href).href : data };
+        if (o.tolerance !== undefined) spec.tolerance = o.tolerance;
+        if (o.buffer !== undefined) spec.buffer = o.buffer;
+        return spec;
+    }
+
+    function addGeoJsonLayer(map, name, dataOrUrl, color, beforeId, useZoomFilter, layerMinZoom) {
+        return Promise.resolve(dataOrUrl)
             .then(data => {
                 if (map.getSource(name)) return;
-                map.addSource(name, { type: 'geojson', data: data });
+                map.addSource(name, geoSourceSpec(name, data));
 
                 const zoomFilter = useZoomFilter ? ['>=', ['zoom'], ['coalesce', ['get', 'minZoom'], 0]] : null;
                 const vis = appSettings.showLandcover ? 'visible' : 'none';
@@ -2307,14 +2326,10 @@
     };
 
     function addLineLayer(map, name, url, color, width, opacity, beforeId, minZoom) {
-        return fetch(url)
-            .then(r => {
-                if (!r.ok) throw new Error(`HTTP ${r.status} при загрузке ${url}`);
-                return r.json();
-            })
+        return Promise.resolve(url)
             .then(data => {
                 if (map.getSource(name)) return;
-                map.addSource(name, { type: 'geojson', data: data });
+                map.addSource(name, geoSourceSpec(name, data));
 
                 const layerId = `${name}-line`;
                 const factor = BORDER_BASE_OPACITY[layerId] !== undefined ? (appSettings.bordersOpacity / 100) : 1;
@@ -2395,6 +2410,58 @@
             vertices[i * 2 + 1] = flatCoords[idx + 1];
         }
 
+        const triCount = vertices.length / 6;
+        const triBox = new Float32Array(triCount * 4);
+        for (let t = 0; t < triCount; t++) {
+            const o = t * 6;
+            const x0 = vertices[o], x1 = vertices[o + 2], x2 = vertices[o + 4];
+            const y0 = vertices[o + 1], y1 = vertices[o + 3], y2 = vertices[o + 5];
+            triBox[t * 4] = Math.min(x0, x1, x2);
+            triBox[t * 4 + 1] = Math.min(y0, y1, y2);
+            triBox[t * 4 + 2] = Math.max(x0, x1, x2);
+            triBox[t * 4 + 3] = Math.max(y0, y1, y2);
+        }
+
+        const geomCache = new Map();
+        const maxGeomCache = 400;
+
+        function getTileGeom(gl, z, x, y, tileSize) {
+            const key = `${z}/${x}/${y}`;
+            const hit = geomCache.get(key);
+            if (hit) {
+                geomCache.delete(key);
+                geomCache.set(key, hit);
+                return hit;
+            }
+
+            const eps = tileSize * 1e-3;
+            const minX = x * tileSize - eps, maxX = (x + 1) * tileSize + eps;
+            const minY = y * tileSize - eps, maxY = (y + 1) * tileSize + eps;
+            const out = [];
+            for (let t = 0; t < triCount; t++) {
+                const b = t * 4;
+                if (triBox[b + 2] < minX || triBox[b] > maxX || triBox[b + 3] < minY || triBox[b + 1] > maxY) continue;
+                const o = t * 6;
+                out.push(vertices[o], vertices[o + 1], vertices[o + 2], vertices[o + 3], vertices[o + 4], vertices[o + 5]);
+            }
+
+            const entry = { buf: null, count: out.length / 2 };
+            if (entry.count > 0) {
+                entry.buf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, entry.buf);
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STATIC_DRAW);
+            }
+            geomCache.set(key, entry);
+
+            if (geomCache.size > maxGeomCache) {
+                const oldestKey = geomCache.keys().next().value;
+                const oldest = geomCache.get(oldestKey);
+                if (oldest && oldest.buf) gl.deleteBuffer(oldest.buf);
+                geomCache.delete(oldestKey);
+            }
+            return entry;
+        }
+
         const tileCache = new Map();
         const maxCache = 200;
 
@@ -2439,8 +2506,8 @@
         }
 
         let program = null;
-        let vertexBuffer = null;
         let mapRef = null;
+        let loc = null;
 
         return {
             id: 'osm-outside-masked',
@@ -2492,12 +2559,19 @@
                 gl.attachShader(program, fShader);
                 gl.linkProgram(program);
 
-                vertexBuffer = gl.createBuffer();
-                gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
-                gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+                loc = {
+                    pos: gl.getAttribLocation(program, 'a_pos'),
+                    mat: gl.getUniformLocation(program, 'u_matrix'),
+                    tile: gl.getUniformLocation(program, 'u_tile'),
+                    min: gl.getUniformLocation(program, 'u_tile_min'),
+                    size: gl.getUniformLocation(program, 'u_tile_size'),
+                    sat: gl.getUniformLocation(program, 'u_saturation'),
+                    minTone: gl.getUniformLocation(program, 'u_min_tone'),
+                    maxTone: gl.getUniformLocation(program, 'u_max_tone')
+                };
             },
             render(gl, matrix) {
-                if (!program || !vertexBuffer || !mapRef) return;
+                if (!program || !loc || !mapRef) return;
 
                 const z = Math.max(0, Math.min(getBasemap().maxZoom, Math.round(mapRef.getZoom() + 1)));
                 const numTiles = Math.pow(2, z);
@@ -2517,40 +2591,32 @@
                 gl.disable(gl.STENCIL_TEST);
                 gl.disable(gl.BLEND);
 
-                const posLoc = gl.getAttribLocation(program, 'a_pos');
-                const matLoc = gl.getUniformLocation(program, 'u_matrix');
-                const tileLoc = gl.getUniformLocation(program, 'u_tile');
-                const minLoc = gl.getUniformLocation(program, 'u_tile_min');
-                const sizeLoc = gl.getUniformLocation(program, 'u_tile_size');
-                const satLoc = gl.getUniformLocation(program, 'u_saturation');
-                const minToneLoc = gl.getUniformLocation(program, 'u_min_tone');
-                const maxToneLoc = gl.getUniformLocation(program, 'u_max_tone');
-
-                gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
-                gl.enableVertexAttribArray(posLoc);
-                gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+                const posLoc = loc.pos;
 
                 const satVal = appSettings.saturation / 100.0;
                 const maxToneVal = Math.max(0.05, 1.0 - (appSettings.darkness / 100.0));
                 const minToneVal = Math.min(maxToneVal, appSettings.shadowFloor / 100.0);
 
-                gl.uniformMatrix4fv(matLoc, false, matrix);
-                gl.uniform1f(sizeLoc, tileSize);
-                gl.uniform1f(satLoc, satVal);
-                gl.uniform1f(minToneLoc, minToneVal);
-                gl.uniform1f(maxToneLoc, maxToneVal);
-                gl.uniform1i(tileLoc, 0);
+                gl.uniformMatrix4fv(loc.mat, false, matrix);
+                gl.uniform1f(loc.size, tileSize);
+                gl.uniform1f(loc.sat, satVal);
+                gl.uniform1f(loc.minTone, minToneVal);
+                gl.uniform1f(loc.maxTone, maxToneVal);
+                gl.uniform1i(loc.tile, 0);
                 gl.activeTexture(gl.TEXTURE0);
-
-                const vertexCount = vertices.length / 2;
+                gl.enableVertexAttribArray(posLoc);
 
                 for (let tx = minX; tx <= maxX; tx++) {
                     for (let ty = minY; ty <= maxY; ty++) {
+                        const geom = getTileGeom(gl, z, tx, ty, tileSize);
+                        if (geom.count === 0) continue;
                         const tex = getTileTexture(gl, mapRef, z, tx, ty);
                         if (!tex) continue;
                         gl.bindTexture(gl.TEXTURE_2D, tex);
-                        gl.uniform2f(minLoc, tx * tileSize, ty * tileSize);
-                        gl.drawArrays(gl.TRIANGLES, 0, vertexCount);
+                        gl.uniform2f(loc.min, tx * tileSize, ty * tileSize);
+                        gl.bindBuffer(gl.ARRAY_BUFFER, geom.buf);
+                        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+                        gl.drawArrays(gl.TRIANGLES, 0, geom.count);
                     }
                 }
             }
@@ -3057,7 +3123,7 @@
             if (map.getSource(sourceId)) {
                 map.getSource(sourceId).setData(fc);
             } else {
-                map.addSource(sourceId, { type: 'geojson', data: fc });
+                map.addSource(sourceId, { type: 'geojson', data: fc, tolerance: 0.6, buffer: 32 });
             }
             if (!map.getLayer(layerId)) {
                 map.addLayer({
@@ -3369,6 +3435,7 @@
         }
     });
 
+    let lastDisclaimerSig = null;
     function updateDisclaimerUnits() {
         const bounds = map.getBounds();
         const uniqueUnits = new Map();
@@ -3384,6 +3451,13 @@
         });
 
         updateScoutRadiusLayer();
+
+        let sig = '';
+        uniqueUnits.forEach((data, key) => {
+            sig += `${key}|${getDisclaimerIconSize(data.file)}|${getIconSrc(data.file)};`;
+        });
+        if (sig === lastDisclaimerSig) return;
+        lastDisclaimerSig = sig;
 
         if (uniqueUnits.size === 0) {
             disclaimerUnits.innerHTML = '<span class="disclaimer-empty">Нет объектов в кадре</span>';
@@ -3417,8 +3491,16 @@
         });
     }
 
-    map.on('move', updateDisclaimerUnits);
-    map.on('zoom', updateDisclaimerUnits);
+    let disclaimerRaf = 0;
+    function scheduleDisclaimerUpdate() {
+        if (disclaimerRaf) return;
+        disclaimerRaf = requestAnimationFrame(() => {
+            disclaimerRaf = 0;
+            updateDisclaimerUnits();
+        });
+    }
+    map.on('move', scheduleDisclaimerUpdate);
+    map.on('zoom', scheduleDisclaimerUpdate);
 
     function updateUnitsCounter() {
         unitsCounter.textContent = spawnedUnits.length;
@@ -3772,15 +3854,48 @@
     }
 
     let aviaHideTimer = null;
+    let activeSubGroup = null;
 
     function positionAviaSubMenu(groupEl) {
         const rect = groupEl.getBoundingClientRect();
-        aviaSubMenu.style.left = `${Math.round(rect.left + rect.width / 2 - 29)}px`;
+        const w = aviaSubMenu.offsetWidth || 58;
+        const left = Math.max(6, Math.min(window.innerWidth - w - 6, rect.left + rect.width / 2 - w / 2));
+        aviaSubMenu.style.left = `${Math.round(left)}px`;
         aviaSubMenu.style.bottom = `${Math.round(window.innerHeight - rect.top + 8)}px`;
     }
 
-    function showAviaSubMenu(groupEl) {
+    function fillAviaSubMenu(item) {
+        aviaSubMenu.innerHTML = '';
+        item.subVariants.forEach(sub => {
+            const subBtn = document.createElement('button');
+            subBtn.className = 'spawn-item-btn';
+            subBtn.title = `Добавить: ${sub.label}`;
+
+            const subImg = document.createElement('img');
+            subImg.src = getIconSrc(sub.file);
+            subImg.dataset.iconFile = sub.file;
+            subImg.alt = sub.label;
+
+            const subSpan = document.createElement('span');
+            subSpan.className = 'spawn-item-label';
+            subSpan.textContent = sub.label;
+
+            subBtn.appendChild(subImg);
+            subBtn.appendChild(subSpan);
+            subBtn.addEventListener('click', () => {
+                spawnUnitOnMap(sub);
+                aviaSubMenu.classList.remove('open');
+            });
+            aviaSubMenu.appendChild(subBtn);
+        });
+    }
+
+    function showAviaSubMenu(groupEl, item) {
         clearTimeout(aviaHideTimer);
+        if (activeSubGroup !== groupEl) {
+            fillAviaSubMenu(item);
+            activeSubGroup = groupEl;
+        }
         positionAviaSubMenu(groupEl);
         aviaSubMenu.classList.add('open');
     }
@@ -3789,6 +3904,7 @@
         clearTimeout(aviaHideTimer);
         aviaHideTimer = setTimeout(() => {
             aviaSubMenu.classList.remove('open');
+            activeSubGroup = null;
         }, 160);
     }
 
@@ -3818,30 +3934,7 @@
         group.appendChild(btn);
 
         if (item.subVariants && item.subVariants.length > 0) {
-            item.subVariants.forEach(sub => {
-                const subBtn = document.createElement('button');
-                subBtn.className = 'spawn-item-btn';
-                subBtn.title = `Добавить: ${sub.label}`;
-
-                const subImg = document.createElement('img');
-                subImg.src = getIconSrc(sub.file);
-                subImg.dataset.iconFile = sub.file;
-                subImg.alt = sub.label;
-
-                const subSpan = document.createElement('span');
-                subSpan.className = 'spawn-item-label';
-                subSpan.textContent = sub.label;
-
-                subBtn.appendChild(subImg);
-                subBtn.appendChild(subSpan);
-                subBtn.addEventListener('click', () => {
-                    spawnUnitOnMap(sub);
-                    aviaSubMenu.classList.remove('open');
-                });
-                aviaSubMenu.appendChild(subBtn);
-            });
-
-            group.addEventListener('mouseenter', () => showAviaSubMenu(group));
+            group.addEventListener('mouseenter', () => showAviaSubMenu(group, item));
             group.addEventListener('mouseleave', scheduleHideAviaSubMenu);
         }
 
@@ -3985,6 +4078,7 @@
     function startSnippingMode() {
         closeSpeedPopover();
         aviaSubMenu.classList.remove('open');
+        activeSubGroup = null;
         if (backdrop.classList.contains('open')) closeModal();
         if (unitSizesPopover.classList.contains('open')) {
             unitSizesPopover.classList.remove('open');
