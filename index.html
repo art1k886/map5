@@ -33,7 +33,7 @@
   	  height: 100%;
   	  overflow: hidden;
   	  font-family: 'CustomArial', Arial, sans-serif;
-  	  background: #f3f3f5;
+  	  background: #f0f0ee;
   	  touch-action: none;
   	  overscroll-behavior: none;
 	}
@@ -1065,6 +1065,7 @@
             position: fixed;
             border: 1.5px solid rgba(255, 255, 255, 0.92);
             box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
             pointer-events: none;
             display: none;
         }
@@ -1404,6 +1405,8 @@
         body.taking-screenshot .unit-sizes-popover,
         body.taking-screenshot .areas-popover,
         body.taking-screenshot .speed-popover,
+        body.taking-screenshot .measure-panel,
+        body.taking-screenshot .place-search,
         body.taking-screenshot .spawn-dock-wrapper,
         body.taking-screenshot .spawn-sub-menu,
         body.taking-screenshot .maplibregl-ctrl-bottom-left,
@@ -1546,6 +1549,289 @@
                 height: 18px;
             }
         }
+
+        .measure-panel {
+            position: fixed;
+            top: 68px;
+            right: 16px;
+            z-index: 900;
+            width: 244px;
+            padding: 12px;
+            border-radius: 16px;
+            color: #f4f6fa;
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-top-color: rgba(255, 255, 255, 0.45);
+            background: linear-gradient(135deg, rgba(28, 30, 36, 0.78), rgba(16, 18, 22, 0.7));
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            font-size: 12px;
+        }
+
+        .measure-panel.open {
+            display: block;
+        }
+
+        .measure-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .measure-hint {
+            opacity: 0.72;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .measure-field {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .measure-field span {
+            display: block;
+            opacity: 0.75;
+            margin-bottom: 3px;
+        }
+
+        .measure-field input {
+            width: 100%;
+            padding: 7px 9px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .measure-field input:focus {
+            border-color: rgba(96, 165, 250, 0.8);
+        }
+
+        .measure-clear {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .measure-clear:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .measure-tag {
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+            font-family: Roboto, "Segoe UI", Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #f4f6fa;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: rgba(16, 18, 24, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .measure-tag b {
+            color: #fbbf24;
+        }
+
+        .measure-tag.small {
+            padding: 2px 6px;
+            font-size: 11px;
+            border-radius: 6px;
+        }
+
+        .measure-tag.hover {
+            border-color: rgba(248, 113, 113, 0.85);
+        }
+
+        .measure-tag.hover b {
+            color: #f87171;
+        }
+
+        body.measure-active #map canvas {
+            cursor: crosshair;
+        }
+
+        @media (max-width: 768px) {
+            .measure-panel {
+                top: 56px;
+                right: 10px;
+                width: 230px;
+            }
+        }
+
+        .center-dot {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            background: #1a1a1a;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+            transform: translate(-50%, -50%);
+        }
+
+        .center-dot.obl {
+            width: 11px;
+            height: 11px;
+        }
+
+        .center-dot.ray {
+            width: 9px;
+            height: 9px;
+        }
+
+        body.show-center-dots .center-dot {
+            display: block;
+        }
+
+        body.show-center-dots .center-marker.obl-c .map-label {
+    left: 6.5px;
+    top: 2px;
+    transform: translateY(25%);
+}
+
+body.show-center-dots .center-marker.ray-c .map-label {
+    left: 5.5px;
+    top: 2px;
+    transform: translateY(25%);
+}
+
+        .place-search-item small {
+            max-width: 58%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .snip-prev {
+            position: absolute;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            border: 1.5px dashed rgba(96, 165, 250, 0.95);
+            background: rgba(255, 255, 255, 0.6);
+            color: #1e3a8a;
+            font-family: Roboto, "Segoe UI", Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            overflow: hidden;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .place-search {
+            position: fixed;
+            top: 56px;
+            left: 14px;
+            z-index: 880;
+            width: 270px;
+            font-family: Roboto, "Segoe UI", Arial, sans-serif;
+        }
+
+        .place-search input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-top-color: rgba(255, 255, 255, 0.45);
+            background: linear-gradient(135deg, rgba(28, 30, 36, 0.78), rgba(16, 18, 22, 0.7));
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            color: #f4f6fa;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .place-search input::placeholder {
+            color: rgba(244, 246, 250, 0.55);
+        }
+
+        .place-search input:focus {
+            border-color: rgba(96, 165, 250, 0.8);
+        }
+
+        .place-search-list {
+            display: none;
+            margin-top: 6px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(135deg, rgba(28, 30, 36, 0.88), rgba(16, 18, 22, 0.82));
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .place-search-list.open {
+            display: block;
+        }
+
+        .place-search-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            color: #f4f6fa;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .place-search-item small {
+            opacity: 0.55;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .place-search-item.active,
+        .place-search-item:hover {
+            background: rgba(96, 165, 250, 0.25);
+        }
+
+        .place-search-empty {
+            padding: 9px 12px;
+            color: rgba(244, 246, 250, 0.65);
+            font-size: 12px;
+        }
+
+        .search-pulse {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 3px solid #ef4444;
+            pointer-events: none;
+            animation: searchPulse 1.2s ease-out 3;
+        }
+
+        @keyframes searchPulse {
+            0% { transform: scale(0.4); opacity: 1; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .place-search {
+                top: 50px;
+                left: 10px;
+                width: 230px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1553,6 +1839,11 @@
 <div id="map"></div>
 
 <div class="time-badge" id="timeBadge"></div>
+
+<div class="place-search" id="placeSearch">
+    <input type="text" id="placeSearchInput" placeholder="Поиск н.п. (OSM, только включённые области)" autocomplete="off" spellcheck="false">
+    <div class="place-search-list" id="placeSearchList"></div>
+</div>
 
 <div class="top-right-controls">
     <button class="glass-icon-btn" id="copyApiKeyBtn" title="Скопировать API-ключ и код для другого сайта" aria-label="API ключ">
@@ -1576,6 +1867,26 @@
             <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
             <line x1="8" y1="2" x2="8" y2="18"></line>
             <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+    </button>
+
+    <button class="glass-icon-btn" id="openRulerBtn" title="Линейка: расстояние между точками (ЛКМ — точка, Enter — закончить, ПКМ — убрать точку, Esc — выход)" aria-label="Линейка">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h18"></path>
+            <path d="M3 7v10"></path>
+            <path d="M21 7v10"></path>
+            <path d="M8 12v3"></path>
+            <path d="M12 12v4"></path>
+            <path d="M16 12v3"></path>
+        </svg>
+    </button>
+
+    <button class="glass-icon-btn" id="openKabBtn" title="Высота КАБ: точка сброса и точка падения" aria-label="Высота КАБ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5" cy="5" r="2"></circle>
+            <path d="M6.5 6.5L19 18"></path>
+            <path d="M12 18h7v-7"></path>
+            <path d="M3 21h18"></path>
         </svg>
     </button>
 
@@ -1672,9 +1983,36 @@
     <div class="disclaimer-units" id="disclaimerUnits"></div>
 </div>
 
+<div class="measure-panel" id="measurePanel">
+    <div class="measure-title" id="measureTitle"></div>
+    <div class="measure-hint" id="measureHint"></div>
+    <div id="kabFields">
+        <label class="measure-field">
+            <span>Качество К (дальность / высота)</span>
+            <input type="number" id="kabGlide" min="1" max="20" step="0.5" value="5">
+        </label>
+        <label class="measure-field">
+            <span>Средняя скорость КАБ, м/с</span>
+            <input type="number" id="kabSpeed" min="50" max="600" step="10" value="220">
+        </label>
+        <label class="measure-field">
+            <span>Высота сброса, м (пусто — авто)</span>
+            <input type="number" id="kabAlt" min="0" max="15000" step="100" placeholder="авто">
+        </label>
+        <label class="measure-field">
+            <span>Ускорение полёта КАБ (×, 1 — реальное время)</span>
+            <input type="number" id="kabAccel" min="0.5" max="100" step="0.5" value="1">
+        </label>
+    </div>
+    <button type="button" class="measure-clear" id="measureClearBtn">Очистить</button>
+</div>
+
 <div class="snip-overlay" id="snipOverlay">
     <div class="snip-full-dim" id="snipFullDim"></div>
-    <div class="snip-selection-box" id="snipSelectionBox"></div>
+    <div class="snip-selection-box" id="snipSelectionBox">
+        <div class="snip-prev" id="snipPrevTime"></div>
+        <div class="snip-prev" id="snipPrevDisc">Дисклеймер</div>
+    </div>
     <div class="snip-size-badge" id="snipSizeBadge">0 × 0</div>
     <div class="snip-hud">
         <span>Выделите область для копирования в 4K</span>
@@ -1799,8 +2137,20 @@
             </label>
 
             <label class="toggle-row">
+                <span>Полигоны населённых пунктов</span>
+                <input type="checkbox" id="ctrlTownsPolygons" checked hidden>
+                <span class="switch"></span>
+            </label>
+
+            <label class="toggle-row">
                 <span>Границы населённых пунктов</span>
                 <input type="checkbox" id="ctrlTownsBorders" checked hidden>
+                <span class="switch"></span>
+            </label>
+
+            <label class="toggle-row">
+                <span>Точки у районных и областных центров</span>
+                <input type="checkbox" id="ctrlCenterDots" checked hidden>
                 <span class="switch"></span>
             </label>
 
@@ -1886,6 +2236,8 @@
         showLabels: true,
         showLandcover: true,
         showTownsBorders: true,
+        showTownsPolygons: true,
+        showCenterDots: true,
         townsBorderWidth: 0.5,
         disclaimerText: DEFAULT_DISCLAIMER_TEXT,
         disclaimerScale: 100,
@@ -2410,11 +2762,14 @@
                 const zoomFilter = useZoomFilter ? ['>=', ['zoom'], ['coalesce', ['get', 'minZoom'], 0]] : null;
                 const vis = appSettings.showLandcover ? 'visible' : 'none';
 
+                const fillVis = (name === 'towns' || name === 'villages')
+                    ? ((appSettings.showLandcover && appSettings.showTownsPolygons) ? 'visible' : 'none')
+                    : vis;
                 const fillLayer = {
                     id: `${name}-fill`,
                     type: 'fill',
                     source: name,
-                    layout: { 'visibility': vis },
+                    layout: { 'visibility': fillVis },
                     paint: {
                         'fill-color': color,
                         'fill-opacity': 1
@@ -2962,7 +3317,13 @@
             label.textContent = place.name;
             label.setAttribute('data-shadow', place.name);
 
-            if (place.dot) {
+            if (place.type === 'obl' || place.type === 'ray') {
+                wrapper.className = `marker-center center-marker ${place.type}-c`;
+                const cdot = document.createElement('div');
+                cdot.className = `center-dot ${place.type}`;
+                wrapper.appendChild(cdot);
+                wrapper.appendChild(label);
+            } else if (place.dot) {
                 wrapper.className = 'marker-with-dot';
                 const dot = document.createElement('div');
                 dot.className = 'custom-dot';
@@ -3109,8 +3470,8 @@
         u.altEl.style.display = 'block';
         u.altEl.style.fontSize = `${fs}px`;
         u.altEl.style.color = getUnitColor(u);
-        u.altEl.style.left = `${w / 2}px`;
-        u.altEl.style.top = `${-h / 2 - fs * 0.6}px`;
+        u.altEl.style.left = `${w * 0.3}px`;
+        u.altEl.style.top = `${-h * 0.3 - fs * 0.95}px`;
     }
 
     const FOV_LENGTH_KM = 10;
@@ -3809,7 +4170,7 @@
                 return villagesData;
             });
 
-        addGeoJsonLayer(map, 'forest', './forest.geojson', '#cbdfc4', firstSymbolId, false)
+        addGeoJsonLayer(map, 'forest', './forest.geojson', '#d7e4d0', firstSymbolId, false)
             .then(() => townsPromise)
             .then(boundTowns => addGeoJsonLayer(map, 'towns', boundTowns, '#f6e0d2', firstSymbolId, true))
             .then(() => villagesPromise)
@@ -4683,12 +5044,58 @@
         }
     });
 
+    const snipPrevDisc = document.getElementById('snipPrevDisc');
+    const snipPrevTime = document.getElementById('snipPrevTime');
+
+    function getSnipOverlayScale(w, h) {
+        const dr = disclaimerBlock.getBoundingClientRect();
+        const tr = timeBadge.getBoundingClientRect();
+        let k = 1;
+        if (dr.width > 0 && dr.height > 0) {
+            k = Math.min(k, (w * 0.38) / dr.width, (h * 0.32) / dr.height);
+        }
+        if (appSettings.showTime && tr.width > 0 && tr.height > 0) {
+            k = Math.min(k, (w * 0.26) / tr.width, (h * 0.09) / tr.height);
+        }
+        return Math.max(0.2, k);
+    }
+
+    function snipUpdatePreview(w, h) {
+        const k = getSnipOverlayScale(w, h);
+        const dr = disclaimerBlock.getBoundingClientRect();
+        if (dr.width > 0 && dr.height > 0) {
+            const m = Math.max(8, dr.left) * k;
+            snipPrevDisc.style.display = 'flex';
+            snipPrevDisc.style.left = `${m}px`;
+            snipPrevDisc.style.bottom = `${m}px`;
+            snipPrevDisc.style.width = `${dr.width * k}px`;
+            snipPrevDisc.style.height = `${dr.height * k}px`;
+            snipPrevDisc.style.fontSize = `${Math.max(7, 11 * k)}px`;
+        } else {
+            snipPrevDisc.style.display = 'none';
+        }
+        const tr = timeBadge.getBoundingClientRect();
+        if (appSettings.showTime && tr.width > 0 && tr.height > 0) {
+            snipPrevTime.style.display = 'flex';
+            snipPrevTime.style.left = `${14 * k}px`;
+            snipPrevTime.style.top = `${14 * k}px`;
+            snipPrevTime.style.width = `${tr.width * k}px`;
+            snipPrevTime.style.height = `${tr.height * k}px`;
+            snipPrevTime.style.fontSize = `${Math.max(7, 11 * k)}px`;
+            snipPrevTime.textContent = getTimeString();
+        } else {
+            snipPrevTime.style.display = 'none';
+        }
+    }
+
     function snipUpdateBox(x, y, w, h) {
         snipRect = { x, y, w, h };
         snipSelectionBox.style.left = `${x}px`;
         snipSelectionBox.style.top = `${y}px`;
         snipSelectionBox.style.width = `${w}px`;
         snipSelectionBox.style.height = `${h}px`;
+
+        snipUpdatePreview(w, h);
 
         if (w > 10 && h > 10) {
             snipSizeBadge.style.display = 'block';
@@ -4976,18 +5383,40 @@
                 const p = item.place;
                 const computed = window.getComputedStyle(item.labelEl);
 
-                if (p.dot) {
-    ctx.beginPath();
-    ctx.arc(pos.x, pos.y, 2.5, 0, Math.PI * 2);
-    ctx.lineWidth = 0.9;
-    ctx.strokeStyle = '#444444';
-    ctx.stroke();
+                const isCenterType = p.type === 'obl' || p.type === 'ray';
+                const centerDot = isCenterType && appSettings.showCenterDots;
+                const smallDot = !isCenterType && p.dot;
+                const centerR = p.type === 'obl' ? 5.5 : 4.5;
 
-    ctx.beginPath();
-    ctx.arc(pos.x, pos.y, 0.85, 0, Math.PI * 2);
-    ctx.fillStyle = '#333333';
-    ctx.fill();
-}
+                if (smallDot) {
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, 2.5, 0, Math.PI * 2);
+                    ctx.lineWidth = 0.9;
+                    ctx.strokeStyle = '#444444';
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, 0.85, 0, Math.PI * 2);
+                    ctx.fillStyle = '#333333';
+                    ctx.fill();
+                }
+
+                if (centerDot) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, centerR + 1, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, centerR, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, centerR - 2, 0, Math.PI * 2);
+                    ctx.fillStyle = '#1a1a1a';
+                    ctx.fill();
+                    ctx.restore();
+                }
 
                 const fontWeight = computed.fontWeight || '400';
                 const fontSize = computed.fontSize || '10px';
@@ -4996,13 +5425,13 @@
                 const letterSpacing = parseFloat(computed.letterSpacing) || 0;
                 const text = p.type === 'obl' ? p.name.toUpperCase() : p.name;
 
-                const textX = p.dot ? pos.x + 6 : pos.x;
-                const textY = p.dot ? pos.y + 4 : pos.y;
+                const textX = centerDot ? pos.x + centerR + 1.5 : (smallDot ? pos.x + 6 : pos.x);
+const textY = smallDot ? pos.y + 4 : (centerDot ? pos.y + 8.5 : pos.y);
 
                 ctx.save();
                 ctx.font = `${fontWeight} ${fontSize} ${fontFamily}`;
-                ctx.textBaseline = p.dot ? 'top' : 'middle';
-                ctx.textAlign = p.dot ? 'left' : 'center';
+                ctx.textBaseline = smallDot ? 'top' : 'middle';
+                ctx.textAlign = (smallDot || centerDot) ? 'left' : 'center';
 
                 ctx.shadowColor = 'rgba(255, 255, 255, 1.9)';
                 ctx.shadowBlur = 10;
@@ -5139,6 +5568,7 @@
             setTimeout(resolve, 1500);
         })));
         const dBlockRect = disclaimerBlock.getBoundingClientRect();
+        const ovK = getSnipOverlayScale(rect.w, rect.h);
 
         if (dBlockRect.width > 0 && dBlockRect.height > 0) {
             const dW = dBlockRect.width;
@@ -5241,15 +5671,19 @@
             dCtx.stroke();
 
             const dMargin = Math.max(8, dBlockRect.left);
-            const marginPx = Math.round((dMargin - dPad) * target4kScale);
+            const dDrawW = dCanvas.width * ovK;
+            const dDrawH = dCanvas.height * ovK;
+            const marginPx = Math.round((dMargin - dPad) * target4kScale * ovK);
             const destX = marginPx;
-            const destY = outCanvas.height - dCanvas.height - marginPx;
-            ctx.drawImage(dCanvas, destX, destY);
+            const destY = outCanvas.height - dDrawH - marginPx;
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(dCanvas, destX, destY, dDrawW, dDrawH);
         }
 
         if (appSettings.showTime) {
             ctx.save();
-            ctx.scale(target4kScale, target4kScale);
+            ctx.scale(target4kScale * ovK, target4kScale * ovK);
             ctx.font = `600 ${15 * dScale}px "Segoe UI", Roboto, Arial, sans-serif`;
             const tText = getTimeString();
             const tW = ctx.measureText(tText).width + 24 * dScale;
@@ -5319,6 +5753,12 @@
             }
         });
 
+        const polygonsVis = (appSettings.showLandcover && appSettings.showTownsPolygons) ? 'visible' : 'none';
+        ['towns-fill', 'villages-fill'].forEach(layerId => {
+            if (map.getLayer(layerId)) map.setLayoutProperty(layerId, 'visibility', polygonsVis);
+        });
+        document.body.classList.toggle('show-center-dots', !!appSettings.showCenterDots);
+
         if (map.getLayer('towns-outline')) {
             map.setPaintProperty('towns-outline', 'line-opacity', appSettings.showTownsBorders ? 0.9 : 0);
             map.setPaintProperty('towns-outline', 'line-width', appSettings.townsBorderWidth);
@@ -5368,6 +5808,8 @@
     const ctrlLabels = document.getElementById('ctrlLabels');
     const ctrlLandcover = document.getElementById('ctrlLandcover');
     const ctrlTownsBorders = document.getElementById('ctrlTownsBorders');
+    const ctrlTownsPolygons = document.getElementById('ctrlTownsPolygons');
+    const ctrlCenterDots = document.getElementById('ctrlCenterDots');
     const ctrlTownsBorderWidth = document.getElementById('ctrlTownsBorderWidth');
     const ctrlDisclaimerText = document.getElementById('ctrlDisclaimerText');
     const ctrlDisclaimerScale = document.getElementById('ctrlDisclaimerScale');
@@ -5413,6 +5855,8 @@
         ctrlLabels.checked = appSettings.showLabels;
         ctrlLandcover.checked = appSettings.showLandcover;
         ctrlTownsBorders.checked = appSettings.showTownsBorders;
+        ctrlTownsPolygons.checked = appSettings.showTownsPolygons;
+        ctrlCenterDots.checked = appSettings.showCenterDots;
         ctrlTownsBorderWidth.value = appSettings.townsBorderWidth;
         valTownsBorderWidth.textContent = `${appSettings.townsBorderWidth} px`;
 
@@ -5513,6 +5957,18 @@
 
     ctrlTownsBorders.addEventListener('change', (e) => {
         appSettings.showTownsBorders = e.target.checked;
+        saveSettings(appSettings);
+        applyAllSettingsToMap();
+    });
+
+    ctrlTownsPolygons.addEventListener('change', (e) => {
+        appSettings.showTownsPolygons = e.target.checked;
+        saveSettings(appSettings);
+        applyAllSettingsToMap();
+    });
+
+    ctrlCenterDots.addEventListener('change', (e) => {
+        appSettings.showCenterDots = e.target.checked;
         saveSettings(appSettings);
         applyAllSettingsToMap();
     });
@@ -5815,6 +6271,7 @@
         return true;
     }
     map.on('click', (e) => {
+        if (measureMode) return;
         const oe = e.originalEvent;
         if (!oe || oe.ctrlKey || oe.metaKey) return;
         if (oe.target && oe.target.closest && oe.target.closest('.spawned-unit')) return;
@@ -5830,6 +6287,7 @@
     });
 
     map.on('click', (e) => {
+        if (measureMode) return;
         const oe = e.originalEvent;
         if (!oe || !(oe.ctrlKey || oe.metaKey)) return;
         if (oe.target && oe.target.closest && oe.target.closest('.spawned-unit')) return;
@@ -5842,6 +6300,7 @@
 
     map.on('contextmenu', (e) => {
         e.originalEvent.preventDefault();
+        if (measureMode) return;
         if (!trackEditing) {
             setTrackEditing(true);
             showToast('Редактор трэков открыт (Enter — закрыть)');
@@ -6098,6 +6557,662 @@
             updateUnitsCounter();
         } catch (e) {}
     }
+
+
+    let measureMode = null;
+    let rulerPts = [];
+    let rulerDone = false;
+    let kabPts = [];
+    let kabHover = null;
+    let measureCursor = null;
+    let measureTags = [];
+    let rubberTag = null;
+    let hoverTag = null;
+    let kabBomb = null;
+    let bombTag = null;
+    const kabAnim = { id: 0, t0: 0, endTs: 0 };
+    const MEASURE_SRC = 'measure-geo';
+    const MEASURE_LAYERS = ['measure-casing', 'measure-line', 'measure-rubber', 'measure-pts'];
+    const KAB_MAX_ALT = 12000;
+    const KAB_HOVER_PX = 40;
+
+    const measurePanel = document.getElementById('measurePanel');
+    const measureTitle = document.getElementById('measureTitle');
+    const measureHint = document.getElementById('measureHint');
+    const kabFields = document.getElementById('kabFields');
+    const kabGlideInput = document.getElementById('kabGlide');
+    const kabSpeedInput = document.getElementById('kabSpeed');
+    const kabAltInput = document.getElementById('kabAlt');
+    const kabAccelInput = document.getElementById('kabAccel');
+    const openRulerBtn = document.getElementById('openRulerBtn');
+    const openKabBtn = document.getElementById('openKabBtn');
+
+    function measureDist(a, b) {
+        const R = 6371008.8;
+        const p1 = a[1] * Math.PI / 180;
+        const p2 = b[1] * Math.PI / 180;
+        const dp = p2 - p1;
+        const dl = (b[0] - a[0]) * Math.PI / 180;
+        const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+        return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+
+    function fmtDist(m) {
+        if (m < 1000) return `${Math.round(m)} м`;
+        return `${(m / 1000).toFixed(m < 10000 ? 2 : 1).replace('.', ',')} км`;
+    }
+
+    function fmtTime(sec) {
+        const t = Math.max(0, Math.round(sec));
+        const m = Math.floor(t / 60);
+        const r = t % 60;
+        return m > 0 ? `${m} мин ${String(r).padStart(2, '0')} с` : `${r} с`;
+    }
+
+    function fmtAlt(m) {
+        const v = Math.max(0, Math.round(m / 10) * 10);
+        return `${v.toLocaleString('ru-RU')} м`;
+    }
+
+    function readKabParams() {
+        const g = parseFloat(kabGlideInput.value);
+        const v = parseFloat(kabSpeedInput.value);
+        const a = parseFloat(kabAltInput.value);
+        const ac = parseFloat(kabAccelInput.value);
+        return {
+            glide: g > 0 ? g : 5,
+            speed: v > 0 ? v : 220,
+            alt: a > 0 ? a : 0,
+            accel: ac > 0 ? ac : 1
+        };
+    }
+
+    function kabAltForDistance(D) {
+        const p = readKabParams();
+        if (p.alt > 0) return { H: p.alt, limited: false };
+        const raw = D / p.glide;
+        return raw > KAB_MAX_ALT ? { H: KAB_MAX_ALT, limited: true } : { H: raw, limited: false };
+    }
+
+    function kabCalc() {
+        if (kabPts.length < 2) return null;
+        const p = readKabParams();
+        const D = measureDist(kabPts[0], kabPts[1]);
+        const a = kabAltForDistance(D);
+        const path = Math.hypot(D, a.H);
+        return { D, H: a.H, limited: a.limited, T: path / p.speed };
+    }
+
+    function ensureMeasureLayers() {
+        if (!map.getStyle()) return;
+        if (!map.getSource(MEASURE_SRC)) {
+            map.addSource(MEASURE_SRC, { type: 'geojson', data: buildMeasureGeoJSON() });
+            const layout = { 'line-cap': 'round', 'line-join': 'round' };
+            map.addLayer({
+                id: 'measure-casing', type: 'line', source: MEASURE_SRC,
+                filter: ['in', ['get', 'kind'], ['literal', ['ruler', 'kab', 'rubber']]],
+                layout, paint: { 'line-color': 'rgba(0,0,0,0.6)', 'line-width': 6 }
+            });
+            map.addLayer({
+                id: 'measure-line', type: 'line', source: MEASURE_SRC,
+                filter: ['in', ['get', 'kind'], ['literal', ['ruler', 'kab']]],
+                layout, paint: { 'line-color': ['match', ['get', 'kind'], 'kab', '#ef4444', '#fbbf24'], 'line-width': 3 }
+            });
+            map.addLayer({
+                id: 'measure-rubber', type: 'line', source: MEASURE_SRC,
+                filter: ['==', ['get', 'kind'], 'rubber'],
+                layout, paint: { 'line-color': '#ffffff', 'line-width': 2.5, 'line-dasharray': [2, 2] }
+            });
+            map.addLayer({
+                id: 'measure-pts', type: 'circle', source: MEASURE_SRC,
+                filter: ['==', ['geometry-type'], 'Point'],
+                paint: {
+                    'circle-radius': ['match', ['get', 'kind'], 'kab-hover', 6.5, 'kab-bomb', 7, 5],
+                    'circle-color': ['match', ['get', 'kind'], 'kab-start', '#22c55e', 'kab-end', '#ef4444', 'kab-hover', '#ffffff', 'kab-bomb', '#f97316', '#fbbf24'],
+                    'circle-stroke-color': ['match', ['get', 'kind'], 'kab-hover', '#ef4444', 'kab-bomb', '#ffffff', '#111111'],
+                    'circle-stroke-width': 2
+                }
+            });
+        }
+    }
+
+    function raiseMeasureLayers() {
+        MEASURE_LAYERS.forEach(id => { if (map.getLayer(id)) map.moveLayer(id); });
+    }
+
+    function buildMeasureGeoJSON() {
+        const features = [];
+        const line = (coordinates, kind) => features.push({ type: 'Feature', properties: { kind }, geometry: { type: 'LineString', coordinates } });
+        const pt = (coordinates, kind) => features.push({ type: 'Feature', properties: { kind }, geometry: { type: 'Point', coordinates } });
+        if (measureMode === 'ruler') {
+            if (rulerPts.length >= 2) line(rulerPts, 'ruler');
+            if (!rulerDone && measureCursor && rulerPts.length) line([rulerPts[rulerPts.length - 1], measureCursor], 'rubber');
+            rulerPts.forEach(p => pt(p, 'ruler-pt'));
+        } else if (measureMode === 'kab') {
+            if (kabPts.length >= 2) line(kabPts, 'kab');
+            if (kabPts.length === 1 && measureCursor) line([kabPts[0], measureCursor], 'rubber');
+            kabPts.forEach((p, i) => pt(p, i === 0 ? 'kab-start' : 'kab-end'));
+            if (kabHover) pt(kabHover, 'kab-hover');
+            if (kabBomb) pt(kabBomb, 'kab-bomb');
+        }
+        return { type: 'FeatureCollection', features };
+    }
+
+    function pushMeasureData() {
+        const src = map.getSource(MEASURE_SRC);
+        if (src) src.setData(buildMeasureGeoJSON());
+    }
+
+    function makeTag(html, cls, lngLat, anchor, offset) {
+        const el = document.createElement('div');
+        el.className = `measure-tag ${cls || ''}`;
+        el.innerHTML = html;
+        return new maplibregl.Marker({ element: el, anchor: anchor || 'center', offset: offset || [0, 0] })
+            .setLngLat(lngLat)
+            .addTo(map);
+    }
+
+    function clearMeasureTags() {
+        measureTags.forEach(m => m.remove());
+        measureTags = [];
+    }
+
+    function removeRubberTag() {
+        if (rubberTag) { rubberTag.remove(); rubberTag = null; }
+    }
+
+    function removeHoverTag() {
+        if (hoverTag) { hoverTag.remove(); hoverTag = null; }
+        kabHover = null;
+    }
+
+    function setRubberTag(html, lngLat) {
+        if (!rubberTag) {
+            rubberTag = makeTag(html, 'small', lngLat, 'bottom-left', [14, -14]);
+        } else {
+            rubberTag.getElement().innerHTML = html;
+            rubberTag.setLngLat(lngLat);
+        }
+    }
+
+    function renderRuler() {
+        clearMeasureTags();
+        let total = 0;
+        for (let i = 1; i < rulerPts.length; i++) {
+            const d = measureDist(rulerPts[i - 1], rulerPts[i]);
+            total += d;
+            const mid = [(rulerPts[i - 1][0] + rulerPts[i][0]) / 2, (rulerPts[i - 1][1] + rulerPts[i][1]) / 2];
+            measureTags.push(makeTag(fmtDist(d), 'small', mid, 'center'));
+        }
+        if (rulerPts.length >= 3) {
+            measureTags.push(makeTag(`Σ <b>${fmtDist(total)}</b>`, '', rulerPts[rulerPts.length - 1], 'bottom-left', [12, -12]));
+        }
+        if (rulerDone) removeRubberTag();
+        pushMeasureData();
+    }
+
+    function stopKabAnim() {
+        if (kabAnim.id) cancelAnimationFrame(kabAnim.id);
+        kabAnim.id = 0;
+        kabAnim.t0 = 0;
+        kabAnim.endTs = 0;
+        kabBomb = null;
+        if (bombTag) { bombTag.remove(); bombTag = null; }
+    }
+
+    function kabFrame(ts) {
+        const c = measureMode === 'kab' ? kabCalc() : null;
+        if (!c) { stopKabAnim(); pushMeasureData(); return; }
+        if (!kabAnim.t0) kabAnim.t0 = ts;
+        const accel = readKabParams().accel;
+        let t = Math.min(1, ((ts - kabAnim.t0) / 1000 * accel) / c.T);
+        if (t >= 1) {
+            if (!kabAnim.endTs) kabAnim.endTs = ts;
+            if (ts - kabAnim.endTs > 1500) {
+                kabAnim.t0 = ts;
+                kabAnim.endTs = 0;
+                t = 0;
+            }
+        }
+        const pos = [
+            kabPts[0][0] + (kabPts[1][0] - kabPts[0][0]) * t,
+            kabPts[0][1] + (kabPts[1][1] - kabPts[0][1]) * t
+        ];
+        kabBomb = pos;
+        const html = `КАБ ≈ <b>${fmtAlt(c.H * (1 - t))}</b><br>падение через <b>${fmtTime(c.T * (1 - t))}</b>`;
+        if (!bombTag) {
+            bombTag = makeTag(html, 'small', pos, 'top-left', [12, 10]);
+        } else {
+            bombTag.getElement().innerHTML = html;
+            bombTag.setLngLat(pos);
+        }
+        pushMeasureData();
+        kabAnim.id = requestAnimationFrame(kabFrame);
+    }
+
+    function startKabAnim() {
+        stopKabAnim();
+        kabAnim.id = requestAnimationFrame(kabFrame);
+    }
+
+    function renderKab() {
+        clearMeasureTags();
+        removeHoverTag();
+        stopKabAnim();
+        if (kabPts.length === 0) { removeRubberTag(); pushMeasureData(); return; }
+        const c = kabCalc();
+        const toRight = kabPts.length < 2 || kabPts[1][0] >= kabPts[0][0];
+        const startAnchor = toRight ? 'right' : 'left';
+        const startOffset = toRight ? [-14, 0] : [14, 0];
+        if (!c) {
+            measureTags.push(makeTag('<b>Точка сброса</b><br>Укажите точку падения', '', kabPts[0], startAnchor, startOffset));
+        } else {
+            removeRubberTag();
+            startKabAnim();
+            const lim = c.limited ? ' (предел)' : '';
+            measureTags.push(makeTag(
+                `<b>Сброс</b><br>Самолёт ≈ ${fmtAlt(c.H)}${lim}<br>КАБ ≈ ${fmtAlt(c.H)}<br>До падения ${fmtTime(c.T)}`,
+                '', kabPts[0], startAnchor, startOffset
+            ));
+            measureTags.push(makeTag(
+                `<b>Падение</b><br>Дальность ${fmtDist(c.D)}`,
+                '', kabPts[1], toRight ? 'left' : 'right', toRight ? [14, 0] : [-14, 0]
+            ));
+        }
+        pushMeasureData();
+    }
+
+    function renderMeasure() {
+        if (measureMode === 'ruler') renderRuler();
+        else if (measureMode === 'kab') renderKab();
+    }
+
+    function updateMeasureHint() {
+        if (measureMode === 'ruler') {
+            measureTitle.textContent = 'Линейка';
+            measureHint.textContent = 'ЛКМ — поставить точку, Enter — закончить, ПКМ или Backspace — убрать последнюю точку, Esc — выход.';
+            kabFields.style.display = 'none';
+        } else if (measureMode === 'kab') {
+            measureTitle.textContent = 'Высота КАБ';
+            measureHint.textContent = 'ЛКМ — точка сброса, затем точка падения. От точки сброса полетит КАБ. Двигайте курсор вдоль линии — покажет высоту КАБ и время до падения. Esc — выход.';
+            kabFields.style.display = 'block';
+        }
+    }
+
+    function setMeasureMode(mode) {
+        if (measureMode === mode) mode = null;
+        measureMode = mode;
+        rulerPts = [];
+        rulerDone = false;
+        kabPts = [];
+        measureCursor = null;
+        stopKabAnim();
+        clearMeasureTags();
+        removeRubberTag();
+        removeHoverTag();
+        openRulerBtn.classList.toggle('active', mode === 'ruler');
+        openKabBtn.classList.toggle('active', mode === 'kab');
+        document.body.classList.toggle('measure-active', !!mode);
+        measurePanel.classList.toggle('open', !!mode);
+        if (mode) {
+            updateMeasureHint();
+            ensureMeasureLayers();
+            raiseMeasureLayers();
+            showToast(mode === 'ruler' ? 'Линейка: ставьте точки на карте' : 'КАБ: поставьте точку сброса и точку падения');
+        }
+        pushMeasureData();
+    }
+
+    function updateKabHover(point) {
+        const c = kabCalc();
+        if (!c) { removeHoverTag(); pushMeasureData(); return; }
+        const a = map.project(kabPts[0]);
+        const b = map.project(kabPts[1]);
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len2 = dx * dx + dy * dy;
+        if (len2 < 1) { removeHoverTag(); pushMeasureData(); return; }
+        const t = Math.min(1, Math.max(0, ((point.x - a.x) * dx + (point.y - a.y) * dy) / len2));
+        const px = a.x + dx * t;
+        const py = a.y + dy * t;
+        if (Math.hypot(point.x - px, point.y - py) > KAB_HOVER_PX) {
+            removeHoverTag();
+            pushMeasureData();
+            return;
+        }
+        const ll = map.unproject([px, py]);
+        const pos = [ll.lng, ll.lat];
+        const html = `Высота КАБ ≈ <b>${fmtAlt(c.H * (1 - t))}</b><br>Падение через <b>${fmtTime(c.T * (1 - t))}</b><br>Пройдено ${fmtDist(c.D * t)} · осталось ${fmtDist(c.D * (1 - t))}`;
+        kabHover = pos;
+        if (!hoverTag) {
+            hoverTag = makeTag(html, 'hover', pos, 'bottom-left', [14, -14]);
+        } else {
+            hoverTag.getElement().innerHTML = html;
+            hoverTag.setLngLat(pos);
+        }
+        pushMeasureData();
+    }
+
+    function ignoreMeasureEvent(oe) {
+        return !oe || (oe.target && oe.target.closest && oe.target.closest('.spawned-unit'));
+    }
+
+    openRulerBtn.addEventListener('click', () => setMeasureMode('ruler'));
+    openKabBtn.addEventListener('click', () => setMeasureMode('kab'));
+    document.getElementById('measureClearBtn').addEventListener('click', () => {
+        rulerPts = [];
+        rulerDone = false;
+        kabPts = [];
+        removeRubberTag();
+        renderMeasure();
+    });
+    [kabGlideInput, kabSpeedInput, kabAltInput, kabAccelInput].forEach(inp => inp.addEventListener('input', () => {
+        if (measureMode === 'kab') renderKab();
+    }));
+
+    map.on('style.load', () => {
+        ensureMeasureLayers();
+        if (measureMode) raiseMeasureLayers();
+    });
+    map.on('load', () => {
+        ensureMeasureLayers();
+        if (measureMode) raiseMeasureLayers();
+    });
+
+    map.on('click', (e) => {
+        if (!measureMode || ignoreMeasureEvent(e.originalEvent)) return;
+        const p = [e.lngLat.lng, e.lngLat.lat];
+        if (measureMode === 'ruler') {
+            if (rulerDone) { rulerPts = []; rulerDone = false; }
+            rulerPts.push(p);
+            measureCursor = p;
+        } else {
+            if (kabPts.length >= 2) kabPts = [];
+            kabPts.push(p);
+            measureCursor = p;
+        }
+        renderMeasure();
+    });
+
+    map.on('contextmenu', (e) => {
+        if (!measureMode) return;
+        e.originalEvent.preventDefault();
+        if (measureMode === 'ruler') {
+            rulerPts.pop();
+            rulerDone = false;
+        } else {
+            kabPts.pop();
+        }
+        renderMeasure();
+    });
+
+    map.on('mousemove', (e) => {
+        if (!measureMode) return;
+        measureCursor = [e.lngLat.lng, e.lngLat.lat];
+        if (measureMode === 'ruler') {
+            if (rulerDone || !rulerPts.length) { removeRubberTag(); pushMeasureData(); return; }
+            let total = 0;
+            for (let i = 1; i < rulerPts.length; i++) total += measureDist(rulerPts[i - 1], rulerPts[i]);
+            const seg = measureDist(rulerPts[rulerPts.length - 1], measureCursor);
+            const html = rulerPts.length > 1 ? `${fmtDist(seg)} · Σ <b>${fmtDist(total + seg)}</b>` : `<b>${fmtDist(seg)}</b>`;
+            setRubberTag(html, measureCursor);
+            pushMeasureData();
+        } else if (kabPts.length === 1) {
+            const d = measureDist(kabPts[0], measureCursor);
+            const a = kabAltForDistance(d);
+            const p = readKabParams();
+            const T = Math.hypot(d, a.H) / p.speed;
+            setRubberTag(`${fmtDist(d)} · высота ≈ <b>${fmtAlt(a.H)}</b><br>падение ${fmtTime(T)}`, measureCursor);
+            pushMeasureData();
+        } else if (kabPts.length === 2) {
+            updateKabHover(e.point);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!measureMode) return;
+        if (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            setMeasureMode(measureMode);
+        } else if (e.key === 'Enter' && measureMode === 'ruler') {
+            e.preventDefault();
+            rulerDone = true;
+            renderRuler();
+        } else if (e.key === 'Backspace') {
+            e.preventDefault();
+            if (measureMode === 'ruler') { rulerPts.pop(); rulerDone = false; } else { kabPts.pop(); }
+            renderMeasure();
+        }
+    });
+
+    const placeSearchInput = document.getElementById('placeSearchInput');
+    const placeSearchList = document.getElementById('placeSearchList');
+    const PLACE_TYPE_LABEL = {
+        city: 'город',
+        town: 'город',
+        village: 'село',
+        hamlet: 'хутор',
+        suburb: 'район города',
+        quarter: 'квартал',
+        neighbourhood: 'микрорайон',
+        locality: 'местность',
+        isolated_dwelling: 'двор',
+        borough: 'район города',
+        municipality: 'громада'
+    };
+    const PLACE_TYPE_RANK = { city: 0, town: 1, village: 2, hamlet: 3 };
+    let placeSearchItems = [];
+    let placeSearchIdx = -1;
+    let placeSearchTimer = null;
+    let placeSearchSeq = 0;
+    let placeSearchAbort = null;
+    let placeSearchState = 'idle';
+
+    function normPlace(str) {
+        return String(str || '')
+            .toLowerCase()
+            .replace(/ё/g, 'е')
+            .replace(/і/g, 'и')
+            .replace(/ї/g, 'и')
+            .replace(/ы/g, 'и')
+            .replace(/є/g, 'е')
+            .replace(/э/g, 'е')
+            .replace(/ґ/g, 'г')
+            .replace(/[ьъ'’ʼ`]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function placeInEnabledArea(lng, lat) {
+        return !isMarkerInHiddenArea({ lngLat: [lng, lat] });
+    }
+
+    async function fetchPlacesPhoton(q, signal) {
+        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=30&bbox=22,44,41,53&osm_tag=place`;
+        const r = await fetch(url, { signal });
+        if (!r.ok) throw new Error('photon ' + r.status);
+        const j = await r.json();
+        return (j.features || [])
+            .filter(f => f && f.geometry && f.properties && f.properties.name && (!f.properties.countrycode || f.properties.countrycode === 'UA'))
+            .map(f => ({
+                name: f.properties.name,
+                lng: f.geometry.coordinates[0],
+                lat: f.geometry.coordinates[1],
+                type: f.properties.osm_value || '',
+                area: [f.properties.district || f.properties.county, f.properties.state].filter(Boolean).join(', ')
+            }));
+    }
+
+    async function fetchPlacesNominatim(q, signal) {
+        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&countrycodes=ua&limit=30&addressdetails=1&accept-language=uk`;
+        const r = await fetch(url, { signal });
+        if (!r.ok) throw new Error('nominatim ' + r.status);
+        const j = await r.json();
+        return (j || [])
+            .filter(x => x && x.category === 'place' || x && x.class === 'place')
+            .map(x => {
+                const a = x.address || {};
+                return {
+                    name: x.name || (x.display_name || '').split(',')[0],
+                    lng: parseFloat(x.lon),
+                    lat: parseFloat(x.lat),
+                    type: x.type || '',
+                    area: [a.county || a.district, a.state].filter(Boolean).join(', ')
+                };
+            });
+    }
+
+    function finalizePlaceResults(list, query) {
+        const nq = normPlace(query);
+        const seen = new Set();
+        const out = [];
+        list.forEach(p => {
+            if (!p.name || !isFinite(p.lng) || !isFinite(p.lat)) return;
+            if (!placeInEnabledArea(p.lng, p.lat)) return;
+            const norm = normPlace(p.name);
+            const key = `${norm}|${p.lng.toFixed(2)}|${p.lat.toFixed(2)}`;
+            if (seen.has(key)) return;
+            seen.add(key);
+            out.push({ ...p, norm, rank: (norm.startsWith(nq) ? 0 : 10) + (PLACE_TYPE_RANK[p.type] !== undefined ? PLACE_TYPE_RANK[p.type] : 5) });
+        });
+        out.sort((a, b) => a.rank - b.rank);
+        return out.slice(0, 8);
+    }
+
+    async function runPlaceSearch(query) {
+        const seq = ++placeSearchSeq;
+        if (placeSearchAbort) placeSearchAbort.abort();
+        placeSearchAbort = new AbortController();
+        const signal = placeSearchAbort.signal;
+        placeSearchState = 'loading';
+        placeSearchItems = [];
+        renderPlaceSearch();
+        let list = null;
+        try {
+            list = await fetchPlacesPhoton(query, signal);
+        } catch (e) {
+            if (signal.aborted) return;
+            try {
+                list = await fetchPlacesNominatim(query, signal);
+            } catch (e2) {
+                if (signal.aborted) return;
+            }
+        }
+        if (seq !== placeSearchSeq) return;
+        if (list === null) {
+            placeSearchState = 'error';
+            placeSearchItems = [];
+        } else {
+            placeSearchState = 'done';
+            placeSearchItems = finalizePlaceResults(list, query);
+        }
+        placeSearchIdx = placeSearchItems.length ? 0 : -1;
+        renderPlaceSearch();
+    }
+
+    function renderPlaceSearch() {
+        placeSearchList.innerHTML = '';
+        if (placeSearchInput.value.trim().length < 2 || placeSearchState === 'idle') {
+            placeSearchList.classList.remove('open');
+            return;
+        }
+        const note = (text) => {
+            const el = document.createElement('div');
+            el.className = 'place-search-empty';
+            el.textContent = text;
+            placeSearchList.appendChild(el);
+        };
+        if (placeSearchState === 'loading') note('Поиск…');
+        else if (placeSearchState === 'error') note('Не удалось получить данные OSM');
+        else if (!placeSearchItems.length) note('Не найдено в включённых областях');
+        placeSearchItems.forEach((it, i) => {
+            const row = document.createElement('div');
+            row.className = 'place-search-item' + (i === placeSearchIdx ? ' active' : '');
+            const name = document.createElement('span');
+            name.textContent = it.name;
+            const info = document.createElement('small');
+            const typeText = PLACE_TYPE_LABEL[it.type] || '';
+            info.textContent = [typeText, it.area].filter(Boolean).join(' · ');
+            row.appendChild(name);
+            row.appendChild(info);
+            row.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                pickPlace(i);
+            });
+            placeSearchList.appendChild(row);
+        });
+        placeSearchList.classList.add('open');
+    }
+
+    function flashPlace(lngLat) {
+        const el = document.createElement('div');
+        el.className = 'search-pulse';
+        const m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(lngLat).addTo(map);
+        setTimeout(() => m.remove(), 3800);
+    }
+
+    function pickPlace(i) {
+        const it = placeSearchItems[i];
+        if (!it) return;
+        placeSearchInput.value = it.name;
+        placeSearchList.classList.remove('open');
+        placeSearchInput.blur();
+        map.flyTo({ center: [it.lng, it.lat], zoom: Math.max(map.getZoom(), 11), duration: 900 });
+        flashPlace([it.lng, it.lat]);
+    }
+
+    placeSearchInput.addEventListener('input', () => {
+        clearTimeout(placeSearchTimer);
+        const q = placeSearchInput.value.trim();
+        if (q.length < 2) {
+            placeSearchSeq++;
+            if (placeSearchAbort) placeSearchAbort.abort();
+            placeSearchState = 'idle';
+            placeSearchItems = [];
+            renderPlaceSearch();
+            return;
+        }
+        placeSearchTimer = setTimeout(() => runPlaceSearch(q), 350);
+    });
+
+    placeSearchInput.addEventListener('focus', () => {
+        if (placeSearchInput.value.trim().length >= 2 && placeSearchState !== 'idle') renderPlaceSearch();
+    });
+
+    placeSearchInput.addEventListener('blur', () => {
+        setTimeout(() => placeSearchList.classList.remove('open'), 120);
+    });
+
+    placeSearchInput.addEventListener('keydown', (e) => {
+        e.stopPropagation();
+        if (e.key === 'ArrowDown' && placeSearchItems.length) {
+            e.preventDefault();
+            placeSearchIdx = (placeSearchIdx + 1) % placeSearchItems.length;
+            renderPlaceSearch();
+        } else if (e.key === 'ArrowUp' && placeSearchItems.length) {
+            e.preventDefault();
+            placeSearchIdx = (placeSearchIdx - 1 + placeSearchItems.length) % placeSearchItems.length;
+            renderPlaceSearch();
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (placeSearchItems.length) {
+                pickPlace(placeSearchIdx >= 0 ? placeSearchIdx : 0);
+            } else if (placeSearchInput.value.trim().length >= 2) {
+                clearTimeout(placeSearchTimer);
+                runPlaceSearch(placeSearchInput.value.trim());
+            }
+        } else if (e.key === 'Escape') {
+            clearTimeout(placeSearchTimer);
+            placeSearchSeq++;
+            if (placeSearchAbort) placeSearchAbort.abort();
+            placeSearchInput.value = '';
+            placeSearchState = 'idle';
+            placeSearchItems = [];
+            renderPlaceSearch();
+            placeSearchInput.blur();
+        }
+    });
 
     syncUiWithSettings();
     applyAllSettingsToMap();
