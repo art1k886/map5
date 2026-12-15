@@ -33,7 +33,7 @@
   	  height: 100%;
   	  overflow: hidden;
   	  font-family: 'CustomArial', Arial, sans-serif;
-  	  background: #f0f0ee;
+  	  background: #f1f3f2;
   	  touch-action: none;
   	  overscroll-behavior: none;
 	}
@@ -64,9 +64,8 @@
             line-height: 1;
             pointer-events: none;
             text-shadow:
-                0 0 3px rgba(255, 255, 255, 0.9),
-                0 0 6px rgba(255, 255, 255, 0.65),
-                0 1px 2px rgba(255, 255, 255, 0.85);
+                0 0 2px rgba(255, 255, 255, 0.95),
+                0 0 3px rgba(255, 255, 255, 0.55);
         }
 
         .map-label::after {
@@ -78,19 +77,23 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #111111;
+            color: #000000;
         }
 
         .style-ray {
             font-size: 11.5px;
             font-weight: 700;
-            color: #1a1a1a;
+            color: #000000;
         }
 
         .style-selo {
             font-size: 10px;
             font-weight: 400;
-            color: #2b2b2b;
+            color: #000000;
+        }
+
+        .zagrozi-label {
+            color: #000000;
         }
 
         .custom-dot {
@@ -1846,12 +1849,6 @@ body.show-center-dots .center-marker.ray-c .map-label {
 </div>
 
 <div class="top-right-controls">
-    <button class="glass-icon-btn" id="copyApiKeyBtn" title="Скопировать API-ключ и код для другого сайта" aria-label="API ключ">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
-        </svg>
-    </button>
-
     <button class="glass-icon-btn" id="openUnitSizesBtn" title="Индивидуальный размер каждого БПЛА" aria-label="Размеры БПЛА">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path>
@@ -2475,6 +2472,28 @@ body.show-center-dots .center-marker.ray-c .map-label {
         }
     }
 
+    function recolorMonoToDataURL(img, targetHex) {
+        const w = img.naturalWidth, h = img.naturalHeight;
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0);
+        const id = cx.getImageData(0, 0, w, h);
+        const d = id.data;
+        const t = targetHex.replace('#', '');
+        const tr = parseInt(t.substr(0, 2), 16), tg = parseInt(t.substr(2, 2), 16), tb = parseInt(t.substr(4, 2), 16);
+        for (let i = 0; i < d.length; i += 4) {
+            if (d[i + 3] === 0) continue;
+            const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+            const k = Math.max(0, Math.min(1, (lum - 0.55) / 0.35));
+            d[i] = Math.round(tr + (d[i] - tr) * k);
+            d[i + 1] = Math.round(tg + (d[i + 1] - tg) * k);
+            d[i + 2] = Math.round(tb + (d[i + 2] - tb) * k);
+        }
+        cx.putImageData(id, 0, 0);
+        return c.toDataURL('image/png');
+    }
+
     const ZAGROZI_TYPES = [
         { type: 'drn',       file: 'drn.png',       label: 'Дронпорт' },
         { type: 'aero',      file: 'aero.png',      label: 'Аэродром' },
@@ -2497,7 +2516,7 @@ body.show-center-dots .center-marker.ray-c .map-label {
             zagroziSrcPending.add(key);
             const im = new Image();
             im.onload = () => {
-                try { zagroziSrcCache.set(key, recolorImageToDataURL(im, hex)); }
+                try { zagroziSrcCache.set(key, recolorMonoToDataURL(im, hex)); }
                 catch (e) { zagroziSrcCache.set(key, orig); }
                 zagroziSrcPending.delete(key);
                 refreshZagroziIcons();
@@ -2552,7 +2571,7 @@ body.show-center-dots .center-marker.ray-c .map-label {
             img.style.transform = 'translate(-50%, -50%)';
             img.style.pointerEvents = 'none';
             img.style.userSelect = 'none';
-            img.style.filter = 'drop-shadow(0 1px 2px rgba(255,255,255,0.35))';
+            img.style.filter = 'none';
             const size = Math.max(10, appSettings.zagroziSize || 26);
             img.style.width = size + 'px';
             img.style.height = size + 'px';
@@ -4170,7 +4189,7 @@ body.show-center-dots .center-marker.ray-c .map-label {
                 return villagesData;
             });
 
-        addGeoJsonLayer(map, 'forest', './forest.geojson', '#d7e4d0', firstSymbolId, false)
+        addGeoJsonLayer(map, 'forest', './forest.geojson', '#cae2c2', firstSymbolId, false)
             .then(() => townsPromise)
             .then(boundTowns => addGeoJsonLayer(map, 'towns', boundTowns, '#f6e0d2', firstSymbolId, true))
             .then(() => villagesPromise)
@@ -5421,7 +5440,7 @@ body.show-center-dots .center-marker.ray-c .map-label {
                 const fontWeight = computed.fontWeight || '400';
                 const fontSize = computed.fontSize || '10px';
                 const fontFamily = computed.fontFamily || 'CustomArial, Arial, sans-serif';
-                const color = computed.color || '#2b2b2b';
+                const color = computed.color || '#000000';
                 const letterSpacing = parseFloat(computed.letterSpacing) || 0;
                 const text = p.type === 'obl' ? p.name.toUpperCase() : p.name;
 
@@ -5433,8 +5452,8 @@ const textY = smallDot ? pos.y + 4 : (centerDot ? pos.y + 8.5 : pos.y);
                 ctx.textBaseline = smallDot ? 'top' : 'middle';
                 ctx.textAlign = (smallDot || centerDot) ? 'left' : 'center';
 
-                ctx.shadowColor = 'rgba(255, 255, 255, 1.9)';
-                ctx.shadowBlur = 10;
+                ctx.shadowColor = 'rgba(255, 255, 255, 0.95)';
+                ctx.shadowBlur = 3;
                 ctx.shadowOffsetX = 0;
                 ctx.shadowOffsetY = 0;
 
@@ -5460,13 +5479,7 @@ const textY = smallDot ? pos.y + 4 : (centerDot ? pos.y + 8.5 : pos.y);
                     return;
                 }
 
-                ctx.save();
-                ctx.shadowColor = 'rgba(255, 255, 255, 0.35)';
-                ctx.shadowBlur = 2;
-                ctx.shadowOffsetX = 0;
-                ctx.shadowOffsetY = 1;
                 ctx.drawImage(img, pos.x - zw / 2, pos.y - zh / 2, zw, zh);
-                ctx.restore();
 
                 const zName = m.point && m.point.name;
                 if (appSettings.zagroziLabels && zName && m.labelEl) {
@@ -5475,11 +5488,11 @@ const textY = smallDot ? pos.y + 4 : (centerDot ? pos.y + 8.5 : pos.y);
                     ctx.font = `${cs.fontWeight || '400'} ${cs.fontSize || '10px'} ${cs.fontFamily || 'CustomArial, Arial, sans-serif'}`;
                     ctx.textBaseline = 'top';
                     ctx.textAlign = 'center';
-                    ctx.shadowColor = 'rgba(255, 255, 255, 1.9)';
-                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = 'rgba(255, 255, 255, 0.95)';
+                    ctx.shadowBlur = 3;
                     ctx.shadowOffsetX = 0;
                     ctx.shadowOffsetY = 0;
-                    ctx.fillStyle = cs.color || '#2b2b2b';
+                    ctx.fillStyle = cs.color || '#000000';
                     drawTrackedText(ctx, zName, pos.x, pos.y + zh / 2 + 3, parseFloat(cs.letterSpacing) || 0);
                     ctx.restore();
                 }
@@ -6024,28 +6037,6 @@ const textY = smallDot ? pos.y + 4 : (centerDot ? pos.y + 8.5 : pos.y);
         syncUiWithSettings();
         applyAllSettingsToMap();
         applyHiddenAreas();
-    });
-
-    document.getElementById('copyApiKeyBtn').addEventListener('click', async () => {
-        const layerConfig = {
-            saturation: appSettings.saturation,
-            darkness: appSettings.darkness,
-            shadowFloor: appSettings.shadowFloor,
-            bordersOpacity: appSettings.bordersOpacity,
-            showLabels: appSettings.showLabels,
-            showLandcover: appSettings.showLandcover,
-            showTownsBorders: appSettings.showTownsBorders,
-            townsBorderWidth: appSettings.townsBorderWidth
-        };
-
-        const apiKey = 'knp_live_' + btoa(unescape(encodeURIComponent(JSON.stringify(layerConfig))));
-
-        try {
-            await navigator.clipboard.writeText(apiKey);
-            showToast('API-ключ скопирован в буфер обмена!');
-        } catch (e) {
-            prompt('Скопируйте ваш API-ключ:', apiKey);
-        }
     });
 
     let pendingTrack = [];
